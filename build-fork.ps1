@@ -1,7 +1,7 @@
-param([ValidateSet('check','test','release')][string]$Mode='release',[switch]$Offline)
+param([ValidateSet('check','test','release')][string]$Mode='release',[switch]$Offline,[string]$OutputDirectory='F:\Development\Builds\karamaExplorer')
 $ErrorActionPreference='Stop'
 $projectRoot=$PSScriptRoot
-$buildRoot='F:\Development\Builds\karamaExplorer'
+$buildRoot=[IO.Path]::GetFullPath($OutputDirectory)
 $privateTools='F:\Development\Tools\karamaExplorer-rust'
 if (Test-Path -LiteralPath (Join-Path $privateTools 'cargo\bin\cargo.exe')) {
   $env:RUSTUP_HOME=Join-Path $privateTools 'rustup'

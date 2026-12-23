@@ -1,3 +1,5 @@
+> Reference archive from the original project. Current karamaExplorer documentation: [Русский](../README.md) · [English](README.en.md).
+
 <div align="center">
 
 <img src="../resources/logo.svg" width="112" height="112" alt="Logotipo de Argus">

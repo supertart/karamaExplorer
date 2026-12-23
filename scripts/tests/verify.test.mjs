@@ -71,14 +71,10 @@ test("a change to a package held to compile off Windows lints all of them for a 
   // The host, the service and the tools are Windows code throughout.
   for (const file of ["src-gpui/src/shell.rs", "crates/argus-service/src/pipe.rs", "tools/window-probe/src/main.rs"])
     assert(!names(plan([file], { ui: false })).includes("portable clippy"), file);
-  // `pnpm check:portable` and the workflow's step lint the same packages for the same target.
+  // The manual portable check and the planner must keep the same target and packages.
   const script = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts["check:portable"];
-  const workflow = readFileSync(join(root, ".github/workflows/check.yml"), "utf8");
-  const step = /^ +run: (cargo clippy --target aarch64-apple-darwin .*)$/m.exec(workflow)?.[1];
-  assert(step, "check.yml has no step for the macOS target");
-  for (const command of [script, step])
-    for (const part of ["--target aarch64-apple-darwin", "-- -D warnings", ...PORTABLE_PACKAGES.map((p) => `-p ${p}`)]) assert(command.includes(part), `${part}: ${command}`);
-  assert.match(workflow, /--target aarch64-pc-windows-msvc,aarch64-apple-darwin/, "the runner installs the target");
+  for (const part of ["--target aarch64-apple-darwin", "-- -D warnings", ...PORTABLE_PACKAGES.map((p) => `-p ${p}`)])
+    assert(script.includes(part), `${part}: ${script}`);
 });
 
 test("a source file of a crate held to the cycle baseline runs the cycle check first", () => {

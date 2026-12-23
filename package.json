@@ -11,9 +11,12 @@
   "scripts": {
     "build": "powershell -NoProfile -File ./build-fork.ps1 -Mode release",
     "check": "node scripts/i18n.mjs && node --test scripts/tests/local-only.test.mjs && powershell -NoProfile -File ./build-fork.ps1 -Mode check",
+    "check:portable": "cargo clippy --locked --target aarch64-apple-darwin -p argus-core -p argus-view-logic -p argus-app -- -D warnings",
     "test": "node --test scripts/tests/local-only.test.mjs && powershell -NoProfile -File ./build-fork.ps1 -Mode test",
     "i18n": "node scripts/i18n.mjs",
-    "notices": "node scripts/notices.mjs"
+    "notices": "node scripts/notices.mjs",
+    "package:windows": "node scripts/package-karama.mjs",
+    "test:installer": "powershell -NoProfile -File scripts/tests/install-script.test.ps1"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

@@ -24,6 +24,7 @@ const PORTABLE_CLIPPY = ["clippy", "--locked", "--target", PORTABLE_TARGET, ...P
  * (scripts/tests/verify.test.mjs).
  */
 export const STEP_RULES = [
+  [/^resources\/(?:logo\.svg$|icons\/)/, ["karama-showcase", "karama-local"]],
   [/^(src-gpui\/src\/frontend\/pages\/performance\/memory_details(?:\/sensors)?|crates\/argus-service\/src\/sensors\/(?:cpu\/memory\/(?:amd|intel|mod|thermal)|memory)|crates\/argus-core\/src\/hardware\/memory)\.rs$/, ["memory-sensors"]],
   [/^(src-gpui\/src\/frontend\/pages\/performance\/(memory|engines|memory_details|gpu_details)|crates\/argus-core\/src\/hardware\/(memory|gpu_details|gpu|nvml\/details|vendor_gpu\/adl|vendor_gpu\/igcl\/telemetry))\.rs$/, ["hardware-details"]],
   [/^src-gpui\/src\/frontend\/dialogs\/inspector(?:\.rs$|\/)|^crates\/argus-view-logic\/src\/inspector\.rs$/, ["process-inspector"]],
@@ -141,8 +142,6 @@ export const RUST_PACKAGE_PATHS = {
   "crates/argus-view-logic": "argus-view-logic",
   "src-gpui": "argus",
   "tools/window-probe": "argus-window-probe",
-  "tools/update-signer": "argus-update-signer",
-  "crates/argus-update-signature": "argus-update-signature",
 };
 
 /** The workspace package a path belongs to, or null. */
