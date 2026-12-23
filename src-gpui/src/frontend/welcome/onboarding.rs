@@ -401,12 +401,11 @@ impl Desktop {
         match section {
             "welcome" => {
                 let portable = self.portable().then(|| self.onboarding_portable(cx));
-                // The hundred dots form the A, then chart the recent CPU loads.
                 // A portable copy's note takes its room from the mark, which
                 // moves beside the title, so that the step still shows whole
                 // in the languages with long texts.
                 let mark = if portable.is_some() { 40. } else { 72. };
-                let hundred = hundred::hundred("onboarding-hundred", mark, self, window, cx);
+                let logo = widgets::logo(mark);
                 let title = self
                     .dialog_title(label("onboarding.welcome.title"))
                     .text_size(theme::font(24.));
@@ -416,7 +415,7 @@ impl Desktop {
                         .items_center()
                         .justify_center()
                         .gap(px(12.))
-                        .child(hundred)
+                        .child(logo)
                         .child(title)
                         .into_any_element()
                 } else {
@@ -430,7 +429,7 @@ impl Desktop {
                                 .justify_center()
                                 .pt(px(8.))
                                 .pb(px(4.))
-                                .child(hundred),
+                                .child(logo),
                         )
                         .child(title.flex().justify_center())
                         .into_any_element()
