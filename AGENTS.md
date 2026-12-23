@@ -34,7 +34,7 @@ Argus 是 Windows 任务管理器：Rust 采集层 `argus-core`（NT 原生接�
 开发机通常有人在同时使用。
 
 - 不要把窗口调到前台、抢焦点，也不要截取整个桌面或用桌面复制录屏；只用 Windows.Graphics.Capture 抓 Argus 自己的窗口。
-- 启动测试实例用现成脚本（`ui-shots`、`ui-steps`、`ui-smoke`、`perf-native` 等），它们以独立标识 `--test --identifier dev.argus.taskmanager.test.<标签>` 不激活地置底运行并自动清理；不换标识会与已安装的 Argus 冲突。自写启动代码或验证系统焦点（需在独立桌面进行）按 `tools/window-probe/AGENTS.md` 办理；不要在正在使用的桌面上自动触发再次启动、快捷键、托盘或任务管理器替换等激活路径。
+- 启动测试实例用现成脚本（`ui-shots`、`ui-steps`、`ui-smoke`、`perf-native` 等），它们以独立标识 `--test --identifier dev.karama.explorer.test.<标签>` 不激活地置底运行并自动清理；不换标识会与已安装的 Argus 冲突。自写启动代码或验证系统焦点（需在独立桌面进行）按 `tools/window-probe/AGENTS.md` 办理；不要在正在使用的桌面上自动触发再次启动、快捷键、托盘或任务管理器替换等激活路径。
 - 偶尔弹出一个窗口可接受，接连弹出不行；可能显示界面的操作先试一次确认安静再重复，并清理临时条目。不要改动机器上真实的系统设置，测试用临时条目并清理。
 - 保留开发者自行启动的开发实例（`start.bat` 及其监视进程），可直接改源文件由其自动重建。一次改动涉及多文件或中途无法编译时，动手前用 `node scripts/dev-hold.mjs on <原因>` 暂停自动重建、改完用 `off` 解除（用法见 `docs/development/README.md#暂停自动重建`），收尾前确认已解除。
 - 自己启动的实例用完即关；测试控制仅使用隔离标识。

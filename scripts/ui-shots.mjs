@@ -56,7 +56,7 @@ const auditEnabled = !flag("--no-audit") && needs.audit;
 const auditReportOnly = flag("--audit-report-only");
 const legacyControls = flag("--legacy-controls");
 const auditsForSteps = stepAudits(steps, live);
-const output = resolve("target/native-validation", label);
+const output = resolve(process.env.CARGO_TARGET_DIR ?? "target", "native-validation", label);
 mkdirSync(output, { recursive: true });
 const metadata = JSON.parse(readFileSync("resources/app.json"));
 const identifier = `${metadata.identifier}.test.${label}`;

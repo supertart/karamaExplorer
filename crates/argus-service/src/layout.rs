@@ -1,5 +1,5 @@
 //! Where Argus keeps what runs with elevated rights: one folder in Program
-//! Files, `Argus Privileged` (`Argus Privileged Dev` for a development build),
+//! Files, `karamaExplorer Privileged` (`karamaExplorer Privileged Dev` for a development build),
 //! whose programs have fixed names. The service and the task manager
 //! replacement live at its top, administrator startup in `runtime`, and the
 //! sensor driver's setup in `setup`.
@@ -36,11 +36,11 @@ pub(crate) const RUNTIME: &str = "runtime";
 pub(crate) const SETUP: &str = "setup";
 pub(crate) use crate::util::LEGACY_RUNTIME;
 /// Where Argus 0.5 and earlier kept the sensor driver's setup.
-pub(crate) const LEGACY_SETUP: &str = "Argus Sensor Setup";
+pub(crate) const LEGACY_SETUP: &str = "karamaExplorer Sensor Setup";
 /// How many replaced programs of one name may still be running.
 const ASIDE_LIMIT: u32 = 9;
 
-/// The folder itself: `Argus Privileged` in Program Files, or `Argus
+/// The folder itself: `karamaExplorer Privileged` in Program Files, or `Argus
 /// Privileged Dev` for a development build.
 pub(crate) fn root() -> Result<PathBuf> {
     let raw = unsafe { SHGetKnownFolderPath(&FOLDERID_ProgramFiles, KF_FLAG_DEFAULT, None) }
@@ -50,9 +50,9 @@ pub(crate) fn root() -> Result<PathBuf> {
         CoTaskMemFree(Some(raw.0.cast()));
     }
     Ok(PathBuf::from(base?).join(if cfg!(debug_assertions) {
-        "Argus Privileged Dev"
+        "karamaExplorer Privileged Dev"
     } else {
-        "Argus Privileged"
+        "karamaExplorer Privileged"
     }))
 }
 

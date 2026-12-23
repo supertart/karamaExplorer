@@ -30,7 +30,6 @@ mod server;
 mod snapshot;
 pub mod taskmgr;
 mod uac;
-pub mod user_pipe;
 mod util;
 mod verified;
 
@@ -48,20 +47,21 @@ pub use sensors::{MAX_SENSOR_POLL, SensorClient};
 pub use util::{ServiceIssue, UnsafeReason, issue_for_path};
 
 pub const SERVICE_NAME: &str = if cfg!(debug_assertions) {
-    "ArgusPrivilegedDev"
+    "KaramaExplorerPrivilegedDev"
 } else {
-    "ArgusPrivileged"
+    "KaramaExplorerPrivileged"
 };
 
 /// Whether `name` is the privileged service of either build, which only
 /// its own install and uninstall change.
 pub fn is_own_service(name: &str) -> bool {
-    name.eq_ignore_ascii_case("ArgusPrivileged") || name.eq_ignore_ascii_case("ArgusPrivilegedDev")
+    name.eq_ignore_ascii_case("KaramaExplorerPrivileged")
+        || name.eq_ignore_ascii_case("KaramaExplorerPrivilegedDev")
 }
 const PIPE_NAME: &str = if cfg!(debug_assertions) {
-    r"\\.\pipe\Argus.Privileged.Dev.v1"
+    r"\\.\pipe\karamaExplorer.Privileged.Dev.v1"
 } else {
-    r"\\.\pipe\Argus.Privileged.v1"
+    r"\\.\pipe\karamaExplorer.Privileged.v1"
 };
 const SERVICE_ARG: &str = "--argus-service";
 const INSTALL_ARG: &str = "--argus-service-manage";
@@ -77,16 +77,7 @@ const PROTOCOL: u32 = 14;
 pub fn run_mode() -> Option<i32> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
-        Some(driver::MANAGE_ARG) if args.len() == 1 => {
-            Some(diagnostics::helper("sensor driver helper", || {
-                driver::run_helper(false)
-            }))
-        }
-        Some(driver::REPLACE_ARG) if args.len() == 1 => {
-            Some(diagnostics::helper("sensor driver helper", || {
-                driver::run_helper(true)
-            }))
-        }
+        Some(driver::MANAGE_ARG | driver::REPLACE_ARG) if args.len() == 1 => Some(50),
         Some(handles::WORKER_ARG) if args.len() == 2 => Some(handles::worker(&args[1]) as i32),
         Some(inspector::WORKER_ARG) if args.len() == 2 => Some(inspector::worker(&args[1]) as i32),
         Some(SERVICE_ARG) if args.len() == 1 => {

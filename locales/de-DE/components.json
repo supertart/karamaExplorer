@@ -33,22 +33,22 @@
     },
     "show": {
       "title": "Symbol im Infobereich anzeigen",
-      "desc": "Ausgeschaltet läuft Argus im Hintergrund weiter; Messung, Verlauf und Regeln bleiben aktiv.",
-      "exits": "Das Ausblenden des Symbols wirkt sich nicht auf Messung, Verlauf und Regeln aus. Das Schließen des Fensters beendet Argus, statt es im Hintergrund weiterlaufen zu lassen.",
-      "onlyRelaunch": "Globale Tastenkombination, Taskleistenanzeige und Desktopanzeige sind aus: Nach dem Schließen öffnet nur ein erneuter Start von Argus das Fenster."
+      "desc": "Ausgeschaltet läuft karamaExplorer im Hintergrund weiter; Messung, Verlauf und Regeln bleiben aktiv.",
+      "exits": "Das Ausblenden des Symbols wirkt sich nicht auf Messung, Verlauf und Regeln aus. Das Schließen des Fensters beendet karamaExplorer, statt es im Hintergrund weiterlaufen zu lassen.",
+      "onlyRelaunch": "Globale Tastenkombination, Taskleistenanzeige und Desktopanzeige sind aus: Nach dem Schließen öffnet nur ein erneuter Start von karamaExplorer das Fenster."
     },
     "hide": {
       "title": "Symbol im Infobereich ausblenden?",
       "confirm": "Symbol ausblenden",
-      "body": "Nach dem Ausblenden lässt sich das Fenster nur durch erneutes Starten von Argus öffnen. Datenerfassung und Regeln laufen im Hintergrund weiter.",
+      "body": "Nach dem Ausblenden lässt sich das Fenster nur durch erneutes Starten von karamaExplorer öffnen. Datenerfassung und Regeln laufen im Hintergrund weiter.",
       "toast": "Tray-Symbol ausgeblendet. Es lässt sich unter „Komponenten“ jederzeit wieder einblenden."
     },
     "closeQuit": {
-      "title": "Argus beenden?",
+      "title": "karamaExplorer beenden?",
       "body": {
-        "both": "Die Taskleistenanzeige und die Desktopanzeige werden mit Argus geschlossen. „Weiterlaufen“ schaltet „Nach dem Schließen im Hintergrund weiterlaufen“ ein.",
-        "taskbar": "Die Taskleistenanzeige wird mit Argus geschlossen. „Weiterlaufen“ schaltet „Nach dem Schließen im Hintergrund weiterlaufen“ ein.",
-        "desktop": "Die Desktopanzeige wird mit Argus geschlossen. „Weiterlaufen“ schaltet „Nach dem Schließen im Hintergrund weiterlaufen“ ein."
+        "both": "Die Taskleistenanzeige und die Desktopanzeige werden mit karamaExplorer geschlossen. „Weiterlaufen“ schaltet „Nach dem Schließen im Hintergrund weiterlaufen“ ein.",
+        "taskbar": "Die Taskleistenanzeige wird mit karamaExplorer geschlossen. „Weiterlaufen“ schaltet „Nach dem Schließen im Hintergrund weiterlaufen“ ein.",
+        "desktop": "Die Desktopanzeige wird mit karamaExplorer geschlossen. „Weiterlaufen“ schaltet „Nach dem Schließen im Hintergrund weiterlaufen“ ein."
       },
       "keep": "Weiterlaufen",
       "quit": "Trotzdem beenden",
@@ -216,7 +216,7 @@
   },
   "desktop": {
     "title": "Desktopanzeige",
-    "desc": "Zeigt die ausgewählten Werte in einem kleinen Fenster auf dem Desktop. Ein Doppelklick öffnet Argus, ein Rechtsklick das Menü.",
+    "desc": "Zeigt die ausgewählten Werte in einem kleinen Fenster auf dem Desktop. Ein Doppelklick öffnet karamaExplorer, ein Rechtsklick das Menü.",
     "color": {
       "title": "Wertfarbe",
       "desc": "Farbe der Werte im Normalzustand; bei Überschreitung gelten die Schwellenwerte.",
@@ -257,7 +257,7 @@
       "title": "Deckkraft"
     },
     "menu": {
-      "open": "Argus öffnen",
+      "open": "karamaExplorer öffnen",
       "topmost": "Immer im Vordergrund",
       "locked": "Position sperren",
       "settings": "Komponenteneinstellungen…",
@@ -485,14 +485,14 @@
     }
   },
   "panel": {
-    "label": "Argus-Schnellfenster",
-    "open": "Argus öffnen",
+    "label": "karamaExplorer-Schnellfenster",
+    "open": "karamaExplorer öffnen",
     "busiest": "Höchste Auslastung",
     "update": "Version {version} ist bereit",
     "updateHint": "Neuerungen ansehen und installieren",
     "install": "Aktualisieren",
     "settings": "Einstellungen für den Infobereich",
-    "quit": "Argus beenden"
+    "quit": "karamaExplorer beenden"
   },
   "card": {
     "click": "Klicken: Fenster ein- oder ausblenden",

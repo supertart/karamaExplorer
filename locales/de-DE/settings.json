@@ -41,14 +41,14 @@
   },
   "language": {
     "title": "Anzeigesprache",
-    "notSaved": "Die Sprache wurde geändert, konnte aber nicht gespeichert werden; beim nächsten Start verwendet Argus möglicherweise wieder die vorherige Sprache. {error}"
+    "notSaved": "Die Sprache wurde geändert, konnte aber nicht gespeichert werden; beim nächsten Start verwendet karamaExplorer möglicherweise wieder die vorherige Sprache. {error}"
   },
   "theme": {
     "title": "Design",
     "system": "Wie Windows",
     "light": "Hell",
     "dark": "Dunkel",
-    "notSaved": "Das Design wurde geändert, konnte aber nicht gespeichert werden; beim nächsten Start verwendet Argus möglicherweise wieder das vorherige Design. {error}"
+    "notSaved": "Das Design wurde geändert, konnte aber nicht gespeichert werden; beim nächsten Start verwendet karamaExplorer möglicherweise wieder das vorherige Design. {error}"
   },
   "navigation": {
     "title": "Navigationsposition",
@@ -74,8 +74,8 @@
     },
     "closeToTray": {
       "title": "Nach dem Schließen im Hintergrund weiterlaufen",
-      "desc": "Nach dem Schließen des Fensters bleibt Argus im Hintergrund; Taskleistenanzeige, Desktopanzeige, Verlauf und Regeln bleiben aktiv.",
-      "off": "Das Schließen des Fensters beendet Argus; Taskleistenanzeige, Desktopanzeige, Verlauf und Regeln stoppen damit ebenfalls.",
+      "desc": "Nach dem Schließen des Fensters bleibt karamaExplorer im Hintergrund; Taskleistenanzeige, Desktopanzeige, Verlauf und Regeln bleiben aktiv.",
+      "off": "Das Schließen des Fensters beendet karamaExplorer; Taskleistenanzeige, Desktopanzeige, Verlauf und Regeln stoppen damit ebenfalls.",
       "error": "Die Einstellung konnte nicht gespeichert werden: {error}"
     }
   },
@@ -95,7 +95,7 @@
     "runTask": "Starten Sie auf jeder Seite ein Programm oder öffnen Sie eine Datei oder einen Ordner. Nicht während der Texteingabe.",
     "pause": "Halten Sie gedrückt, um Aktualisierungen von Prozessen oder Leistung anzuhalten; beim Loslassen gilt wieder der vorherige Zustand.",
     "end": "Beenden Sie den ausgewählten Prozess oder die ausgewählte App-Gruppe mit Bestätigung.",
-    "taskManager": "Öffnen Sie Argus, wenn die Task-Manager-Ersetzung aktiviert ist.",
+    "taskManager": "Öffnen Sie karamaExplorer, wenn die Task-Manager-Ersetzung aktiviert ist.",
     "close": "Übersicht schließen",
     "table": "Wenn eine Liste den Fokus hat",
     "select": "Wählen Sie das vorherige/nächste Element aus",
@@ -152,7 +152,7 @@
     }
   },
   "hotkey": {
-    "title": "Argus ein- oder ausblenden",
+    "title": "karamaExplorer ein- oder ausblenden",
     "help": "Drücken Sie eine Tastenkombination und lassen Sie sie wieder los, um sie zu speichern. Esc bricht ab; Mit der Rücktaste wird die Tastenkombination deaktiviert.",
     "recording": "Drücken Sie eine neue Tastenkombination…",
     "change": "Ändern",
@@ -173,14 +173,14 @@
     },
     "warning": {
       "common": "{shortcut} hat in vielen Apps eine eigene Verwendung. Als globale Tastenkombination funktioniert es dort nicht mehr.",
-      "inApp": "{shortcut} wechselt Seiten oder sucht in Argus. Als globale Tastenkombination wird dies nicht mehr der Fall sein.",
+      "inApp": "{shortcut} wechselt Seiten oder sucht in karamaExplorer. Als globale Tastenkombination wird dies nicht mehr der Fall sein.",
       "imeSwitch": "Strg+Leertaste wechselt normalerweise die Eingabemethode. Als globale Tastenkombination wird dies nicht mehr der Fall sein.",
       "numpad": "Ziffern und Dezimaltrennzeichen auf dem Ziffernblock lösen die Tastenkombination nur bei eingeschalteter Num-Taste aus.",
       "printScreen": "{shortcut} kann mit dem Windows-Screenshot oder einer Screenshot-App in Konflikt stehen."
     },
     "error": {
       "invalid": "{shortcut} kann nicht als Tastenkombination verwendet werden: {reason}",
-      "taken": "{shortcut} wird von Windows oder einem anderen Programm verwendet, möglicherweise einer weiteren Argus-Instanz. Wählen Sie eine andere Kombination.",
+      "taken": "{shortcut} wird von Windows oder einem anderen Programm verwendet, möglicherweise einer weiteren karamaExplorer-Instanz. Wählen Sie eine andere Kombination.",
       "failed": "{shortcut} konnte nicht registriert werden (Fehler {code}).",
       "saveFailed": "Die Einstellung konnte nicht gespeichert werden. Die Tastenkombination bleibt unverändert."
     },
@@ -191,13 +191,13 @@
       "lockKey": "Feststelltaste, Num-Taste und Scroll-Taste können nicht Teil einer Kombination sein.",
       "needsModifier": "Eine Kombination erfordert Strg, Alt oder Win (außer F13–F24 und Umschalt+F1–F11). Andere Nur-Shift-Kombinationen würden das Tippen in jeder App beeinträchtigen.",
       "reserved": "{shortcut} wird von Windows oder den meisten Apps verwendet.",
-      "taskManager": "Strg+Umschalt+Esc öffnet Task-Manager. Um Argus zu öffnen, aktivieren Sie „Task-Manager ersetzen“ unter Einstellungen → Berechtigungen.",
+      "taskManager": "Strg+Umschalt+Esc öffnet Task-Manager. Um karamaExplorer zu öffnen, aktivieren Sie „Task-Manager ersetzen“ unter Einstellungen → Berechtigungen.",
       "editing": "{shortcut} wird zum Kopieren, Einfügen und anderen Bearbeitungen verwendet."
     }
   },
   "privilege": {
-    "desc": "Ermöglicht Argus, das als Standardbenutzer ausgeführt wird, Systemprozesse und Dienste zu verwalten und Daten zu erfassen, für die Administratorrechte nötig sind.",
-    "statusDesc": "Argus verbindet sich während der Ausführung automatisch mit dem Dienst.",
+    "desc": "Ermöglicht karamaExplorer, das als Standardbenutzer ausgeführt wird, Systemprozesse und Dienste zu verwalten und Daten zu erfassen, für die Administratorrechte nötig sind.",
+    "statusDesc": "karamaExplorer verbindet sich während der Ausführung automatisch mit dem Dienst.",
     "state": {
       "busy": "Warten auf Administratorberechtigung oder Arbeiten am Dienst…",
       "checking": "Dienststatus wird überprüft…",
@@ -213,12 +213,12 @@
       "broken": "Beschädigt",
       "deletePending": "Wird entfernt"
     },
-    "outdated": "Die Dienstversion {service} stimmt nicht mit Argus {app} überein. Klicken Sie auf Dienst aktualisieren.",
-    "incompatible": "Klicken Sie auf „Dienst aktualisieren“, um die zu Argus passende Version zu installieren und die Verbindung herzustellen.",
+    "outdated": "Die Dienstversion {service} stimmt nicht mit karamaExplorer {app} überein. Klicken Sie auf Dienst aktualisieren.",
+    "incompatible": "Klicken Sie auf „Dienst aktualisieren“, um die zu karamaExplorer passende Version zu installieren und die Verbindung herzustellen.",
     "install": {
       "title": "Privilegierten Dienst aktivieren?",
       "body": "Der Hintergrunddienst startet mit Windows. Das aktuelle Windows-Konto kann damit ohne erneute Freigabe:\n· Prozesse beliebiger Benutzer beenden, anhalten oder fortsetzen, ausgenommen kritische Systemprozesse, und deren Priorität, CPU-Kerne und Effizienzmodus ändern;\n· beliebige Windows-Dienste starten, beenden und löschen und ihren Starttyp ändern, einschließlich Diensten von Sicherheitssoftware und Windows Update;\n· beliebige IPv4 TCP-Verbindungen schließen und Dateisperren, Netzwerkverkehr sowie Datenträger-Lese- und Schreibzugriffe aller Prozesse abfragen;\n· SMART-Daten der Datenträger und Kernelsensoren ausschließlich lesend abfragen.\n\nAndere Programme dieses Kontos können den Dienst ebenfalls nutzen, was teilweisen Administratorrechten entspricht. Installieren Sie ihn nur auf einem persönlichen Konto. Die Installation erfordert Administratorrechte und lässt sich jederzeit in den Einstellungen entfernen.",
-      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Die Installation registriert einen Autostart-Dienst unter Program Files\\Argus Privileged; deinstallieren Sie den Dienst oder nutzen Sie „Systemkomponenten bereinigen“ in den Einstellungen, bevor Sie diese Datei löschen. Für den Alltag wird die installierte Version empfohlen.",
+      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Die Installation registriert einen Autostart-Dienst unter Program Files\\karamaExplorer Privileged; deinstallieren Sie den Dienst oder nutzen Sie „Systemkomponenten bereinigen“ in den Einstellungen, bevor Sie diese Datei löschen. Für den Alltag wird die installierte Version empfohlen.",
       "action": "Installieren und aktivieren"
     },
     "uninstall": {
@@ -229,7 +229,7 @@
       "leadRestore": "Zuerst wird der Windows-Task-Manager wiederhergestellt, dann wird der Hintergrunddienst beendet und entfernt.",
       "leadNative": "Der Hintergrunddienst wird beendet und entfernt.",
       "leadOther": "Der Hintergrunddienst wird beendet und entfernt; die Task-Manager-Konfiguration eines anderen Programms bleibt unverändert.",
-      "leadUnknown": "Ist der Task-Manager durch Argus ersetzt, wird zuerst der Windows-Task-Manager wiederhergestellt, dann wird der Hintergrunddienst beendet und entfernt."
+      "leadUnknown": "Ist der Task-Manager durch karamaExplorer ersetzt, wird zuerst der Windows-Task-Manager wiederhergestellt, dann wird der Hintergrunddienst beendet und entfernt."
     },
     "start": "Dienst starten",
     "update": "Dienst aktualisieren",
@@ -252,11 +252,11 @@
   },
   "taskManager": {
     "title": "Task-Manager ersetzen",
-    "desc": "Strg+Umschalt+Esc und andere Task-Manager-Aufrufe öffnen dann Argus.",
+    "desc": "Strg+Umschalt+Esc und andere Task-Manager-Aufrufe öffnen dann karamaExplorer.",
     "confirm": {
       "title": "Task-Manager ersetzen?",
-      "body": "Strg+Umschalt+Esc und andere Task-Manager-Aufrufe öffnen Argus. Die Änderung gilt für den gesamten PC; andere Konten öffnen weiterhin den Windows-Task-Manager. Die Aktivierung erfordert eine Administratorfreigabe. Schlägt der Start fehl, wird versucht, den Windows-Task-Manager zu öffnen. Bewahren Sie das unabhängige Wiederherstellungsprogramm auf, damit die Wiederherstellung auch ohne Oberfläche oder Dienst möglich bleibt.",
-      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Löschen Sie diese Datei oder den Ordner Argus Privileged nicht bei aktiver Ersetzung, sonst schlagen Task-Manager-Verknüpfungen fehl; stellen Sie zuerst den Windows Task-Manager wieder her oder nutzen Sie „Systemkomponenten bereinigen“."
+      "body": "Strg+Umschalt+Esc und andere Task-Manager-Aufrufe öffnen karamaExplorer. Die Änderung gilt für den gesamten PC; andere Konten öffnen weiterhin den Windows-Task-Manager. Die Aktivierung erfordert eine Administratorfreigabe. Schlägt der Start fehl, wird versucht, den Windows-Task-Manager zu öffnen. Bewahren Sie das unabhängige Wiederherstellungsprogramm auf, damit die Wiederherstellung auch ohne Oberfläche oder Dienst möglich bleibt.",
+      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Löschen Sie diese Datei oder den Ordner karamaExplorer Privileged nicht bei aktiver Ersetzung, sonst schlagen Task-Manager-Verknüpfungen fehl; stellen Sie zuerst den Windows Task-Manager wieder her oder nutzen Sie „Systemkomponenten bereinigen“."
     },
     "enable": "Ersetzung aktivieren",
     "restore": "Windows-Task-Manager wiederherstellen",
@@ -272,7 +272,7 @@
     "state": {
       "disabled": "Windows-Task-Manager wird verwendet",
       "revoked": "Ersetzung aufgehoben",
-      "enabled": "Ersetzt durch Argus",
+      "enabled": "Ersetzt durch karamaExplorer",
       "recoveryNeeded": "Muss wiederhergestellt werden",
       "conflict": "Von einem anderen Programm eingerichtet"
     },
@@ -300,7 +300,7 @@
       "title": "Hardwarebeschleunigung",
       "desc": "Bei deaktivierter Option zeichnet die CPU statt der GPU die Oberfläche; die CPU-Auslastung steigt.",
       "error": "Die Hardwarebeschleunigung konnte nicht geändert werden: {error}",
-      "recovery": "Beim letzten Start wurde die Anzeige unterbrochen. Argus nutzt für diese Sitzung die CPU. Falls das Problem erneut auftritt, deaktivieren Sie die Hardwarebeschleunigung."
+      "recovery": "Beim letzten Start wurde die Anzeige unterbrochen. karamaExplorer nutzt für diese Sitzung die CPU. Falls das Problem erneut auftritt, deaktivieren Sie die Hardwarebeschleunigung."
     },
     "gpu": {
       "title": "Render-GPU",
@@ -312,18 +312,18 @@
     },
     "taskManager": {
       "title": "Einblenden bei Task-Manager-Aufrufen",
-      "desc": "Blendet das Fenster sanft ein, wenn Strg+Umschalt+Esc, das Taskleistenmenü oder ein anderer Task-Manager-Aufruf Argus öffnet. Ausgeschaltet erscheint das Fenster sofort, auch wenn das System ausgelastet ist."
+      "desc": "Blendet das Fenster sanft ein, wenn Strg+Umschalt+Esc, das Taskleistenmenü oder ein anderer Task-Manager-Aufruf karamaExplorer öffnet. Ausgeschaltet erscheint das Fenster sofort, auch wenn das System ausgelastet ist."
     }
   },
   "data": {
-    "intervalDesc": "Kürzere Intervalle ergeben feinere Diagramme, führen aber dazu, dass Argus selbst mehr Ressourcen verbraucht.",
+    "intervalDesc": "Kürzere Intervalle ergeben feinere Diagramme, führen aber dazu, dass karamaExplorer selbst mehr Ressourcen verbraucht.",
     "minimized": {
       "title": "Intervall bei minimiertem Fenster",
       "desc": "Gilt, solange das Fenster in die Taskleiste minimiert ist. Ein längeres Intervall senkt die Hintergrundlast, verzögert aber Regeln für neue Prozesse und die Verlaufsaufzeichnung entsprechend."
     },
     "tray": {
       "title": "Intervall im Infobereich",
-      "desc": "Gilt, solange Argus bei geschlossenem Fenster im Hintergrund läuft oder das Fenster im Infobereich verborgen ist, nicht bei minimiertem Fenster. Ein längeres Intervall senkt die Hintergrundlast, verzögert aber Regeln für neue Prozesse und die Verlaufsaufzeichnung entsprechend."
+      "desc": "Gilt, solange karamaExplorer bei geschlossenem Fenster im Hintergrund läuft oder das Fenster im Infobereich verborgen ist, nicht bei minimiertem Fenster. Ein längeres Intervall senkt die Hintergrundlast, verzögert aber Regeln für neue Prozesse und die Verlaufsaufzeichnung entsprechend."
     },
     "background": {
       "error": "Das Aktualisierungsintervall konnte nicht gespeichert werden: {error}",
@@ -331,7 +331,7 @@
     },
     "releaseHidden": {
       "title": "Speicher bei ausgeblendetem Fenster freigeben",
-      "desc": "Ist das Fenster für diese Dauer minimiert oder im Infobereich verborgen, gibt Argus den Speicher der Diagramme frei. Das erneute Öffnen kann dann einen Moment dauern.",
+      "desc": "Ist das Fenster für diese Dauer minimiert oder im Infobereich verborgen, gibt karamaExplorer den Speicher der Diagramme frei. Das erneute Öffnen kann dann einen Moment dauern.",
       "option": "Nach {minutes} Min.",
       "never": "Nie"
     },
@@ -512,22 +512,22 @@
       "disabled": "Keine Updateprüfung",
       "idle": "Noch nicht nach Updates gesucht",
       "checking": "Suche nach Updates…",
-      "upToDate": "Argus ist auf dem neuesten Stand",
+      "upToDate": "karamaExplorer ist auf dem neuesten Stand",
       "available": "Neue Version verfügbar: {version}",
       "downloading": "{version} wird heruntergeladen",
       "downloadingPercent": "Herunterladen von {version} · {percent} %",
-      "ready": "Argus {version} ist bereit",
+      "ready": "karamaExplorer {version} ist bereit",
       "installing": "Installationsprogramm für {version} wird gestartet…",
       "error": "Aktualisierung fehlgeschlagen"
     },
     "current": "Aktuelle Version {version} · {build}",
     "detail": {
-      "ready": "Für die Installation ist eine Administratorberechtigung erforderlich. Argus wird währenddessen beendet und danach neu gestartet.",
+      "ready": "Für die Installation ist eine Administratorberechtigung erforderlich. karamaExplorer wird währenddessen beendet und danach neu gestartet.",
       "downloaded": "{received} von {source} heruntergeladen.",
       "downloadedOf": "{received} von {total} von {source} heruntergeladen.",
       "checked": "Zuletzt überprüft: {time}.",
       "checkedFrom": "Zuletzt überprüft: {time}, von {source}.",
-      "source": "Updates kommen von GitHub-Releases oder dem offiziellen Argus-Spiegel. Argus überprüft die Signatur des Installationsprogramms vor der Installation."
+      "source": "Updates kommen von GitHub-Releases oder dem offiziellen karamaExplorer-Spiegel. karamaExplorer überprüft die Signatur des Installationsprogramms vor der Installation."
     },
     "restart": "Neu starten und aktualisieren",
     "download": "Herunterladen",
@@ -556,7 +556,7 @@
     },
     "proxy": {
       "label": "GitHub-Proxy",
-      "fallback": "Wenn GitHub und der offizielle Spiegel nicht verfügbar sind, versucht Argus diesen Proxy und dann die anderen integrierten Proxys.",
+      "fallback": "Wenn GitHub und der offizielle Spiegel nicht verfügbar sind, versucht karamaExplorer diesen Proxy und dann die anderen integrierten Proxys.",
       "only": "Alle Update-Anfragen laufen über diesen Proxy.",
       "custom": "Benutzerdefiniert…"
     },
@@ -583,11 +583,11 @@
     "service": "Wird als Standardbenutzer ausgeführt. Der privilegierte Dienst ist verbunden und führt Aktionen aus, die Administratorrechte erfordern.",
     "standard": "Wird als Standardbenutzer ausgeführt. Informationen und Aktionen für einige Systemprozesse sind begrenzt.",
     "whatsNew": "Neuerungen",
-    "quit": "Argus beenden",
+    "quit": "karamaExplorer beenden",
     "support": "Projekt und Support",
     "links": {
       "website": {
-        "title": "Argus-Website",
+        "title": "karamaExplorer-Website",
         "download": "Download",
         "guide": "Handbuch",
         "changelog": "Änderungen"
@@ -621,7 +621,7 @@
     },
     "license": {
       "title": "Lizenz",
-      "desc": "Argus ist freie Software unter der GNU Affero General Public License, Version 3 oder einer späteren Version (AGPL-3.0-or-later). Die Software darf gemäß dieser Lizenz weitergegeben und geändert werden. Argus wird ohne Garantie bereitgestellt.",
+      "desc": "karamaExplorer ist freie Software unter der GNU Affero General Public License, Version 3 oder einer späteren Version (AGPL-3.0-or-later). Die Software darf gemäß dieser Lizenz weitergegeben und geändert werden. karamaExplorer wird ohne Garantie bereitgestellt.",
       "view": "Lizenz anzeigen"
     },
     "notices": {
@@ -639,7 +639,7 @@
       "desc": "Kopiert die aktuelle Version, den Laufzeitstatus sowie Hardware- und Anzeigeeinstellungen für einen Fehlerbericht.",
       "copy": "Diagnoseinformationen kopieren",
       "unknown": "Unbekannt",
-      "version": "Vollständige Argus-Version",
+      "version": "Vollständige karamaExplorer-Version",
       "windows": "Windows-Version",
       "build": "Build-Typ",
       "installation": "Installation",
@@ -687,18 +687,18 @@
   "administrator": {
     "title": "Als Administrator ausführen",
     "allow": "Ausführung als Administrator zulassen",
-    "desc": "Einmal autorisieren, um Argus als Administrator über die Anmeldung, Verknüpfungen und Task-Manager-Einstiegspunkte auszuführen.",
+    "desc": "Einmal autorisieren, um karamaExplorer als Administrator über die Anmeldung, Verknüpfungen und Task-Manager-Einstiegspunkte auszuführen.",
     "authorized": "Autorisiert",
     "off": "Aus",
     "busy": "Wird ausgeführt",
     "repair": "Berechtigung reparieren",
     "currentAdmin": "Aktueller Prozess: Administrator",
     "currentStandard": "Aktueller Prozess: Standardberechtigungen",
-    "restart": "Argus startet nach dem Wechsel neu und behält Einstellungen und Verlauf bei.",
-    "afterOnboarding": "Setzen Sie die Einrichtung nach der Autorisierung fort. Argus startet mit den ausgewählten Berechtigungen neu, wenn das Setup abgeschlossen ist.",
+    "restart": "karamaExplorer startet nach dem Wechsel neu und behält Einstellungen und Verlauf bei.",
+    "afterOnboarding": "Setzen Sie die Einrichtung nach der Autorisierung fort. karamaExplorer startet mit den ausgewählten Berechtigungen neu, wenn das Setup abgeschlossen ist.",
     "portableConfirm": {
       "title": "Als Administrator ausführen in der portablen Version aktivieren?",
-      "body": "Dadurch wird eine dauerhafte Aufgabe in der Aufgabenplanung registriert und eine geschützte Kopie unter Program Files\\Argus Privileged abgelegt. Die portable Version hat keinen Deinstallationseintrag; deaktivieren Sie dies oder nutzen Sie „Systemkomponenten bereinigen“, bevor Sie die Datei verschieben oder löschen. Für den Alltag wird die installierte Version empfohlen.",
+      "body": "Dadurch wird eine dauerhafte Aufgabe in der Aufgabenplanung registriert und eine geschützte Kopie unter Program Files\\karamaExplorer Privileged abgelegt. Die portable Version hat keinen Deinstallationseintrag; deaktivieren Sie dies oder nutzen Sie „Systemkomponenten bereinigen“, bevor Sie die Datei verschieben oder löschen. Für den Alltag wird die installierte Version empfohlen.",
       "confirm": "Trotzdem aktivieren"
     }
   },
@@ -747,7 +747,7 @@
     },
     "client": {
       "title": "Client einrichten",
-      "desc": "Diesen Befehl in den MCP-Einstellungen des KI-Clients hinzufügen (stdio). Argus muss laufen, während der Client Daten liest.",
+      "desc": "Diesen Befehl in den MCP-Einstellungen des KI-Clients hinzufügen (stdio). karamaExplorer muss laufen, während der Client Daten liest.",
       "copyConfig": "Konfiguration kopieren",
       "copyCommand": "Befehl kopieren",
       "config": "MCP-Konfiguration",
@@ -755,10 +755,10 @@
     },
     "prompt": {
       "title": "Einrichtung durch den KI-Client",
-      "desc": "Diese Anweisung kopieren und an einen KI-Client senden, der Befehle ausführen oder Dateien bearbeiten kann; der Client trägt Argus in seine eigene MCP-Konfiguration ein.",
+      "desc": "Diese Anweisung kopieren und an einen KI-Client senden, der Befehle ausführen oder Dateien bearbeiten kann; der Client trägt karamaExplorer in seine eigene MCP-Konfiguration ein.",
       "copy": "Anweisung kopieren",
       "what": "Anweisung",
-      "text": "Fügen Sie Argus als lokalen MCP-Server (Name argus, Transport stdio, Befehl `{program}`, Argumente `{args}`) zur MCP-Konfiguration dieses KI-Clients hinzu und erklären Sie, wie sie neu geladen wird, damit die Änderung wirksam wird."
+      "text": "Fügen Sie karamaExplorer als lokalen MCP-Server (Name argus, Transport stdio, Befehl `{program}`, Argumente `{args}`) zur MCP-Konfiguration dieses KI-Clients hinzu und erklären Sie, wie sie neu geladen wird, damit die Änderung wirksam wird."
     }
   },
   "fonts": {
@@ -775,7 +775,7 @@
   },
   "unread": {
     "title": "Einstellungsdatei konnte nicht gelesen werden",
-    "notice": "Diese Sitzung verwendet die Standardeinstellungen und speichert keine Änderungen; Verlauf, Tastenkombination und Updatesuche sind angehalten. Schließen Sie das Programm, das die Datei verwendet, und starten Sie Argus neu, um Ihre Einstellungen wiederherzustellen."
+    "notice": "Diese Sitzung verwendet die Standardeinstellungen und speichert keine Änderungen; Verlauf, Tastenkombination und Updatesuche sind angehalten. Schließen Sie das Programm, das die Datei verwendet, und starten Sie karamaExplorer neu, um Ihre Einstellungen wiederherzustellen."
   },
   "search": {
     "placeholder": "Einstellungen suchen",
@@ -783,27 +783,27 @@
   },
   "transfer": {
     "title": "Konfigurationsdatei",
-    "desc": "Einstellungen und Oberflächeneinstellungen in eine Datei exportieren, um sie auf einem anderen Computer oder nach einer Neuinstallation zu importieren. Argus wird nach dem Import neu gestartet.",
+    "desc": "Einstellungen und Oberflächeneinstellungen in eine Datei exportieren, um sie auf einem anderen Computer oder nach einer Neuinstallation zu importieren. karamaExplorer wird nach dem Import neu gestartet.",
     "excluded": "Ohne Verlauf und gerätespezifische Einstellungen (Autostart bei der Anmeldung, Berechtigungen, KI-Zugriff, GPU, Ordner und Fensterpositionen).",
     "export": "Exportieren…",
     "import": "Importieren…",
-    "filter": "Argus-Konfiguration",
-    "fileStem": "Argus-Konfiguration",
+    "filter": "karamaExplorer-Konfiguration",
+    "fileStem": "karamaExplorer-Konfiguration",
     "exported": "Konfigurationsdatei wurde exportiert.",
     "confirm": {
       "title": "Konfiguration importieren",
-      "body": "Dadurch werden die aktuellen Einstellungen und Oberflächeneinstellungen ersetzt, anschließend wird Argus neu gestartet.\n\nExportiert aus Argus {version}, {time}",
+      "body": "Dadurch werden die aktuellen Einstellungen und Oberflächeneinstellungen ersetzt, anschließend wird karamaExplorer neu gestartet.\n\nExportiert aus karamaExplorer {version}, {time}",
       "action": "Importieren und neu starten"
     },
     "error": {
       "export": "Konfigurationsdatei konnte nicht exportiert werden: {error}",
       "read": "Konfigurationsdatei konnte nicht gelesen werden: {error}",
       "tooLarge": "Die Konfigurationsdatei überschreitet 4 MiB und kann nicht importiert werden.",
-      "notConfig": "Die ausgewählte Datei ist keine Argus-Konfigurationsdatei.",
-      "newerVersion": "Diese Konfigurationsdatei wurde von einer neueren Version von Argus exportiert. Aktualisieren Sie zuerst Argus.",
+      "notConfig": "Die ausgewählte Datei ist keine karamaExplorer-Konfigurationsdatei.",
+      "newerVersion": "Diese Konfigurationsdatei wurde von einer neueren Version von karamaExplorer exportiert. Aktualisieren Sie zuerst karamaExplorer.",
       "corrupt": "Die Konfigurationsdatei ist beschädigt und kann nicht importiert werden.",
       "apply": "Konfiguration konnte nicht importiert werden: {error}",
-      "restart": "Die Konfiguration wurde importiert, aber Argus konnte nicht neu gestartet werden: {error}"
+      "restart": "Die Konfiguration wurde importiert, aber karamaExplorer konnte nicht neu gestartet werden: {error}"
     }
   },
   "confirmEnd": {
@@ -816,11 +816,11 @@
     "title": "Portable Version entfernen",
     "desc": "Stellen Sie vor dem Löschen der Programmdatei den Task-Manager wieder her, deinstallieren Sie den privilegierten Dienst und entfernen Sie geplante Aufgabe sowie Autostart in einem Schritt.",
     "activeSummary": "Derzeit aktiv: {items}. Bereinigen Sie diese vor dem Löschen, um Dienst-Reste oder fehlerhafte Task-Manager-Verknüpfungen zu vermeiden.",
-    "cleanSummary": "Keine Systemkomponenten aktiv. Sie können Argus beenden und die Datei direkt löschen.",
+    "cleanSummary": "Keine Systemkomponenten aktiv. Sie können karamaExplorer beenden und die Datei direkt löschen.",
     "open": "Systemkomponenten bereinigen",
     "dialogTitle": "Systemkomponenten der portablen Version bereinigen",
     "dialogLead": "Aktive Systemelemente werden in sicherer Reihenfolge wiederhergestellt und entfernt (bei Bedarf mit einer Administratorabfrage):",
-    "sharedScope": "Die Task-Manager-Ersetzung und der privilegierte Dienst gelten für den gesamten PC und werden auch entfernt, wenn ein anderes Konto oder ein installiertes Argus sie aktiviert hat. „Als Administrator ausführen“ und der Start bei der Anmeldung werden nur für dieses Konto bereinigt.",
+    "sharedScope": "Die Task-Manager-Ersetzung und der privilegierte Dienst gelten für den gesamten PC und werden auch entfernt, wenn ein anderes Konto oder ein installiertes karamaExplorer sie aktiviert hat. „Als Administrator ausführen“ und der Start bei der Anmeldung werden nur für dieses Konto bereinigt.",
     "statusWillRestore": "Stellt den Windows Task-Manager wieder her",
     "statusWillUninstall": "Stoppt und entfernt Dienst sowie geschützte Dateien",
     "statusWillRemove": "Wird entfernt",
@@ -835,14 +835,14 @@
     "run": "Bereinigen",
     "running": "Systemkomponenten werden bereinigt; bestätigen Sie ggf. die Administratorabfrage…",
     "doneTitle": "Systemkomponenten bereinigt",
-    "doneBody": "Sie können Argus jetzt beenden und die portable Datei löschen.",
-    "doneDeletePending": "Der privilegierte Dienst ist zum Entfernen vorgemerkt und wird nach dem Schließen zugehöriger Programme oder einem Neustart vollständig entfernt. Sie können Argus jetzt beenden und die Datei löschen.",
-    "doneCopyLocked": "Dienst, geplante Aufgabe und Task-Manager-Ersetzung wurden entfernt; die laufende geschützte Kopie wird beim nächsten Windows-Neustart gelöscht. Sie können Argus jetzt beenden und die portable Datei löschen.",
+    "doneBody": "Sie können karamaExplorer jetzt beenden und die portable Datei löschen.",
+    "doneDeletePending": "Der privilegierte Dienst ist zum Entfernen vorgemerkt und wird nach dem Schließen zugehöriger Programme oder einem Neustart vollständig entfernt. Sie können karamaExplorer jetzt beenden und die Datei löschen.",
+    "doneCopyLocked": "Dienst, geplante Aufgabe und Task-Manager-Ersetzung wurden entfernt; die laufende geschützte Kopie wird beim nächsten Windows-Neustart gelöscht. Sie können karamaExplorer jetzt beenden und die portable Datei löschen.",
     "doneDataLeft": "Einige Dateien in diesen Ordnern sind noch belegt und können nach dem Beenden manuell gelöscht werden: {paths}",
-    "nothingToClean": "Keine Systemkomponenten zu bereinigen. Sie können Argus beenden und die Datei direkt löschen.",
+    "nothingToClean": "Keine Systemkomponenten zu bereinigen. Sie können karamaExplorer beenden und die Datei direkt löschen.",
     "uncertain": "Der Status einiger Systemkomponenten konnte nicht geprüft werden. Führen Sie vor dem Löschen der Datei die Bereinigung aus; sie prüft erneut und entfernt, was noch aktiv ist.",
     "revealAndQuit": "Datei anzeigen & beenden",
-    "quitOnly": "Argus beenden",
+    "quitOnly": "karamaExplorer beenden",
     "failed": "Bereinigung fehlgeschlagen: {error}"
   },
   "nameMarks": {

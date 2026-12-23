@@ -1,14 +1,14 @@
 {
-  "updated": "Argus עודכן לגרסה {version}.",
+  "updated": "karamaExplorer עודכן לגרסה {version}.",
   "whatsNew": "מה חדש",
-  "readyToast": "Argus {version} מוכן להתקנה",
-  "availableToast": "Argus {version} זמין",
+  "readyToast": "karamaExplorer {version} מוכן להתקנה",
+  "availableToast": "karamaExplorer {version} זמין",
   "view": "הצג",
   "openDialog": "הצג את החידושים",
   "button": {
-    "title": "Argus {version} מוכן. לחיצה מציגה את החידושים ומאפשרת להתקין אותו",
-    "availableTitle": "Argus {version} זמין. לחיצה מציגה את החידושים",
-    "downloadingTitle": "מוריד את Argus {version}. ניתן יהיה להתקין אותו בסיום. לחיצה מציגה את החידושים"
+    "title": "karamaExplorer {version} מוכן. לחיצה מציגה את החידושים ומאפשרת להתקין אותו",
+    "availableTitle": "karamaExplorer {version} זמין. לחיצה מציגה את החידושים",
+    "downloadingTitle": "מוריד את karamaExplorer {version}. ניתן יהיה להתקין אותו בסיום. לחיצה מציגה את החידושים"
   },
   "badge": {
     "ready": "התקן את {version}",
@@ -19,11 +19,11 @@
     "dismiss": "אל תזכיר לי על גרסה זו"
   },
   "dialog": {
-    "ready": "Argus {version} מוכן",
-    "available": "Argus {version} זמין",
-    "downloading": "מוריד את Argus {version}",
+    "ready": "karamaExplorer {version} מוכן",
+    "available": "karamaExplorer {version} זמין",
+    "downloading": "מוריד את karamaExplorer {version}",
     "installing": "מפעיל את תוכנית ההתקנה",
-    "installed": "מה חדש ב-Argus {version}",
+    "installed": "מה חדש ב-karamaExplorer {version}",
     "current": "הגרסה הנוכחית",
     "previous": "לפני העדכון",
     "next": "גרסה חדשה",
@@ -43,7 +43,7 @@
     "earlier": "הערות לגרסאות קודמות זמינות ב-GitHub.",
     "empty": "אין הערות גרסה להצגה כאן; ניתן לעיין בגרסאות ב-GitHub.",
     "language": "חלק מהערות גרסה אלה זמינות בסינית בלבד.",
-    "hint": "ההתקנה דורשת הרשאת מנהל מערכת. Argus ייסגר לזמן קצר וייפתח מחדש באותו דף בסיום ההתקנה.",
+    "hint": "ההתקנה דורשת הרשאת מנהל מערכת. karamaExplorer ייסגר לזמן קצר וייפתח מחדש באותו דף בסיום ההתקנה.",
     "portable": "הגרסה הניידת אינה מתעדכנת אוטומטית. יש להוריד את הגרסה החדשה מדף ההפצה.",
     "github": "הצג ב-GitHub",
     "website": "הצג את יומן השינויים המלא באתר",
@@ -55,8 +55,8 @@
   },
   "service": {
     "title": "לעדכן את השירות בעל ההרשאות?",
-    "body": "גרסת השירות בעל ההרשאות היא {serviceVersion}, והיא אינה תואמת ל-Argus {version}. ייתכן שחלק מהתכונות לא יפעלו. העדכון דורש הרשאת מנהל מערכת.",
-    "bodyOlder": "השירות בעל ההרשאות ישן יותר ואינו תואם ל-Argus {version}. פעולות ונתונים התלויים בשירות לא יהיו זמינים עד לעדכון. העדכון דורש הרשאת מנהל מערכת.",
+    "body": "גרסת השירות בעל ההרשאות היא {serviceVersion}, והיא אינה תואמת ל-karamaExplorer {version}. ייתכן שחלק מהתכונות לא יפעלו. העדכון דורש הרשאת מנהל מערכת.",
+    "bodyOlder": "השירות בעל ההרשאות ישן יותר ואינו תואם ל-karamaExplorer {version}. פעולות ונתונים התלויים בשירות לא יהיו זמינים עד לעדכון. העדכון דורש הרשאת מנהל מערכת.",
     "confirm": "עדכן שירות"
   },
   "notification": {

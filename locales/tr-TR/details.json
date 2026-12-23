@@ -96,10 +96,10 @@
   "gpuDedicated": "Ayrılmış GPU belleği",
   "gpuShared": "Paylaşılan GPU belleği",
   "powerTrend": "{level} · eğilim: {trend}",
-  "netNeedsAdmin": "Görüntülemek için Argus'u yönetici olarak çalıştırın",
+  "netNeedsAdmin": "Görüntülemek için karamaExplorer'u yönetici olarak çalıştırın",
   "threads": "İş parçacıkları",
   "handles": "Tanıtıcılar",
-  "noAccess": "Geçerli izinlerle komut satırı ve kullanıcı bilgileri kullanılamıyor. Argus'u yönetici olarak çalıştırmayı deneyin.",
+  "noAccess": "Geçerli izinlerle komut satırı ve kullanıcı bilgileri kullanılamıyor. karamaExplorer'u yönetici olarak çalıştırmayı deneyin.",
   "product": "Ürün",
   "version": "Sürüm",
   "copy": {
@@ -146,7 +146,7 @@
     "expired": "sertifikanın süresi dolmuş",
     "damaged": "imza verileri veya sertifika gereksinimleri karşılamıyor",
     "unconfirmed": "Doğrulanamıyor",
-    "unconfirmedHint": "Dosyada dijital imza var, ancak bu bilgisayarda onu doğrulamak için gereken veren sertifikaları yok. Argus bunları çevrimiçi almaz.",
+    "unconfirmedHint": "Dosyada dijital imza var, ancak bu bilgisayarda onu doğrulamak için gereken veren sertifikaları yok. karamaExplorer bunları çevrimiçi almaz.",
     "checking": "Denetleniyor…"
   }
 }

@@ -14,14 +14,14 @@ test("machine-changing smoke tests run only where the machine is disposable", ()
 });
 
 test("registry values, service states and the SID are read from the tools' output", () => {
-  const reg = "\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\taskmgr.exe\r\n    Debugger    REG_SZ    \"C:\\Program Files\\Argus Privileged\\argus-taskmgr-launcher.exe\"\r\n    Empty    REG_SZ\r\n";
-  assert.equal(parseRegistryValue(reg, "debugger"), '"C:\\Program Files\\Argus Privileged\\argus-taskmgr-launcher.exe"');
+  const reg = "\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\taskmgr.exe\r\n    Debugger    REG_SZ    \"C:\\Program Files\\karamaExplorer Privileged\\argus-taskmgr-launcher.exe\"\r\n    Empty    REG_SZ\r\n";
+  assert.equal(parseRegistryValue(reg, "debugger"), '"C:\\Program Files\\karamaExplorer Privileged\\argus-taskmgr-launcher.exe"');
   assert.equal(parseRegistryValue(reg, "Empty"), "");
   assert.equal(parseRegistryValue(reg, "Other"), null);
 
-  const sc = "\r\nSERVICE_NAME: ArgusPrivileged\r\n        TYPE               : 10  WIN32_OWN_PROCESS\r\n        STATE              : 4  RUNNING\r\n";
-  assert.equal(serviceState("ArgusPrivileged", () => ({ status: 0, stdout: sc })), "RUNNING");
-  assert.equal(serviceState("ArgusPrivileged", () => ({ status: 1060, stdout: "" })), null);
+  const sc = "\r\nSERVICE_NAME: KaramaExplorerPrivileged\r\n        TYPE               : 10  WIN32_OWN_PROCESS\r\n        STATE              : 4  RUNNING\r\n";
+  assert.equal(serviceState("KaramaExplorerPrivileged", () => ({ status: 0, stdout: sc })), "RUNNING");
+  assert.equal(serviceState("KaramaExplorerPrivileged", () => ({ status: 1060, stdout: "" })), null);
 
   assert.equal(currentSid(() => ({ status: 0, stdout: '"runner\\runneradmin","S-1-5-21-1-2-3-500"\r\n' })), "S-1-5-21-1-2-3-500");
   assert.throws(() => currentSid(() => ({ status: 1, stdout: "", stderr: "denied" })));

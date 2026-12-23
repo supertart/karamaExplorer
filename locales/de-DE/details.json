@@ -96,10 +96,10 @@
   "gpuDedicated": "Dedizierter GPU-Speicher",
   "gpuShared": "Gemeinsamer GPU-Speicher",
   "powerTrend": "{level} · Trend: {trend}",
-  "netNeedsAdmin": "Führen Sie Argus als Administrator aus, um es anzuzeigen",
+  "netNeedsAdmin": "Führen Sie karamaExplorer als Administrator aus, um es anzuzeigen",
   "threads": "Threads",
   "handles": "Handles",
-  "noAccess": "Die aktuellen Rechte reichen zum Lesen von Befehlszeile und Benutzerinformationen nicht aus. Argus als Administrator starten und erneut versuchen.",
+  "noAccess": "Die aktuellen Rechte reichen zum Lesen von Befehlszeile und Benutzerinformationen nicht aus. karamaExplorer als Administrator starten und erneut versuchen.",
   "product": "Produkt",
   "version": "Version",
   "copy": {
@@ -146,7 +146,7 @@
     "expired": "das Zertifikat ist abgelaufen",
     "damaged": "die Signaturdaten oder das Zertifikat erfüllen die Anforderungen nicht",
     "unconfirmed": "Nicht bestätigbar",
-    "unconfirmedHint": "Die Datei hat eine digitale Signatur, aber auf diesem Computer fehlen die ausstellenden Zertifikate, die zur Bestätigung nötig sind. Argus ruft sie nicht online ab.",
+    "unconfirmedHint": "Die Datei hat eine digitale Signatur, aber auf diesem Computer fehlen die ausstellenden Zertifikate, die zur Bestätigung nötig sind. karamaExplorer ruft sie nicht online ab.",
     "checking": "Wird geprüft…"
   }
 }

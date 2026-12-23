@@ -99,10 +99,10 @@
   "gpuDedicated": "Mémoire GPU dédiée",
   "gpuShared": "Mémoire GPU partagée",
   "powerTrend": "{level} · tendance : {trend}",
-  "netNeedsAdmin": "Exécutez Argus en tant qu’administrateur pour afficher",
+  "netNeedsAdmin": "Exécutez karamaExplorer en tant qu’administrateur pour afficher",
   "threads": "Threads",
   "handles": "Handles",
-  "noAccess": "Les droits actuels ne permettent pas de lire la ligne de commande ni les informations sur l’utilisateur. Réessayez en exécutant Argus en tant qu’administrateur.",
+  "noAccess": "Les droits actuels ne permettent pas de lire la ligne de commande ni les informations sur l’utilisateur. Réessayez en exécutant karamaExplorer en tant qu’administrateur.",
   "product": "Produit",
   "version": "Version",
   "copy": {
@@ -149,7 +149,7 @@
     "expired": "le certificat a expiré",
     "damaged": "les données de signature ou le certificat ne sont pas conformes",
     "unconfirmed": "Impossible à confirmer",
-    "unconfirmedHint": "Le fichier porte une signature numérique, mais il manque sur cet ordinateur les certificats émetteurs nécessaires pour la confirmer. Argus ne les récupère pas en ligne.",
+    "unconfirmedHint": "Le fichier porte une signature numérique, mais il manque sur cet ordinateur les certificats émetteurs nécessaires pour la confirmer. karamaExplorer ne les récupère pas en ligne.",
     "checking": "Vérification…"
   }
 }

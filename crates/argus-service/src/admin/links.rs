@@ -48,7 +48,7 @@ fn registry_string(
 }
 pub(super) fn original(id: &str, current: &Path) -> PathBuf {
     use windows::Win32::System::Registry::HKEY_LOCAL_MACHINE;
-    if id != "dev.argus.taskmanager" || !crate::taskmgr::is_interface_copy(current) {
+    if id != "dev.karama.explorer" || !crate::taskmgr::is_interface_copy(current) {
         return current.into();
     }
     let key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Argus";
@@ -110,7 +110,7 @@ fn properties(store: &IPropertyStore, id: &str, launcher: &Path, icon: &Path) ->
         (&APP_ID, id.to_owned()),
         (&RELAUNCH, command(id, launcher)),
         (&RELAUNCH_ICON, format!("{},0", icon.display())),
-        (&RELAUNCH_NAME, "Argus".into()),
+        (&RELAUNCH_NAME, "karamaExplorer".into()),
     ] {
         unsafe { store.SetValue(key, &PROPVARIANT::from(value.as_str())) }.map_err(win)?;
     }
@@ -284,7 +284,7 @@ fn wanted(targets: &Targets, target: &Path, args: &str) -> bool {
     args.is_empty()
         && (same_path(target, source)
             || is_copy(target, targets.id)
-            || (targets.id == "dev.argus.taskmanager" && crate::taskmgr::is_interface_copy(target)))
+            || (targets.id == "dev.karama.explorer" && crate::taskmgr::is_interface_copy(target)))
 }
 /// The path and arguments of a loaded shortcut.
 unsafe fn read_link(link: &IShellLinkW) -> Result<(PathBuf, String)> {
@@ -466,10 +466,11 @@ mod tests {
 
     #[test]
     fn only_what_starts_the_moved_launcher_follows_it() {
-        let id = "dev.argus.taskmanager";
-        let account = r"dev.argus.taskmanager\S-1-5-21-1-2-3-1001\argus-launcher.exe";
-        let moved = PathBuf::from(r"C:\Program Files\Argus Runtime").join(account);
-        let launcher = PathBuf::from(r"C:\Program Files\Argus Privileged\runtime").join(account);
+        let id = "dev.karama.explorer";
+        let account = r"dev.karama.explorer\S-1-5-21-1-2-3-1001\argus-launcher.exe";
+        let moved = PathBuf::from(r"C:\Program Files\karamaExplorer Runtime").join(account);
+        let launcher =
+            PathBuf::from(r"C:\Program Files\karamaExplorer Privileged\runtime").join(account);
         let entry =
             |program: &Path| format!("\"{}\" --argus-launch {id} --hidden", program.display());
         assert_eq!(
@@ -503,7 +504,7 @@ mod tests {
             "",
             "--hidden",
             "--argus-launch other",
-            "--argus-launch dev.argus.taskmanager --x",
+            "--argus-launch dev.karama.explorer --x",
         ] {
             assert!(!wanted(&follow, &moved, args), "{args}");
         }

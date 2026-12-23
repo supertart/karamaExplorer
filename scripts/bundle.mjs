@@ -23,7 +23,7 @@ export function validateBuildInfo(info, version) {
   return info;
 }
 function readBuildInfo(binary, version) {
-  const identifier = `dev.argus.taskmanager.test.bundle-info-${process.pid}`;
+  const identifier = `dev.karama.explorer.test.bundle-info-${process.pid}`;
   try {
     // An older executable that does not recognize the query stays hidden in
     // an isolated profile until the timeout; it cannot activate the installed app.

@@ -137,7 +137,7 @@
     "expired": "憑證已過期",
     "damaged": "簽章資料或憑證不符合要求",
     "unconfirmed": "無法確認",
-    "unconfirmedHint": "檔案帶有數位簽章，但此電腦缺少確認其憑證所需的上層憑證，Argus 不會連網取得。",
+    "unconfirmedHint": "檔案帶有數位簽章，但此電腦缺少確認其憑證所需的上層憑證，karamaExplorer 不會連網取得。",
     "checking": "正在驗證…"
   }
 }

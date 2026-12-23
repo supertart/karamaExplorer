@@ -29,7 +29,7 @@
   "background": {
     "notice": {
       "minimized": "창이 최소화된 동안 리소스 사용량을 줄이기 위해 새로 고침 간격을 {from}초에서 {to}초로 늘렸습니다.",
-      "tray": "Argus가 시스템 트레이에 있는 동안 리소스 사용량을 줄이기 위해 새로 고침 간격을 {from}초에서 {to}초로 늘렸습니다.",
+      "tray": "karamaExplorer가 시스템 트레이에 있는 동안 리소스 사용량을 줄이기 위해 새로 고침 간격을 {from}초에서 {to}초로 늘렸습니다.",
       "adjust": "간격 조절",
       "quiet": "다시 알리지 않기"
     }
@@ -92,11 +92,11 @@
     "holdHint": "프로세스 또는 성능 페이지에서 Ctrl 키를 누르고 있는 동안 새로 고침이 일시 중지됩니다.",
     "interval": "{seconds}초마다 새로 고침",
     "version": "v{version}",
-    "versionHint": "Argus {version} · {build}\n클릭하면 이 버전의 변경 사항을 볼 수 있습니다. 마우스 오른쪽 버튼을 클릭하면 버전 번호가 복사됩니다."
+    "versionHint": "karamaExplorer {version} · {build}\n클릭하면 이 버전의 변경 사항을 볼 수 있습니다. 마우스 오른쪽 버튼을 클릭하면 버전 번호가 복사됩니다."
   },
   "star": {
-    "title": "GitHub에서 Argus에 별을 눌러 주세요",
-    "body": "Argus는 무료 오픈 소스 앱입니다. GitHub에서 별을 눌러 주시면 더 많은 사람에게 Argus를 알리고 개발을 이어 가는 데 도움이 됩니다.",
+    "title": "GitHub에서 karamaExplorer에 별을 눌러 주세요",
+    "body": "karamaExplorer는 무료 오픈 소스 앱입니다. GitHub에서 별을 눌러 주시면 더 많은 사람에게 karamaExplorer를 알리고 개발을 이어 가는 데 도움이 됩니다.",
     "open": "GitHub로 이동",
     "quiet": "다시 알리지 않기",
     "off": "GitHub 별 알림을 껐습니다. 설정에서 다시 켤 수 있습니다.",

@@ -242,7 +242,7 @@
     "limitHistory": "기록",
     "limitLogged": "발생 기록 있음",
     "limitNever": "기록 없음",
-    "limitHistoryHint": "Argus 시작 이전의 이력이 포함될 수 있습니다.",
+    "limitHistoryHint": "karamaExplorer 시작 이전의 이력이 포함될 수 있습니다.",
     "columnCoreType": "유형",
     "pCore": "P 코어",
     "eCore": "E 코어",
@@ -353,7 +353,7 @@
     "unavailable": "표시할 디스크 세부 정보가 없습니다.",
     "held": {
       "title": "자동 읽기 일시 중지됨",
-      "reason": "지난번 디스크 세부 정보를 읽는 도중이나 읽은 직후에 Argus가 비정상적으로 종료되었습니다. 당시 Windows가 다운됐다면 다시 읽을 때 같은 문제가 발생할 수 있습니다. 정보를 읽은 뒤 Argus가 2분 동안 정상적으로 작동하면 자동 읽기가 재개됩니다.",
+      "reason": "지난번 디스크 세부 정보를 읽는 도중이나 읽은 직후에 karamaExplorer가 비정상적으로 종료되었습니다. 당시 Windows가 다운됐다면 다시 읽을 때 같은 문제가 발생할 수 있습니다. 정보를 읽은 뒤 karamaExplorer가 2분 동안 정상적으로 작동하면 자동 읽기가 재개됩니다.",
       "read": "그래도 읽기"
     },
     "performanceUnavailable": "현재 디스크 성능 카운터를 읽을 수 없습니다.",
@@ -670,7 +670,7 @@
     "sensors": "GPU 센서",
     "average": "1초 평균 전력",
     "slowdownTime": "클럭 제한 시간",
-    "sinceStart": "Argus 시작 이후",
+    "sinceStart": "karamaExplorer 시작 이후",
     "powerCapTime": "전력 한도",
     "driverThermalTime": "온도 제한(드라이버)",
     "hardwareThermalTime": "온도 제한(하드웨어)"

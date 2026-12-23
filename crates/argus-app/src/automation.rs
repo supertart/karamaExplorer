@@ -1,20 +1,25 @@
-//! Read-only access for AI clients over the Model Context Protocol.
-//!
-//! An AI client starts `argus --mcp`, the bridge, and speaks MCP with it over
-//! its standard input and output (`mcp`). The bridge turns each tool call
-//! into a `Query` (`tools`) and asks the running Argus over a local pipe
-//! (`protocol`); the instance answers from what it has already measured
-//! (`answers`), without sampling again. The answers are their own types,
-//! not the collection layer's, so that renaming an internal field does not
-//! change what clients read; what they leave out on purpose (command lines,
-//! window titles, accounts, connections) is listed in `answers`.
-//!
-//! The transport is the host's: a named pipe on Windows.
-
-pub mod answers;
-pub mod format;
-pub mod mcp;
-pub mod protocol;
-pub mod tools;
-
-pub use protocol::{AccessStatus, LastAccess, Query, Refusal, Reply, Request};
+//! Inert legacy view model; the AI transport and query implementations are removed.
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AccessStatus {
+    pub listening: bool,
+    pub failure: Option<u32>,
+    pub program: String,
+    pub args: Vec<String>,
+    pub last: Option<LastAccess>,
+}
+impl AccessStatus {
+    pub fn command_line(&self) -> String {
+        String::new()
+    }
+    pub fn client_config(&self) -> String {
+        String::new()
+    }
+}
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct LastAccess {
+    pub at: i64,
+    pub client: Option<String>,
+}

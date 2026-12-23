@@ -924,7 +924,7 @@ pub(crate) mod tests {
 
     #[test]
     fn path_failures_preserve_the_existing_service_error_codes() {
-        let install_dir = Path::new(r"C:\Program Files\Argus Privileged");
+        let install_dir = Path::new(r"C:\Program Files\karamaExplorer Privileged");
         assert_eq!(PathError::Os(5).code(), 5);
         assert_eq!(
             PathError::Os(5).code_for(Path::new(r"C:\Program Files"), install_dir),
@@ -946,37 +946,37 @@ pub(crate) mod tests {
 
     #[test]
     fn protected_paths_encode_their_exact_location_and_failure_reason() {
-        let root = Path::new(r"C:\Program Files\Argus Privileged");
-        let legacy = Path::new(r"C:\Program Files\Argus Runtime");
+        let root = Path::new(r"C:\Program Files\karamaExplorer Privileged");
+        let legacy = Path::new(r"C:\Program Files\karamaExplorer Runtime");
         for (path, expected) in [
             (r"C:\Program Files", Some(UnsafeTarget::ProgramFiles)),
             (r"c:\program files", Some(UnsafeTarget::ProgramFiles)),
             (
-                r"C:\Program Files\Argus Privileged",
+                r"C:\Program Files\karamaExplorer Privileged",
                 Some(UnsafeTarget::ProtectedDir),
             ),
             (
-                r"c:\program files\argus privileged",
+                r"c:\program files\karamaexplorer privileged",
                 Some(UnsafeTarget::ProtectedDir),
             ),
             (
-                r"C:\Program Files\Argus Privileged\owner.sid",
+                r"C:\Program Files\karamaExplorer Privileged\owner.sid",
                 Some(UnsafeTarget::ProtectedItem),
             ),
             (
-                r"C:\Program Files\Argus Privileged\runtime\dev.argus\S-1-5-21-1-2-3-1001",
+                r"C:\Program Files\karamaExplorer Privileged\runtime\dev.argus\S-1-5-21-1-2-3-1001",
                 Some(UnsafeTarget::ProtectedItem),
             ),
             (
-                r"C:\Program Files\Argus Runtime",
+                r"C:\Program Files\karamaExplorer Runtime",
                 Some(UnsafeTarget::LegacyRuntimeDir),
             ),
             (
-                r"C:\Program Files\Argus Runtime\dev.argus\S-1-5-21-1-2-3-1001",
+                r"C:\Program Files\karamaExplorer Runtime\dev.argus\S-1-5-21-1-2-3-1001",
                 Some(UnsafeTarget::LegacyRuntimeItem),
             ),
             (r"C:\Program Files\Other App", None),
-            (r"C:\Program Files\Argus Privileged 2", None),
+            (r"C:\Program Files\karamaExplorer Privileged 2", None),
             (r"D:\Tools\Argus", None),
         ] {
             assert_eq!(

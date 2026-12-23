@@ -10,8 +10,11 @@ fn main() {
     let version = std::env::var("CARGO_PKG_VERSION").unwrap();
     for (bin, description) in [
         // Also the administrator startup's argus-launcher.exe.
-        ("argus-taskmgr-launcher", "Argus Launcher"),
-        ("argus-taskmgr-recover", "Argus Task Manager Recovery"),
+        ("argus-taskmgr-launcher", "karamaExplorer Launcher"),
+        (
+            "argus-taskmgr-recover",
+            "karamaExplorer Task Manager Recovery",
+        ),
     ] {
         app_resource::configure(&app_resource::Program {
             bin,

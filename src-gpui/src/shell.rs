@@ -264,13 +264,13 @@ fn test_animations() -> Option<bool> {
 }
 
 /// Whether this is an explicitly isolated test instance (`--test` with a
-/// `dev.argus.taskmanager.test.*` identifier): the only one test overrides
+/// `dev.karama.explorer.test.*` identifier): the only one test overrides
 /// reach.
 fn isolated_test() -> bool {
     let args: Vec<_> = std::env::args().collect();
     args.iter().any(|arg| arg == "--test")
         && args.windows(2).any(|pair| {
-            pair[0] == "--identifier" && pair[1].starts_with("dev.argus.taskmanager.test.")
+            pair[0] == "--identifier" && pair[1].starts_with("dev.karama.explorer.test.")
         })
 }
 

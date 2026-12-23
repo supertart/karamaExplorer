@@ -110,7 +110,7 @@ impl Request {
     }
 }
 fn name(nonce: &str, suffix: &str) -> Vec<u16> {
-    wide(&format!("Local\\Argus.Admin.{nonce}.{suffix}"))
+    wide(&format!("Local\\karamaExplorer.Admin.{nonce}.{suffix}"))
 }
 fn event(nonce: &str, suffix: &str, create: bool) -> Result<Handle> {
     let name = name(nonce, suffix);

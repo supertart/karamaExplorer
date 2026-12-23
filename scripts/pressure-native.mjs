@@ -35,7 +35,7 @@ const output = resolve("target/native-validation", label);
 const logs = [];
 assert(!existsSync(join(output, "result.json")), "use a new label to preserve earlier measurements");
 mkdirSync(output, { recursive: true });
-const identifier = `dev.argus.taskmanager.test.${label}`;
+const identifier = `dev.karama.explorer.test.${label}`;
 const [config] = testDirectories(identifier);
 mkdirSync(config, { recursive: true });
 writeFileSync(

@@ -334,8 +334,8 @@ mod tests {
         };
         for name in [
             "",
-            "ArgusPrivileged",
-            "argusprivilegeddev",
+            "KaramaExplorerPrivileged",
+            "karamaexplorerprivilegeddev",
             r"Foo\..\Bar",
             "a/b",
             "x\0",
@@ -606,7 +606,7 @@ mod tests {
         );
         assert!(
             Operation::ControlService {
-                name: "argusprivilegedDEV".into(),
+                name: "karamaexplorerprivilegedDEV".into(),
                 action: ServiceAction::Stop
             }
             .validate()
@@ -621,7 +621,12 @@ mod tests {
             .is_err()
         );
         // Argus's own service is never deleted through itself.
-        for name in ["ArgusPrivileged", "argusprivilegeddev", "", r"a\b"] {
+        for name in [
+            "KaramaExplorerPrivileged",
+            "karamaexplorerprivilegeddev",
+            "",
+            r"a\b",
+        ] {
             assert!(
                 Operation::DeleteService { name: name.into() }
                     .validate()

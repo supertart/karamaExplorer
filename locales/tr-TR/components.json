@@ -33,22 +33,22 @@
     },
     "show": {
       "title": "Sistem tepsisi simgesini göster",
-      "desc": "Kapalıyken Argus arka planda çalışmaya devam eder; örnekleme, geçmiş ve kurallar sürer.",
-      "exits": "Simgeyi gizlemek örneklemeyi, geçmişi ve kuralları etkilemez. Pencere kapatıldığında Argus arka planda kalmaz, kapanır.",
-      "onlyRelaunch": "Genel kısayol, görev çubuğu izleyicisi ve masaüstü izleyicisi kapalı: pencere kapatıldıktan sonra yalnızca Argus yeniden başlatılarak açılabilir."
+      "desc": "Kapalıyken karamaExplorer arka planda çalışmaya devam eder; örnekleme, geçmiş ve kurallar sürer.",
+      "exits": "Simgeyi gizlemek örneklemeyi, geçmişi ve kuralları etkilemez. Pencere kapatıldığında karamaExplorer arka planda kalmaz, kapanır.",
+      "onlyRelaunch": "Genel kısayol, görev çubuğu izleyicisi ve masaüstü izleyicisi kapalı: pencere kapatıldıktan sonra yalnızca karamaExplorer yeniden başlatılarak açılabilir."
     },
     "hide": {
       "title": "Sistem tepsisi simgesi gizlensin mi?",
       "confirm": "Simgeyi gizle",
-      "body": "Gizlendikten sonra pencereyi açmak için Argus'u yeniden başlatmanız gerekir. Arka plan örneklemesi ve kurallar normal şekilde sürer.",
+      "body": "Gizlendikten sonra pencereyi açmak için karamaExplorer'u yeniden başlatmanız gerekir. Arka plan örneklemesi ve kurallar normal şekilde sürer.",
       "toast": "Tepsi simgesi gizlendi. Bileşenler sayfasından istediğiniz zaman yeniden gösterebilirsiniz."
     },
     "closeQuit": {
-      "title": "Argus'tan çıkılsın mı?",
+      "title": "karamaExplorer'tan çıkılsın mı?",
       "body": {
-        "both": "Görev çubuğu izleyicisi ve masaüstü izleyicisi Argus ile birlikte kapanır. “Çalışmaya devam et”, “Pencere kapatıldığında arka planda çalışmaya devam et” ayarını açar.",
-        "taskbar": "Görev çubuğu izleyicisi Argus ile birlikte kapanır. “Çalışmaya devam et”, “Pencere kapatıldığında arka planda çalışmaya devam et” ayarını açar.",
-        "desktop": "Masaüstü izleyicisi Argus ile birlikte kapanır. “Çalışmaya devam et”, “Pencere kapatıldığında arka planda çalışmaya devam et” ayarını açar."
+        "both": "Görev çubuğu izleyicisi ve masaüstü izleyicisi karamaExplorer ile birlikte kapanır. “Çalışmaya devam et”, “Pencere kapatıldığında arka planda çalışmaya devam et” ayarını açar.",
+        "taskbar": "Görev çubuğu izleyicisi karamaExplorer ile birlikte kapanır. “Çalışmaya devam et”, “Pencere kapatıldığında arka planda çalışmaya devam et” ayarını açar.",
+        "desktop": "Masaüstü izleyicisi karamaExplorer ile birlikte kapanır. “Çalışmaya devam et”, “Pencere kapatıldığında arka planda çalışmaya devam et” ayarını açar."
       },
       "keep": "Çalışmaya devam et",
       "quit": "Yine de çık",
@@ -216,7 +216,7 @@
   },
   "desktop": {
     "title": "Masaüstü izleyicisi",
-    "desc": "Seçilen değerleri masaüstündeki küçük bir pencerede gösterir. Argus'u açmak için çift tıklayın, menüyü açmak için sağ tıklayın.",
+    "desc": "Seçilen değerleri masaüstündeki küçük bir pencerede gösterir. karamaExplorer'u açmak için çift tıklayın, menüyü açmak için sağ tıklayın.",
     "layout": {
       "title": "Düzen",
       "desc": "Panel, cihaz gruplarını dikey olarak üst üste dizer; şerit onları yatay olarak sıralar ve yer kalmadığında gruplar arasında alt satıra geçer.",
@@ -257,7 +257,7 @@
       "title": "Opaklık"
     },
     "menu": {
-      "open": "Argus'u aç",
+      "open": "karamaExplorer'u aç",
       "topmost": "Her zaman üstte",
       "locked": "Konumu kilitle",
       "settings": "Bileşen ayarları…",
@@ -485,14 +485,14 @@
     }
   },
   "panel": {
-    "label": "Argus hızlı paneli",
-    "open": "Argus'u aç",
+    "label": "karamaExplorer hızlı paneli",
+    "open": "karamaExplorer'u aç",
     "busiest": "En yoğun",
     "update": "{version} sürümü hazır",
     "updateHint": "Neyin değiştiğini görün ve yükleyin",
     "install": "Güncelle",
     "settings": "Sistem tepsisi ayarları",
-    "quit": "Argus'tan çık"
+    "quit": "karamaExplorer'tan çık"
   },
   "card": {
     "click": "Tıklama: pencereyi göster veya gizle",

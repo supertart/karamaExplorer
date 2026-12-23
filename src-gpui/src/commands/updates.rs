@@ -26,7 +26,7 @@ pub fn set_update_settings(
     app: &Host,
     check: bool,
     channel: UpdateChannel,
-    route: UpdateRoute,
+    _route: UpdateRoute,
     proxy: String,
 ) -> Result<SettingsView, String> {
     let proxy = updater::normalize_proxy(&proxy)?;
@@ -34,9 +34,10 @@ pub fn set_update_settings(
     let previous = store.get().update_channel;
     store
         .update(|s| {
-            s.update_check = check;
+            s.update_check = false;
+            s.update_notify = false;
             s.update_channel = channel;
-            s.update_route = route;
+            s.update_route = UpdateRoute::Direct;
             s.update_proxy = proxy;
         })
         .map_err(|e| argus_core::os_message::io_error(&e))?;

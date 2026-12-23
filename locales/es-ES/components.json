@@ -33,22 +33,22 @@
     },
     "show": {
       "title": "Mostrar el icono de la bandeja",
-      "desc": "Desactivado, Argus sigue ejecutándose en segundo plano; el muestreo, el historial y las reglas continúan.",
-      "exits": "Ocultar el icono no afecta al muestreo, el historial ni las reglas. Al cerrar la ventana, Argus se cierra en lugar de seguir en segundo plano.",
-      "onlyRelaunch": "El atajo global, el monitor en la barra de tareas y el monitor de escritorio están desactivados: tras cerrar la ventana, solo se podrá abrir iniciando Argus de nuevo."
+      "desc": "Desactivado, karamaExplorer sigue ejecutándose en segundo plano; el muestreo, el historial y las reglas continúan.",
+      "exits": "Ocultar el icono no afecta al muestreo, el historial ni las reglas. Al cerrar la ventana, karamaExplorer se cierra en lugar de seguir en segundo plano.",
+      "onlyRelaunch": "El atajo global, el monitor en la barra de tareas y el monitor de escritorio están desactivados: tras cerrar la ventana, solo se podrá abrir iniciando karamaExplorer de nuevo."
     },
     "hide": {
       "title": "¿Ocultar el icono de la bandeja?",
       "confirm": "Ocultar icono",
-      "body": "Al ocultarlo, deberá volver a iniciar Argus para abrir la ventana. El muestreo y las reglas seguirán ejecutándose en segundo plano.",
+      "body": "Al ocultarlo, deberá volver a iniciar karamaExplorer para abrir la ventana. El muestreo y las reglas seguirán ejecutándose en segundo plano.",
       "toast": "Icono de bandeja oculto. Puede volver a mostrarlo en cualquier momento en Componentes."
     },
     "closeQuit": {
-      "title": "¿Salir de Argus?",
+      "title": "¿Salir de karamaExplorer?",
       "body": {
-        "both": "El monitor en la barra de tareas y el monitor de escritorio se cerrarán con Argus. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana».",
-        "taskbar": "El monitor en la barra de tareas se cerrará con Argus. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana».",
-        "desktop": "El monitor de escritorio se cerrará con Argus. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana»."
+        "both": "El monitor en la barra de tareas y el monitor de escritorio se cerrarán con karamaExplorer. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana».",
+        "taskbar": "El monitor en la barra de tareas se cerrará con karamaExplorer. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana».",
+        "desktop": "El monitor de escritorio se cerrará con karamaExplorer. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana»."
       },
       "keep": "Seguir ejecutando",
       "quit": "Salir de todos modos",
@@ -216,7 +216,7 @@
   },
   "desktop": {
     "title": "Monitor de escritorio",
-    "desc": "Muestra las lecturas elegidas en una pequeña ventana del escritorio. Haga doble clic para abrir Argus o clic derecho para abrir el menú.",
+    "desc": "Muestra las lecturas elegidas en una pequeña ventana del escritorio. Haga doble clic para abrir karamaExplorer o clic derecho para abrir el menú.",
     "color": {
       "title": "Color de los valores",
       "desc": "Color de los valores en estado normal; cambia según los umbrales al superarlos.",
@@ -257,7 +257,7 @@
       "title": "Opacidad"
     },
     "menu": {
-      "open": "Abrir Argus",
+      "open": "Abrir karamaExplorer",
       "topmost": "Siempre visible",
       "locked": "Bloquear posición",
       "settings": "Configuración de componentes…",
@@ -489,14 +489,14 @@
     }
   },
   "panel": {
-    "label": "Panel rápido de Argus",
-    "open": "Abrir Argus",
+    "label": "Panel rápido de karamaExplorer",
+    "open": "Abrir karamaExplorer",
     "busiest": "Más activos",
     "update": "La versión {version} está lista",
     "updateHint": "Ver las novedades e instalar",
     "install": "Actualizar",
     "settings": "Configuración de la bandeja",
-    "quit": "Salir de Argus"
+    "quit": "Salir de karamaExplorer"
   },
   "card": {
     "click": "Clic: mostrar u ocultar la ventana",

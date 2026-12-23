@@ -369,22 +369,7 @@ impl Desktop {
     /// Secondary button shown in portable-edition warnings to guide users to
     /// the installer download page.
     fn portable_installer_alt(&self) -> Option<(String, widgets::Handler)> {
-        self.portable().then(|| {
-            (
-                label("settings.portable.useInstaller"),
-                Rc::new(
-                    |this: &mut Desktop, window: &mut Window, cx: &mut Context<Desktop>| {
-                        this.request(
-                            crate::app_command::AppCommand::OpenDownloadPage,
-                            None,
-                            crate::app_command::RequestMeta::default(),
-                            window,
-                            cx,
-                        );
-                    },
-                ) as widgets::Handler,
-            )
-        })
+        None
     }
 
     /// Installs, starts, updates, repairs or removes the service. Installing

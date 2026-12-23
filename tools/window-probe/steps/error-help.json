@@ -24,7 +24,7 @@
     { "control": { "pointerOutside": true, "data": {
         "privilege": { "state": "notInstalled", "authorized": false, "version": null, "incompatible": false,
           "damage": null, "repair": null,
-          "error": { "kind": "unsafePath", "reason": "owner", "item": false, "path": "C:\\Program Files\\Argus Privileged" } } } },
+          "error": { "kind": "unsafePath", "reason": "owner", "item": false, "path": "C:\\Program Files\\karamaExplorer Privileged" } } } },
       "wait": 500 },
     { "control": { "clickAnchor": "privilegedService-help" }, "wait": 300, "inspect": "layout", "label": "owner-link",
       "expect": { "skippedRequest.command": "open_help", "skippedRequest.args.help": "folderOwner" } },

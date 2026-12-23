@@ -137,7 +137,7 @@
     "expired": "证书已过期",
     "damaged": "签名数据或证书不符合要求",
     "unconfirmed": "无法确认",
-    "unconfirmedHint": "文件带有数字签名，但此计算机缺少确认其证书所需的上级证书，Argus 不会联网获取。",
+    "unconfirmedHint": "文件带有数字签名，但此计算机缺少确认其证书所需的上级证书，karamaExplorer 不会联网获取。",
     "checking": "正在校验…"
   }
 }

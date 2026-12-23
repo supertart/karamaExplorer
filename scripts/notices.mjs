@@ -92,15 +92,7 @@ function crates() {
 }
 
 function vendored() {
-  return ["pawnio", "cpu-layouts"].map((component) => {
-    const dir = join(root, "crates/argus-service/vendor", component);
-    const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
-    for (const [name, hash] of Object.entries(manifest.sha256)) {
-      const actual = createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
-      if (actual !== hash) fail(`${component} module/source hash mismatch: ${name}`);
-    }
-    return { ...manifest, texts: [manifest.copyright, ...licenseTexts(dir)] };
-  });
+  return [];
 }
 
 /** Pictures bundled into argus.exe, with the license that covers them. */

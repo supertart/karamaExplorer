@@ -104,7 +104,16 @@ impl Directory {
 
     /// The pinned directory itself: `open` pins at least the volume root.
     fn folder(&self) -> Result<&Handle> {
-        self.pins.last().ok_or(87)
+        let folder = self.pins.last().ok_or(87u32)?;
+        // A pinned handle can still become a reparse point. Refuse it before
+        // a child lookup: Windows versions return different native errors for
+        // that lookup, but none should be mistaken for an ordinary directory.
+        let mut info = BY_HANDLE_FILE_INFORMATION::default();
+        unsafe { GetFileInformationByHandle(folder.0, &mut info) }.map_err(win)?;
+        if info.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT.0 != 0 {
+            return Err(UNSAFE_PATH);
+        }
+        Ok(folder)
     }
 
     /// `name` as a single name in the directory, never a path or a stream.
@@ -122,9 +131,13 @@ impl Directory {
     /// The names in the directory that `wanted` picks, for `remove_file`.
     /// Nothing is opened: what a name stands for stays unknown.
     pub(crate) fn names(&self, wanted: impl Fn(&str) -> bool) -> Result<Vec<String>> {
+        let folder = match self.folder() {
+            Err(UNSAFE_PATH) => return Ok(Vec::new()),
+            result => result?,
+        };
         // A handle of its own, so that no two listings share a position.
         let listing = open_in(
-            self.folder()?,
+            folder,
             OsStr::new(""),
             FILE_LIST_DIRECTORY,
             SHARE_ALL,

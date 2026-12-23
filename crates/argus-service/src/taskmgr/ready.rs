@@ -55,7 +55,7 @@ struct Request {
     initial: bool,
 }
 fn event_name(id: &str, suffix: &str) -> Vec<u16> {
-    wide(&format!("Local\\Argus.Taskmgr.{id}.{suffix}"))
+    wide(&format!("Local\\karamaExplorer.Taskmgr.{id}.{suffix}"))
 }
 fn valid_id(id: &str) -> bool {
     id.len() == 36 && id.bytes().all(|b| b.is_ascii_hexdigit() || b == b'-')

@@ -9,7 +9,7 @@
 - 带 `--hidden` 启动，主窗口创建后用 `SetWindowPos(..., HWND_BOTTOM, ..., SWP_SHOWWINDOW | SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE)` 显示在最底层并每 50 ms 监视前台。不要正常显示后再置底：激活后的前台无法交还。
 - 查找主窗口同时核对 PID、窗口类 `Zed::Window` 与标题，避免误拿到消息框或 `<标识>-sic` 辅助窗口。
 - 验证系统焦点时用 `CreateDesktop` 创建独立桌面（不调用 `SwitchDesktop`），通过 `GetGUIThreadInfo` 与窗口消息核对。
-- 测试标识目录只经 `scripts/lib/owned-test.mjs` 取得和清理（仅限 `dev.argus.taskmanager.test.<标签>`）。
+- 测试标识目录只经 `scripts/lib/owned-test.mjs` 取得和清理（仅限 `dev.karama.explorer.test.<标签>`）。
 
 ## 步骤文件、模拟快照与审计
 
