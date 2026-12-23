@@ -675,20 +675,20 @@
     }
   },
   "sensors": {
-    "title": "Sensores do kernel",
-    "desc": "Lê temperatura da CPU, frequências e tensão por núcleo, limites de energia e ventoinhas da placa-mãe (requer o driver PawnIO; desativar mantém o driver instalado).",
+    "title": "Sensores de hardware",
+    "desc": "PawnIO 2.2.0 lê sensores compatíveis da CPU, memória e placa-mãe. O pacote está incorporado; a instalação requer sua permissão.",
     "off": "Desativado; os sensores do Windows continuam disponíveis.",
     "resume": "A instalação do PawnIO está incompleta. Outros aplicativos também podem perder leituras. Após reiniciar o Windows, ative os sensores do kernel novamente.",
     "driver": "Site do PawnIO",
     "repair": "Reparar driver",
-    "preparing": "Preparando o driver. Conclua a solicitação de permissão de administrador, se exibida; a primeira instalação requer o download de arquivos.",
+    "preparing": "Preparando o pacote incorporado PawnIO 2.2.0. Confirme a solicitação de administrador, se exibida. Nenhum componente será baixado.",
     "needService": "Instale primeiro o serviço privilegiado e depois ative esta opção.",
     "driverUnavailable": "Driver PawnIO indisponível ou inacessível. Clique em “Reparar driver” para verificar novamente, reinstalar ou iniciar o driver.",
     "moduleRejected": "O PawnIO rejeitou o módulo de sensor. Clique em “Reparar driver” para verificar ou atualizar o driver oficial.",
     "portableConfirm": {
-      "title": "Ativar sensores do kernel na versão portátil?",
-      "body": "Ativar os sensores do kernel instala o driver compartilhado do sistema PawnIO quando necessário. Como outros monitores de hardware podem usá-lo, desativar a opção ou excluir o arquivo portátil não remove o PawnIO; desinstale-o separadamente em Configurações do Windows → Aplicativos se não precisar mais.",
-      "confirm": "Continuar"
+      "title": "Ativar sensores com PawnIO?",
+      "body": "PawnIO 2.2.0 de namazso lê temperaturas da CPU, tensões e sensores compatíveis da memória e placa-mãe. Se necessário, o pacote oficial incorporado será instalado com permissão de administrador, sem baixar componentes. O driver pode ser compartilhado por outros monitores e permanece ao desativar os sensores ou remover o karamaExplorer.",
+      "confirm": "Ativar sensores"
     }
   },
   "administrator": {

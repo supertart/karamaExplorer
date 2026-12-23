@@ -1,4 +1,4 @@
-//! The removed capabilities must not return through old files or settings writes.
+//! Remote features stay disabled; local hardware sensors remain an explicit choice.
 use argus_app::settings::{Settings, SettingsStore};
 use std::{
     path::PathBuf,
@@ -28,8 +28,6 @@ impl Drop for Profile {
 }
 fn assert_local(s: &Settings) {
     assert!(!s.ai_access);
-    assert!(!s.kernel_sensors);
-    assert!(!s.sensor_setup_pending);
     assert!(!s.update_check);
     assert!(!s.update_notify);
     assert!(s.update_proxy.is_empty());
@@ -39,10 +37,11 @@ fn fresh_profile_does_not_record_or_enable_remote_features() {
     let profile = Profile::new();
     let store = SettingsStore::load(profile.settings());
     assert_local(&store.get());
+    assert!(!store.get().kernel_sensors);
     assert!(!store.get().history);
 }
 #[test]
-fn upstream_settings_cannot_restore_removed_capabilities_across_restart() {
+fn remote_features_stay_disabled_while_local_choices_survive_restart() {
     let profile = Profile::new();
     std::fs::write(profile.settings(), r#"{"aiAccess":true,"kernelSensors":true,"sensorSetupPending":true,"updateCheck":true,"updateNotify":true,"updateProxy":"https://untrusted.invalid/","history":false}"#).unwrap();
     let store = SettingsStore::load(profile.settings());
@@ -60,6 +59,7 @@ fn upstream_settings_cannot_restore_removed_capabilities_across_restart() {
     // Local history is still an explicit user choice and survives restart.
     let restarted = SettingsStore::load(profile.settings());
     assert_local(&restarted.get());
+    assert!(restarted.get().kernel_sensors);
     assert!(restarted.get().history);
     restarted.amend(|s| {
         s.ai_access = true;
@@ -86,6 +86,9 @@ fn import_does_not_inherit_removed_capabilities_even_from_local_legacy_settings(
         update_proxy: "https://untrusted.invalid/".into(),
         ..Settings::default()
     };
-    let merged = argus_app::settings::transfer::merge_settings(&unsafe_legacy, &unsafe_legacy);
+    let merged =
+        argus_app::settings::transfer::merge_settings(&unsafe_legacy, &Settings::default());
     assert_local(&merged);
+    assert!(!merged.kernel_sensors);
+    assert!(!merged.sensor_setup_pending);
 }

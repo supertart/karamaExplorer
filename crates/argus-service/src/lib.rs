@@ -77,7 +77,24 @@ const PROTOCOL: u32 = 14;
 pub fn run_mode() -> Option<i32> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
-        Some(driver::MANAGE_ARG | driver::REPLACE_ARG) if args.len() == 1 => Some(50),
+        Some(driver::MANAGE_ARG) if args.len() == 2 && args[1] == "--accept-pawnio" => {
+            Some(diagnostics::helper("offline PawnIO setup", || {
+                driver::run_helper(false)
+            }))
+        }
+        Some("--karama-pawnio-info") if args.len() == 1 => {
+            Some(match driver::verify_installer_download() {
+                Ok(version) => {
+                    println!(
+                        "{}",
+                        serde_json::json!({"name":"PawnIO", "version":version, "embedded":true})
+                    );
+                    0
+                }
+                Err(_) => 1,
+            })
+        }
+        Some("--argus-sensor-driver-manage" | "--argus-sensor-driver-replace") => Some(50),
         Some(handles::WORKER_ARG) if args.len() == 2 => Some(handles::worker(&args[1]) as i32),
         Some(inspector::WORKER_ARG) if args.len() == 2 => Some(inspector::worker(&args[1]) as i32),
         Some(SERVICE_ARG) if args.len() == 1 => {
@@ -106,7 +123,6 @@ pub fn run_mode() -> Option<i32> {
             | handles::WORKER_ARG
             | inspector::WORKER_ARG
             | driver::MANAGE_ARG
-            | driver::REPLACE_ARG
             | driver::CLEANUP_ARG,
         ) => Some(87),
         _ => None,

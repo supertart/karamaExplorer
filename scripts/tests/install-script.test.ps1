@@ -14,7 +14,7 @@ $script:LaunchArguments=@()
 function Invoke-WebRequest {
     param([switch]$UseBasicParsing,[string]$Uri,[string]$OutFile)
     $script:Requests++
-    if($Uri -notlike 'https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.2/*'){throw 'Unexpected download URL'}
+    if($Uri -notlike 'https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/*'){throw 'Unexpected download URL'}
     if($Uri.EndsWith('/SHA256SUMS.txt')){
         $line=$fixtureHash+'  karamaExplorer-setup.exe'
         if($script:Case -eq 'mismatch'){$line=('0'*64)+'  karamaExplorer-setup.exe'}
@@ -33,13 +33,14 @@ function Start-Process {
     [pscustomobject]@{ExitCode=0}
 }
 $results=@()
-foreach($case in @('valid','mismatch','missing','duplicate','invalid-version','invalid-directory')){
+foreach($case in @('valid','driver-opt-in','mismatch','missing','duplicate','invalid-version','invalid-directory')){
     $script:Case=$case
     $script:Launches=0
     $script:Requests=0
     $script:DownloadedFile=''
-    $parameters=@{Version='v0.9.2-karama.2'}
+    $parameters=@{Version='v0.9.2-karama.3'}
     if($case -eq 'valid'){$parameters.InstallDirectory='D:\Apps\Name With Space';$parameters.DesktopShortcut=$true}
+    if($case -eq 'driver-opt-in'){$parameters.InstallPawnIO=$true}
     if($case -eq 'invalid-version'){$parameters.Version='../unexpected'}
     if($case -eq 'invalid-directory'){$parameters.InstallDirectory='relative-folder'}
     $failed=$false
@@ -47,6 +48,9 @@ foreach($case in @('valid','mismatch','missing','duplicate','invalid-version','i
     if($case -eq 'valid'){
         if($failed-or $script:Launches -ne 1-or $script:Requests -ne 2){throw 'Valid release did not reach one verified launch'}
         if($script:LaunchArguments[-1] -ne '/D=D:\Apps\Name With Space'-or '/S' -notin $script:LaunchArguments-or '/DESKTOP' -notin $script:LaunchArguments){throw 'Installer arguments were not preserved'}
+        if('/PAWNIO' -in $script:LaunchArguments){throw 'Default installation opted in to a driver'}
+    } elseif($case -eq 'driver-opt-in'){
+        if($failed-or $script:Launches -ne 1-or '/PAWNIO' -notin $script:LaunchArguments){throw 'Explicit driver selection was lost'}
     } else {
         if(-not$failed-or $script:Launches){throw "Unsafe launch for $case"}
         if($case -like 'invalid-*'-and $script:Requests){throw 'Invalid input reached the network'}

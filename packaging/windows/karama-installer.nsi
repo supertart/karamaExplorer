@@ -18,7 +18,7 @@ Unicode true
   !error "ROOT_DIR is required"
 !endif
 !ifndef DISPLAY_VERSION
-  !define DISPLAY_VERSION "0.9.2+karamaExplorer.2"
+  !define DISPLAY_VERSION "0.9.2+karamaExplorer.3"
 !endif
 !ifndef NUMERIC_VERSION
   !define NUMERIC_VERSION "0.9.2.3"
@@ -126,6 +126,53 @@ Section /o "Ярлык на рабочем столе / Desktop shortcut" SEC_DE
   CreateShortcut "$DESKTOP\$MenuFolder.lnk" "$INSTDIR\karamaExplorer.exe"
 SectionEnd
 
+; Selecting this optional component is explicit permission to install the shared driver.
+LangString PawnIOSection ${LANG_RUSSIAN} "PawnIO 2.2.0: датчики CPU и платы"
+LangString PawnIOSection ${LANG_ENGLISH} "PawnIO 2.2.0: CPU and board sensors"
+Section /o "$(PawnIOSection)" SEC_PAWNIO
+  ${If} $TestMode == 1
+    MessageBox MB_OK|MB_ICONSTOP "Isolated installer tests cannot install a system driver." /SD IDOK
+    SetErrorLevel 1
+    Abort
+  ${EndIf}
+  ClearErrors
+  ExecWait '"$INSTDIR\karamaExplorer.exe" --karama-pawnio-install --accept-pawnio' $0
+  ${If} ${Errors}
+    StrCpy $0 1
+  ${EndIf}
+  ${If} $0 == 3010
+  ${OrIf} $0 == 1641
+    SetRebootFlag true
+  ${ElseIf} $0 != 0
+    StrCpy $2 "$(PawnIOGenericError)"
+    ${If} $0 == 536871171
+      StrCpy $2 "$(PawnIOSignatureError)"
+    ${ElseIf} $0 == 536871177
+      StrCpy $2 "$(PawnIOLegacyError)"
+    ${ElseIf} $0 == 536871186
+      StrCpy $2 "$(PawnIOForeignError)"
+    ${EndIf}
+    IntFmt $1 "0x%08X" $0
+    MessageBox MB_OK|MB_ICONSTOP "$2$\r$\n$\r$\nPawnIO: $1. karamaExplorer: $INSTDIR" /SD IDOK
+    SetErrorLevel 1
+    Abort
+  ${EndIf}
+SectionEnd
+
+LangString PawnIODescription ${LANG_RUSSIAN} "Установить официальный подписанный драйвер PawnIO 2.2.0 (namazso) для температуры CPU, напряжений и датчиков памяти и материнской платы на поддерживаемом оборудовании. Пакет встроен, загрузки из интернета нет. Драйвер общий для программ мониторинга; удаление karamaExplorer сохраняет его. Чтение датчиков включается отдельно: Параметры → Разрешения."
+LangString PawnIODescription ${LANG_ENGLISH} "Install the official signed PawnIO 2.2.0 driver by namazso for CPU temperatures, voltages, memory and motherboard sensors on supported hardware. The package is embedded; no component download. Shared with other monitors and kept when karamaExplorer is removed. Enable readings separately in Settings → Permissions."
+LangString PawnIOGenericError ${LANG_RUSSIAN} "PawnIO не установлен. karamaExplorer сохранён и работает без датчиков ядра. Откройте Параметры → Разрешения и повторите настройку: программа покажет причину ошибки."
+LangString PawnIOGenericError ${LANG_ENGLISH} "PawnIO setup failed. karamaExplorer remains installed and works without kernel sensors. Retry from Settings → Permissions to see the detailed reason."
+LangString PawnIOSignatureError ${LANG_RUSSIAN} "Windows не подтвердила подпись или состояние отзыва сертификата PawnIO из локального кэша. Установка остановлена. Проверьте дату и доверенные сертификаты Windows; проверка не скачивает данные. karamaExplorer установлен без датчиков ядра."
+LangString PawnIOSignatureError ${LANG_ENGLISH} "Windows could not verify the PawnIO signature or certificate revocation status from its local cache. Setup was stopped. Check the system date and trusted Windows certificates; this check does not retrieve data. karamaExplorer remains installed without kernel sensors."
+LangString PawnIOLegacyError ${LANG_RUSSIAN} "Обнаружена прежняя установка PawnIO. Автоматическая миграция отключена, существующий драйвер сохранён. Проверьте, используют ли его другие программы, прежде чем удалять через приложения Windows. karamaExplorer установлен."
+LangString PawnIOLegacyError ${LANG_ENGLISH} "An older PawnIO installation was found. Automatic migration is disabled and the existing driver was kept. Check whether other programs need it before removing it through Windows Apps. karamaExplorer remains installed."
+LangString PawnIOForeignError ${LANG_RUSSIAN} "PawnIO зарегистрирован другой программой вне официальной папки. Установка не меняла этот драйвер. Проверьте его назначение перед изменением. karamaExplorer установлен."
+LangString PawnIOForeignError ${LANG_ENGLISH} "Another program registered PawnIO outside the official directory. That driver was not changed. Check its purpose before modifying it. karamaExplorer remains installed."
+!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
+  !insertmacro MUI_DESCRIPTION_TEXT ${SEC_PAWNIO} $(PawnIODescription)
+!insertmacro MUI_FUNCTION_DESCRIPTION_END
+
 Function .onInit
   ${IfNot} ${RunningX64}
     MessageBox MB_OK|MB_ICONSTOP "Требуется 64-разрядная Windows. / 64-bit Windows is required." /SD IDOK
@@ -153,6 +200,17 @@ supported:
   ${GetOptions} $R0 "/DESKTOP" $R1
   ${IfNot} ${Errors}
     SectionSetFlags ${SEC_DESKTOP} ${SF_SELECTED}
+  ${EndIf}
+  ClearErrors
+  ${GetOptions} $R0 "/PAWNIO" $R1
+  ${IfNot} ${Errors}
+    ${If} $R1 == ""
+      SectionSetFlags ${SEC_PAWNIO} ${SF_SELECTED}
+    ${Else}
+      MessageBox MB_OK|MB_ICONSTOP "Use exactly /PAWNIO to opt in. Values or suffixes are not accepted." /SD IDOK
+      SetErrorLevel 87
+      Abort
+    ${EndIf}
   ${EndIf}
 FunctionEnd
 
@@ -186,6 +244,7 @@ Section "Uninstall"
     !insertmacro RunMaintenance "--argus-taskmgr-uninstall"
     !insertmacro RunMaintenance "--argus-admin-remove"
     !insertmacro RunMaintenance "--argus-service-remove"
+    !insertmacro RunMaintenance "--argus-sensor-setup-remove"
     DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "karamaExplorer"
   ${EndIf}
   ClearErrors

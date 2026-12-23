@@ -1,11 +1,12 @@
 param(
-    [string]$Version='v0.9.2-karama.2',
+    [string]$Version='v0.9.2-karama.3',
     [string]$InstallDirectory='',
-    [switch]$DesktopShortcut
+    [switch]$DesktopShortcut,
+    [switch]$InstallPawnIO
 )
 $ErrorActionPreference='Stop'
 if($Version -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+-karama\.[0-9]+$'){
-    throw 'Invalid release tag. Expected v0.9.2-karama.2 format.'
+    throw 'Invalid release tag. Expected v0.9.2-karama.3 format.'
 }
 if(-not [Environment]::Is64BitOperatingSystem){throw '64-bit Windows is required.'}
 if($InstallDirectory){
@@ -37,6 +38,8 @@ try {
     Write-Output "Verified karamaExplorer $Version installer."
     $arguments=@('/S')
     if($DesktopShortcut){$arguments+='/DESKTOP'}
+    # This explicit switch consents to the optional shared hardware sensor driver.
+    if($InstallPawnIO){$arguments+='/PAWNIO'}
     # NSIS requires /D to be the last argument; spaces are part of its path.
     if($InstallDirectory){$arguments+=('/D='+$InstallDirectory)}
     $start=@{FilePath=$setup;ArgumentList=$arguments;Wait=$true;PassThru=$true;WindowStyle='Hidden'}

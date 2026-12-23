@@ -675,20 +675,20 @@
     }
   },
   "sensors": {
-    "title": "Sensores del kernel",
-    "desc": "Lee la temperatura de la CPU, frecuencias y voltaje por núcleo, límites de potencia y ventiladores de la placa base (requiere el controlador PawnIO; desactivarlo no lo desinstala).",
+    "title": "Sensores de hardware",
+    "desc": "PawnIO 2.2.0 lee sensores compatibles de CPU, memoria y placa base. El paquete está integrado; la instalación requiere su permiso.",
     "off": "Desactivados; se siguen utilizando los sensores de Windows.",
     "resume": "La instalación de PawnIO está incompleta. Otras aplicaciones también pueden perder lecturas. Tras reiniciar Windows, vuelva a activar los sensores del kernel.",
     "driver": "Sitio web de PawnIO",
     "repair": "Reparar controlador",
-    "preparing": "Preparando el controlador. Complete la solicitud de autorización de administrador si aparece; la primera instalación requiere descargar archivos.",
+    "preparing": "Preparando el paquete integrado PawnIO 2.2.0. Confirme el permiso de administrador si aparece. No se descargan componentes.",
     "needService": "Instale primero el servicio privilegiado y luego active esta opción.",
     "driverUnavailable": "El controlador PawnIO no está disponible o es inaccesible. Haga clic en «Reparar controlador» para volver a comprobarlo, reinstalarlo o iniciarlo.",
     "moduleRejected": "PawnIO rechazó el módulo de sensores. Haga clic en «Reparar controlador» para comprobar o actualizar el controlador oficial.",
     "portableConfirm": {
-      "title": "¿Activar los sensores del núcleo en la versión portátil?",
-      "body": "Activar los sensores del núcleo instala el controlador compartido del sistema PawnIO si hace falta. Como otras herramientas de monitorización pueden compartirlo, desactivar esta opción o eliminar el archivo portátil no lo desinstala; desinstálalo aparte desde Configuración de Windows → Aplicaciones si ya no lo necesitas.",
-      "confirm": "Continuar"
+      "title": "¿Activar sensores con PawnIO?",
+      "body": "PawnIO 2.2.0 de namazso lee temperaturas de CPU, voltajes y sensores compatibles de memoria y placa base. Si hace falta, se instalará el paquete oficial integrado con permiso de administrador, sin descargar componentes. Otros monitores pueden compartir el controlador; se conserva al desactivar los sensores o quitar karamaExplorer.",
+      "confirm": "Activar sensores"
     }
   },
   "administrator": {

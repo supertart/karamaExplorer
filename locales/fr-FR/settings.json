@@ -675,20 +675,20 @@
     }
   },
   "sensors": {
-    "title": "Capteurs du noyau",
-    "desc": "Lit la température du CPU, les fréquences et tensions par cœur, les limites de puissance et les ventilateurs de la carte mère (nécessite le pilote PawnIO ; la désactivation conserve le pilote).",
+    "title": "Capteurs matériels",
+    "desc": "PawnIO 2.2.0 lit les capteurs pris en charge du processeur (CPU), de la mémoire et de la carte mère. Le paquet est intégré ; son installation nécessite votre accord.",
     "off": "Désactivé ; Les capteurs Windows restent disponibles.",
     "resume": "L’installation de PawnIO est incomplète. Les mesures peuvent aussi manquer dans d’autres applications. Après le redémarrage de Windows, réactivez les capteurs du noyau.",
     "driver": "Site Web PawnIO",
     "repair": "Réparer le pilote",
-    "preparing": "Préparation du pilote. Confirmez la demande d’autorisation d’administrateur si elle apparaît ; la première installation nécessite le téléchargement de fichiers.",
+    "preparing": "Préparation du paquet intégré PawnIO 2.2.0. Acceptez la demande administrateur si elle apparaît. Aucun téléchargement de composants.",
     "needService": "Installez d’abord le service privilégié, puis activez cette option.",
     "driverUnavailable": "Pilote PawnIO indisponible ou inaccessible. Cliquez sur « Réparer le pilote » pour le revérifier, le réinstaller ou le démarrer.",
     "moduleRejected": "PawnIO a rejeté le module de capteur. Cliquez sur « Réparer le pilote » pour vérifier ou mettre à jour le pilote officiel.",
     "portableConfirm": {
-      "title": "Activer les capteurs noyau dans la version portable ?",
-      "body": "L’activation installe si nécessaire le pilote système partagé PawnIO. Comme d’autres outils de surveillance peuvent l’utiliser, désactiver cette option ou supprimer la version portable ne désinstalle pas PawnIO ; désinstallez-le séparément dans Paramètres Windows → Applications si besoin.",
-      "confirm": "Continuer"
+      "title": "Activer les capteurs avec PawnIO ?",
+      "body": "PawnIO 2.2.0 de namazso lit les températures du processeur (CPU), les tensions et les capteurs pris en charge de la mémoire et de la carte mère. Si nécessaire, le paquet officiel intégré sera installé avec les droits administrateur, sans téléchargement de composants. Ce pilote est partagé avec les autres moniteurs et reste installé après la désactivation ou la suppression de karamaExplorer.",
+      "confirm": "Activer les capteurs"
     }
   },
   "administrator": {

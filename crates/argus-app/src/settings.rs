@@ -476,8 +476,6 @@ impl Settings {
     pub(super) fn enforce_local_policy(&mut self) {
         // An imported or hand-edited upstream setting cannot restore removed capabilities.
         self.ai_access = false;
-        self.kernel_sensors = false;
-        self.sensor_setup_pending = false;
         self.update_check = false;
         self.update_notify = false;
         self.update_proxy.clear();

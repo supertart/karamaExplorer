@@ -516,8 +516,8 @@ mod tests {
         assert_eq!(merged.history_dir, local.history_dir);
         assert_eq!(merged.hardware_acceleration, local.hardware_acceleration);
         assert_eq!(merged.graphics_adapter, local.graphics_adapter);
-        assert!(!merged.kernel_sensors);
-        assert!(!merged.sensor_setup_pending);
+        assert_eq!(merged.kernel_sensors, local.kernel_sensors);
+        assert_eq!(merged.sensor_setup_pending, local.sensor_setup_pending);
         assert!(!merged.ai_access);
         assert_eq!(
             merged.desktop_monitor.position,

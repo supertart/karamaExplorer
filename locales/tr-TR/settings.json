@@ -668,20 +668,20 @@
     }
   },
   "sensors": {
-    "title": "Çekirdek sensörleri",
-    "desc": "CPU sıcaklığını, çekirdek başına frekans ve voltajı, güç sınırlarını ve anakart fan hızlarını okur (PawnIO sürücüsü gerekir; kapatmak sürücüyü kaldırmaz).",
+    "title": "Donanım sensörleri",
+    "desc": "PawnIO 2.2.0 desteklenen CPU, bellek ve anakart sensörlerini okur. Paket uygulamaya gömülüdür; kurulum izninizi gerektirir.",
     "off": "Kapalı; Windows sensörleri kullanılabilir olmaya devam eder.",
     "resume": "PawnIO kurulumu tamamlanmadı. Diğer uygulamalar da sensör verilerini alamayabilir. Windows yeniden başladıktan sonra çekirdek sensörlerini tekrar açın.",
     "driver": "PawnIO web sitesi",
     "repair": "Sürücüyü onar",
-    "preparing": "Sürücü hazırlanıyor. Gösterilirse yönetici istemini tamamlayın; ilk yükleme bir paket indirir.",
+    "preparing": "Gömülü PawnIO 2.2.0 paketi hazırlanıyor. Görünürse yönetici isteğini onaylayın. Bileşen indirilmez.",
     "needService": "Önce ayrıcalıklı hizmeti yükleyin, ardından bunu etkinleştirin.",
     "driverUnavailable": "PawnIO sürücüsü kullanılamıyor veya erişilemiyor. Yeniden denetlemek, yeniden yüklemek veya başlatmak için “Sürücüyü onar” seçeneğine tıklayın.",
     "moduleRejected": "PawnIO sensör modülünü reddetti. Resmi sürücüyü denetlemek veya güncellemek için “Sürücüyü onar” seçeneğine tıklayın.",
     "portableConfirm": {
-      "title": "Taşınabilir sürümde çekirdek sensörleri açılsın mı?",
-      "body": "Çekirdek sensörlerini açmak gerektiğinde paylaşılan sistem sürücüsü PawnIO'yu yükler. Diğer donanım izleyicileri de kullanabileceğinden anahtarı kapatmak veya taşınabilir dosyayı silmek PawnIO'yu kaldırmaz; artık gerekmiyorsa Windows Ayarlar → Uygulamalar'dan ayrı olarak kaldırın.",
-      "confirm": "Devam et"
+      "title": "PawnIO ile sensörler açılsın mı?",
+      "body": "namazso tarafından geliştirilen PawnIO 2.2.0 CPU sıcaklıklarını, voltajları ve desteklenen bellek ve anakart sensörlerini okur. Gerekirse gömülü resmî paket yönetici izniyle, bileşen indirilmeden kurulur. Sürücü diğer izleme programlarıyla paylaşılır; sensörler kapatıldığında veya karamaExplorer kaldırıldığında kurulu kalır.",
+      "confirm": "Sensörleri aç"
     }
   },
   "administrator": {

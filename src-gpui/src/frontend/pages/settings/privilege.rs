@@ -574,25 +574,10 @@ impl Desktop {
             view.runtime_error
                 .map(|(key, help)| CardError::new(label(key), Some(help)))
         });
-        // Open while the driver is prepared too: the page is where to turn
-        // when preparing it takes long or fails, and opening it waits on
-        // nothing being prepared.
-        let driver = self
-            .btn(
-                "sensor-driver",
-                label("settings.sensors.driver"),
-                Some("ExternalIcon"),
-                Tone::Plain,
-            )
-            .on_click(cx.listener(|this, _, window, cx| {
-                this.request(
-                    crate::app_command::AppCommand::OpenSensorDriverPage,
-                    None,
-                    crate::app_command::RequestMeta::default(),
-                    window,
-                    cx,
-                );
-            }))
+        let driver = div()
+            .text_size(theme::font(12.))
+            .text_color(p.muted)
+            .child("PawnIO 2.2.0 · namazso")
             .into_any_element();
         let switch = self.toggle(
             "kernel-sensors",
@@ -699,15 +684,13 @@ impl Desktop {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        if self.portable() && enabled && !self.held.settings.kernel_sensors {
-            let alt = self.portable_installer_alt();
-            self.ask_with_alt(
+        if enabled {
+            self.ask(
                 label("settings.sensors.portableConfirm.title"),
                 label("settings.sensors.portableConfirm.body"),
                 label("settings.sensors.portableConfirm.confirm"),
                 false,
                 |this, window, cx| this.request_sensors(true, false, window, cx),
-                alt,
                 window,
                 cx,
             );

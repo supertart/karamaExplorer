@@ -92,7 +92,24 @@ function crates() {
 }
 
 function vendored() {
-  return [];
+  const modules = ["pawnio", "cpu-layouts"].map((component) => {
+    const dir = join(root, "crates/argus-service/vendor", component);
+    const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+    for (const [name, hash] of Object.entries(manifest.sha256)) {
+      const actual = createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
+      if (actual !== hash) fail(`${component} module/source hash mismatch: ${name}`);
+    }
+    return { ...manifest, texts: [manifest.copyright, ...licenseTexts(dir)] };
+  });
+  const dir = join(root, "crates/argus-service/vendor/pawnio");
+  const setup = JSON.parse(readFileSync(join(dir, "installer.json"), "utf8"));
+  const bytes = readFileSync(join(dir, "PawnIO_setup.exe"));
+  if (bytes.length !== setup.size || createHash("sha256").update(bytes).digest("hex") !== setup.sha256)
+    fail("Embedded official PawnIO installer identity mismatch");
+  modules.push({ name: "PawnIO official installer", version: setup.version,
+    license: "Proprietary; unmodified installer redistribution permitted", url: setup.url,
+    texts: [readFileSync(join(dir, "NOTICE.txt"), "utf8")] });
+  return modules;
 }
 
 /** Pictures bundled into argus.exe, with the license that covers them. */
@@ -113,12 +130,12 @@ function render(rust, native, assets) {
   const line = (p) => `  ${p.name} ${p.version}（${p.license}）${p.url}`;
   const rule = "=".repeat(80);
   const out = [
-    "Argus 第三方组件许可声明",
+    "karamaExplorer 第三方组件许可声明",
     "",
-    "Argus 的发布版本包含下列第三方组件。各组件按其各自的许可证授权；",
+    "karamaExplorer 的发布版本包含下列第三方组件。各组件按其各自的许可证授权；",
     "随组件附带的许可证文本收录于后，相同的文本只收录一次。",
     "",
-    "Argus 静态链接了 Rust 标准库，其许可证为 MIT OR Apache-2.0，",
+    "karamaExplorer 静态链接了 Rust 标准库，其许可证为 MIT OR Apache-2.0，",
     "见 https://github.com/rust-lang/rust/blob/master/COPYRIGHT。",
     "",
     "本文件由 scripts/notices.mjs 生成，请勿手动编辑。",

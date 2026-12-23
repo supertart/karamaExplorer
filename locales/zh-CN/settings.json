@@ -647,20 +647,20 @@
     }
   },
   "sensors": {
-    "title": "内核传感器",
-    "desc": "读取 CPU 温度、每核频率与电压、功耗限制及主板风扇转速（需 PawnIO 驱动；关闭不卸载驱动）。",
+    "title": "硬件传感器",
+    "desc": "通过 PawnIO 2.2.0 读取受支持的 CPU、内存和主板传感器。安装包已内置，仅经您同意后安装。",
     "off": "已关闭；继续使用 Windows 提供的传感器。",
     "resume": "PawnIO 安装尚未完成，其他软件也可能缺少传感器读数。重启 Windows 后请再次开启内核传感器。",
     "driver": "PawnIO 官网",
     "repair": "修复驱动",
-    "preparing": "正在准备驱动，请完成可能出现的管理员授权；首次安装需要下载文件。",
+    "preparing": "正在准备内置的 PawnIO 2.2.0 安装包。如出现管理员提示，请确认。不会下载组件。",
     "needService": "先安装特权服务，再打开此项开关。",
     "driverUnavailable": "PawnIO 驱动不可用或无法访问。单击“修复驱动”重新检查、安装或启动驱动。",
     "moduleRejected": "PawnIO 拒绝传感器模块。单击“修复驱动”检查或更新官方驱动。",
     "portableConfirm": {
-      "title": "在免安装版中开启内核传感器？",
-      "body": "开启内核传感器会按需安装系统级共享驱动 PawnIO。该驱动可供其他硬件监控软件共用，关闭开关或删除免安装版均不会卸载它；如不再需要，须在 Windows 的“设置 → 应用”中单独卸载。",
-      "confirm": "继续开启"
+      "title": "通过 PawnIO 启用传感器？",
+      "body": "namazso 开发的 PawnIO 2.2.0 用于读取 CPU 温度、电压及受支持的内存和主板传感器。需要时会请求管理员权限，安装内置的官方安装包，不下载组件。其他监控程序也可能使用此共享驱动；关闭传感器或卸载 karamaExplorer 不会移除它。",
+      "confirm": "启用传感器"
     }
   },
   "administrator": {

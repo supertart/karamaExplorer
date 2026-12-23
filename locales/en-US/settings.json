@@ -668,20 +668,20 @@
     }
   },
   "sensors": {
-    "title": "Kernel sensors",
-    "desc": "Reads CPU temperature, per-core clocks and voltage, power limits and motherboard fan speeds (requires the PawnIO driver; turning off keeps the driver installed).",
+    "title": "Hardware sensors",
+    "desc": "Uses PawnIO 2.2.0 for CPU, memory and motherboard sensors on supported hardware. The package is embedded; installation requires your permission.",
     "off": "Off; Windows sensors remain available.",
     "resume": "PawnIO setup is incomplete. Other apps may also lose sensor readings. After restarting Windows, turn on kernel sensors again.",
     "driver": "PawnIO website",
     "repair": "Repair driver",
-    "preparing": "Preparing the driver. Complete the administrator prompt if shown; the first installation downloads a package.",
+    "preparing": "Preparing the embedded PawnIO 2.2.0 package. Approve the administrator prompt if shown. No component download.",
     "needService": "Install the privileged service first, then turn this on.",
     "driverUnavailable": "PawnIO driver unavailable or inaccessible. Click “Repair driver” to recheck, reinstall, or start it.",
     "moduleRejected": "PawnIO rejected the sensor module. Click “Repair driver” to check or update the official driver.",
     "portableConfirm": {
-      "title": "Enable kernel sensors in portable build?",
-      "body": "Enabling kernel sensors installs the shared system driver PawnIO when needed. Because other hardware monitors may share it, turning this off or deleting the portable file will not remove PawnIO; uninstall it separately from Windows Settings → Apps if no longer needed.",
-      "confirm": "Continue"
+      "title": "Enable sensors with PawnIO?",
+      "body": "PawnIO 2.2.0 by namazso reads CPU temperatures, voltages and supported memory and motherboard sensors. If needed, its embedded official package will be installed with administrator permission, without downloading components. It is shared with other monitors and remains installed when sensors are disabled or karamaExplorer is removed.",
+      "confirm": "Enable sensors"
     }
   },
   "administrator": {

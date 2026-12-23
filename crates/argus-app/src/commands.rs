@@ -1316,9 +1316,6 @@ pub fn set_kernel_sensors(
     enabled: bool,
     replace: bool,
 ) -> Result<(), KernelSensorError> {
-    if enabled {
-        return Err(tr!("fork.unavailable").into());
-    }
     if SENSOR_CHANGE.swap(true, Ordering::AcqRel) {
         return Err(tr!("sensorSetup.busy").into());
     }
@@ -1858,7 +1855,7 @@ mod tests {
     }
 
     #[test]
-    fn retired_sensors_refuse_setup_and_do_not_create_reboot_reminders() {
+    fn sensor_reboot_reminder_survives_reload_without_enabling_collection() {
         let path = std::env::temp_dir().join(format!(
             "argus-sensor-reboot-{}-{}.json",
             std::process::id(),
@@ -1868,7 +1865,7 @@ mod tests {
                 .as_nanos()
         ));
         let sampler = Sampler::inactive();
-        for replace in [false, true] {
+        for resume in [false, true] {
             let store = SettingsStore::load(path.clone());
             set_kernel_sensors(
                 &store,
@@ -1883,23 +1880,23 @@ mod tests {
                 &sampler,
                 &Routes(PrivilegedRoute::Outdated),
                 true,
-                replace,
+                false,
             );
-            assert!(!result.unwrap_err().reboot_required);
+            assert!(result.unwrap_err().reboot_required);
             let next = SettingsStore::load(path.clone());
-            assert!(!next.get().sensor_setup_pending);
+            assert!(next.get().sensor_setup_pending);
             assert!(!next.get().kernel_sensors);
             set_kernel_sensors(
                 &next,
                 &sampler,
                 &Routes(PrivilegedRoute::Absent),
-                false,
+                resume,
                 false,
             )
             .unwrap();
             let saved = SettingsStore::load(path.clone()).get();
             assert!(!saved.sensor_setup_pending);
-            assert!(!saved.kernel_sensors);
+            assert_eq!(saved.kernel_sensors, resume);
         }
         std::fs::remove_file(path).unwrap();
     }

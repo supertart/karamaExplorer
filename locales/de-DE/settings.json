@@ -668,20 +668,20 @@
     }
   },
   "sensors": {
-    "title": "Kernelsensoren",
-    "desc": "Liest CPU-Temperatur, Takt und Spannung je Kern, Leistungsgrenzen und Mainboard-Lüfter aus (erfordert den PawnIO-Treiber; beim Deaktivieren bleibt der Treiber erhalten).",
+    "title": "Hardwaresensoren",
+    "desc": "PawnIO 2.2.0 liest unterstützte CPU-, Speicher- und Mainboard-Sensoren. Das Paket ist eingebettet; die Installation erfordert Ihre Zustimmung.",
     "off": "Aus; Windows-Sensoren bleiben verfügbar.",
     "resume": "Die Installation von PawnIO ist unvollständig. Auch anderen Apps können Sensorwerte fehlen. Nach dem Neustart von Windows die Kernelsensoren erneut aktivieren.",
     "driver": "PawnIO-Website",
     "repair": "Treiber reparieren",
-    "preparing": "Der Treiber wird vorbereitet. Bestätigen Sie eine gegebenenfalls angezeigte Administratorfreigabe. Bei der ersten Installation müssen Dateien heruntergeladen werden.",
+    "preparing": "Das eingebettete PawnIO-2.2.0-Paket wird vorbereitet. Bestätigen Sie gegebenenfalls die Administratorabfrage. Kein Komponenten-Download.",
     "needService": "Installieren Sie zuerst den privilegierten Dienst und aktivieren Sie dann diese Option.",
     "driverUnavailable": "PawnIO-Treiber nicht verfügbar oder nicht zugänglich. Klicken Sie auf „Treiber reparieren“, um ihn erneut zu prüfen, neu zu installieren oder zu starten.",
     "moduleRejected": "PawnIO hat das Sensormodul abgelehnt. Klicken Sie auf „Treiber reparieren“, um den offiziellen Treiber zu prüfen oder zu aktualisieren.",
     "portableConfirm": {
-      "title": "Kernel-Sensoren in der portablen Version aktivieren?",
-      "body": "Beim Aktivieren wird bei Bedarf der gemeinsam genutzte Systemtreiber PawnIO installiert. Da auch andere Hardware-Tools ihn nutzen können, wird PawnIO beim Deaktivieren oder Löschen der portablen Datei nicht entfernt; deinstallieren Sie ihn bei Bedarf separat unter Windows-Einstellungen → Apps.",
-      "confirm": "Fortfahren"
+      "title": "Sensoren mit PawnIO aktivieren?",
+      "body": "PawnIO 2.2.0 von namazso liest CPU-Temperaturen, Spannungen und unterstützte Speicher- und Mainboard-Sensoren. Bei Bedarf wird das eingebettete offizielle Paket mit Administratorrechten installiert, ohne Komponenten herunterzuladen. Andere Programme können den Treiber mitbenutzen; er bleibt beim Deaktivieren oder Entfernen von karamaExplorer installiert.",
+      "confirm": "Sensoren aktivieren"
     }
   },
   "administrator": {
