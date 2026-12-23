@@ -1,0 +1,27 @@
+{
+  "about": "Check explicit offline PawnIO consent in installed and portable builds, cancellation, fixture-only approval, repeated repair, both themes and narrow scaled dialogs. No driver is installed by this fixture scenario.",
+  "window": [1000, 760],
+  "run": {"audit": true},
+  "steps": [
+    {"control": {"page": "settings", "settingsSection": "privilege", "theme": "dark", "pointerOutside": true,
+      "data": {"info": {"version": "0.9.2+karamaExplorer.3", "portable": false, "kernelSensorsSupported": true},
+        "settings": {"kernelSensors": false},
+        "privilege": {"state": "running", "authorized": true, "version": "0.9.2+karamaExplorer.3", "incompatible": false, "damage": null, "repair": null, "error": null}}},
+      "inspect": "layout", "label": "installed-off", "expect": {"page": "settings", "dialog": null}, "capture": "sensors-off"},
+    {"control": {"dialog": "sensors", "args": {"enabled": true}}, "inspect": "layout", "label": "installed-consent",
+      "expect": {"dialog.kind": "confirm", "dialog.ready": true}, "capture": "installed-consent-dark"},
+    {"control": {"keys": ["escape"]}, "inspect": "layout", "label": "consent-cancelled", "expect": {"dialog": null}},
+    {"control": {"theme": "light", "data": {"info": {"version": "0.9.2+karamaExplorer.3", "portable": true, "kernelSensorsSupported": true}}, "dialog": "sensors", "args": {"enabled": true}},
+      "inspect": "layout", "label": "portable-consent", "expect": {"dialog.kind": "confirm", "dialog.ready": true}, "capture": "portable-consent-light"},
+    {"control": {"keys": ["enter"]}, "inspect": "layout", "label": "fixture-approved", "expect": {"dialog": null,
+      "skippedRequest.command": "set_kernel_sensors", "skippedRequest.args.enabled": true, "skippedRequest.args.replace": false}},
+    {"control": {"data": {"settings": {"kernelSensors": true}, "info": {"version": "0.9.2+karamaExplorer.3", "portable": false, "kernelSensorsSupported": true}}, "dialog": "sensors", "args": {"enabled": true}},
+      "inspect": "layout", "label": "repair-also-consents", "expect": {"dialog.kind": "confirm", "dialog.ready": true}, "capture": "repair-consent"},
+    {"control": {"keys": ["escape"]}, "inspect": "layout", "label": "repair-cancelled", "expect": {"dialog": null}},
+    {"control": {"dialog": "sensors", "args": {"enabled": false}}, "inspect": "layout", "label": "disable-no-install",
+      "expect": {"dialog": null, "skippedRequest.command": "set_kernel_sensors", "skippedRequest.args.enabled": false}},
+    {"probe": "size 680 600", "control": {"preference": {"uiScale": 125}, "data": {"settings": {"kernelSensors": false}}, "dialog": "sensors", "args": {"enabled": true}},
+      "inspect": "layout", "label": "narrow-consent", "expect": {"dialog.kind": "confirm", "dialog.ready": true}, "capture": "consent-narrow-125"},
+    {"control": {"keys": ["escape"], "preference": {"uiScale": 100}}, "inspect": "layout", "label": "narrow-cancelled", "expect": {"dialog": null}}
+  ]
+}

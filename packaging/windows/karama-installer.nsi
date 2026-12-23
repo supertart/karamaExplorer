@@ -46,6 +46,9 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "karamaExplorer contributors; Argus 
 !define MUI_FINISHPAGE_RUN_TEXT "Запустить karamaExplorer / Run karamaExplorer"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${ROOT_DIR}\LICENSE"
+!define MUI_COMPONENTSPAGE_SMALLDESC
+!define MUI_COMPONENTSPAGE_TEXT_TOP "$(PawnIOConsentHint)"
+!define MUI_COMPONENTSPAGE_TEXT_DESCRIPTION_INFO "$(PawnIODescription)"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -159,8 +162,10 @@ Section /o "$(PawnIOSection)" SEC_PAWNIO
   ${EndIf}
 SectionEnd
 
-LangString PawnIODescription ${LANG_RUSSIAN} "Установить официальный подписанный драйвер PawnIO 2.2.0 (namazso) для температуры CPU, напряжений и датчиков памяти и материнской платы на поддерживаемом оборудовании. Пакет встроен, загрузки из интернета нет. Драйвер общий для программ мониторинга; удаление karamaExplorer сохраняет его. Чтение датчиков включается отдельно: Параметры → Разрешения."
-LangString PawnIODescription ${LANG_ENGLISH} "Install the official signed PawnIO 2.2.0 driver by namazso for CPU temperatures, voltages, memory and motherboard sensors on supported hardware. The package is embedded; no component download. Shared with other monitors and kept when karamaExplorer is removed. Enable readings separately in Settings → Permissions."
+LangString PawnIOConsentHint ${LANG_RUSSIAN} "Необязательный PawnIO нужен для температур CPU и аппаратных датчиков. Пакет встроен. Общий драйвер сохраняется при удалении программы. Без галочки он не устанавливается."
+LangString PawnIOConsentHint ${LANG_ENGLISH} "Optional PawnIO provides CPU temperatures and hardware sensors. Its package is embedded. The shared driver is kept when the app is removed. Leaving its checkbox clear skips installation."
+LangString PawnIODescription ${LANG_RUSSIAN} "Официальный подписанный пакет PawnIO 2.2.0 от namazso."
+LangString PawnIODescription ${LANG_ENGLISH} "Official signed PawnIO 2.2.0 package by namazso."
 LangString PawnIOGenericError ${LANG_RUSSIAN} "PawnIO не установлен. karamaExplorer сохранён и работает без датчиков ядра. Откройте Параметры → Разрешения и повторите настройку: программа покажет причину ошибки."
 LangString PawnIOGenericError ${LANG_ENGLISH} "PawnIO setup failed. karamaExplorer remains installed and works without kernel sensors. Retry from Settings → Permissions to see the detailed reason."
 LangString PawnIOSignatureError ${LANG_RUSSIAN} "Windows не подтвердила подпись или состояние отзыва сертификата PawnIO из локального кэша. Установка остановлена. Проверьте дату и доверенные сертификаты Windows; проверка не скачивает данные. karamaExplorer установлен без датчиков ядра."

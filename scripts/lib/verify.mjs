@@ -24,6 +24,7 @@ const PORTABLE_CLIPPY = ["clippy", "--locked", "--target", PORTABLE_TARGET, ...P
  * (scripts/tests/verify.test.mjs).
  */
 export const STEP_RULES = [
+  [/^(?:crates\/argus-service\/(?:src\/(?:driver|sensors)\/|vendor\/(?:pawnio|cpu-layouts)\/)|src-gpui\/src\/frontend\/pages\/settings\/privilege\.rs$)/, ["karama-sensors"]],
   [/^resources\/(?:logo\.svg$|icons\/)/, ["karama-showcase", "karama-local"]],
   [/^(src-gpui\/src\/frontend\/pages\/performance\/memory_details(?:\/sensors)?|crates\/argus-service\/src\/sensors\/(?:cpu\/memory\/(?:amd|intel|mod|thermal)|memory)|crates\/argus-core\/src\/hardware\/memory)\.rs$/, ["memory-sensors"]],
   [/^(src-gpui\/src\/frontend\/pages\/performance\/(memory|engines|memory_details|gpu_details)|crates\/argus-core\/src\/hardware\/(memory|gpu_details|gpu|nvml\/details|vendor_gpu\/adl|vendor_gpu\/igcl\/telemetry))\.rs$/, ["hardware-details"]],

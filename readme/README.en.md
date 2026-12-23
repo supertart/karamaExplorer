@@ -5,7 +5,7 @@
 
 **A local Windows task manager with processes, performance and system controls.**
 
-[Setup](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.2/karamaExplorer-setup.exe) · [Portable ZIP](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.2/karamaExplorer-portable-x64.zip) · [Installation](../INSTALL.en.md) · [Русский](../README.md) · [Privacy](../PRIVACY.md)
+[Setup](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer-setup.exe) · [Portable ZIP](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer-portable-x64.zip) · [Installation](../INSTALL.en.md) · [Русский](../README.md) · [Privacy](../PRIVACY.md)
 
 Windows 10 / 11 · x64 · Rust + GPUI · AGPL-3.0-or-later
 </div>
@@ -20,6 +20,7 @@ Screenshots are captured from the running app with fictional fixture data. They 
 
 - App groups, process tree and list, search, sorting and process details.
 - CPU, memory, disk, network and GPU graphs, with readings available through Windows and installed drivers.
+- Optional CPU temperatures, voltages, memory and motherboard sensors on supported hardware through embedded PawnIO 2.2.0.
 - Process termination, suspension, priorities, task launching and diagnostic information.
 - Connections, addresses, ports and per-process traffic where Windows permissions allow.
 - Services, startup items and supported scheduled tasks.
@@ -39,6 +40,8 @@ History stays on your computer and records only after explicit opt-in. Close-to-
 ## Run and integrate
 
 Choose a manual portable download, the PowerShell installation command, or the EXE setup wizard. See [installation instructions](../INSTALL.en.md) for all three options, updates and removal.
+
+The official signed PawnIO 2.2.0 package by namazso is embedded in the EXE. Hardware sensors require no additional component downloads. Setup offers an optional unchecked driver component; both installed and portable apps ask before enabling sensors and request administrator permission when needed. The shared driver is kept when karamaExplorer is removed.
 
 Download the portable x64 EXE, optionally verify it against the release's `SHA256SUMS.txt`, and run it from a permanent folder. The executable needs neither Rust nor Node.js. The build is experimental and unsigned.
 

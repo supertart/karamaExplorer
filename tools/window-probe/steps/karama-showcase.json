@@ -229,7 +229,22 @@
     },
     {
       "control": {
-        "page": "performance"
+        "page": "performance",
+        "data": {
+          "settings": {
+            "kernelSensors": true
+          }
+        },
+        "sample": {
+          "set": {
+            "/hardware/cpuSensors": {
+              "state": "ready",
+              "packageCelsius": 58,
+              "packageWatts": 44,
+              "coreVoltage": 1.12
+            }
+          }
+        }
       },
       "capture": "performance-dark"
     },
@@ -242,7 +257,12 @@
     {
       "control": {
         "theme": "light",
-        "page": "startup"
+        "page": "startup",
+        "preference": {
+          "tableWidths.startup": {
+            "location": 335
+          }
+        }
       },
       "capture": "startup-light"
     },
@@ -258,7 +278,8 @@
         "settingsSection": "data",
         "data": {
           "settings": {
-            "history": false
+            "history": false,
+            "kernelSensors": false
           }
         }
       },

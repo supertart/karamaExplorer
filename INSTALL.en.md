@@ -21,7 +21,7 @@ Compare the result with the matching filename in the release's checksum file.
 Run this in Windows PowerShell 5.1 or later:
 
 ```powershell
-& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.2/install.ps1')))
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.3/install.ps1')))
 ```
 
 The [open installation script](install.ps1) downloads setup and checksums from that exact release, verifies SHA-256, then runs silent setup. Windows asks for administrator approval if needed. No execution policy is changed. Startup and Task Manager replacement are not enabled automatically.
@@ -29,7 +29,7 @@ The [open installation script](install.ps1) downloads setup and checksums from t
 Custom folder and desktop shortcut:
 
 ```powershell
-$script = Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.2/install.ps1'
+$script = Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.3/install.ps1'
 & ([scriptblock]::Create($script)) -InstallDirectory 'D:\Apps\karamaExplorer' -DesktopShortcut
 ```
 
@@ -42,6 +42,18 @@ Setup embeds the program and licenses and performs no downloads. Silent setup us
 ```powershell
 .\karamaExplorer-setup.exe /S /D=D:\Apps\karamaExplorer
 ```
+
+## Optional hardware sensors: PawnIO
+
+The official signed **PawnIO 2.2.0 by namazso** is embedded directly in `karamaExplorer.exe`. It supplies supported CPU temperatures, voltages, memory and motherboard sensors. No component is downloaded when it is installed. The original package signature, pinned SHA-256 and certificate revocation checks remain enforced.
+
+Setup has an optional, unchecked **PawnIO 2.2.0: CPU and board sensors** component. Without selecting it, setup installs only karamaExplorer. Explicit silent opt-in is `karamaExplorer-setup.exe /S /PAWNIO`; keep `/D` last when choosing a folder. The PowerShell script's corresponding opt-in is `-InstallPawnIO`.
+
+In both portable and installed apps, open **Settings → Permissions**, install/enable the privileged service, then turn on **Hardware sensors**. The app explains the driver and asks for confirmation before preparing it. Cancel leaves sensors off. Readings are enabled separately even if you selected driver installation during setup.
+
+Signature validation uses the local Windows trust cache without retrieving certificates or revocation lists. Insufficient cache data stops setup with an error; check the system date and trusted Windows certificates. Legacy or foreign registrations are kept unchanged; a newer compatible driver is never downgraded. If Windows requests a restart, save your work and restart manually before enabling sensors again.
+
+Hardware support varies by model. Disabling sensors stops their polling. Uninstalling karamaExplorer keeps the shared PawnIO driver for other hardware monitors. Remove it separately through Windows Apps if no longer needed.
 
 ## Task Manager shortcut and recovery
 

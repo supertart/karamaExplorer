@@ -24,7 +24,7 @@ Get-FileHash -LiteralPath '.\karamaExplorer.exe' -Algorithm SHA256
 Выполните в PowerShell 5.1 или новее следующую команду. Она загружает открытый скрипт из фиксированного тега этого репозитория; скрипт скачивает установщик и список контрольных сумм того же выпуска, проверяет SHA-256, затем запускает тихую установку. При необходимости Windows запросит права администратора.
 
 ```powershell
-& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.2/install.ps1')))
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.3/install.ps1')))
 ```
 
 [Исходный код установочного скрипта](install.ps1) доступен для предварительного просмотра. Скрипт не меняет ExecutionPolicy, не включает автозагрузку и не заменяет Диспетчер задач автоматически.
@@ -32,7 +32,7 @@ Get-FileHash -LiteralPath '.\karamaExplorer.exe' -Algorithm SHA256
 Чтобы выбрать папку и добавить ярлык на рабочий стол:
 
 ```powershell
-$script = Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.2/install.ps1'
+$script = Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.3/install.ps1'
 & ([scriptblock]::Create($script)) -InstallDirectory 'D:\Apps\karamaExplorer' -DesktopShortcut
 ```
 
@@ -40,9 +40,10 @@ $script = Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaE
 
 ## Файлом установщика
 
-1. Скачайте `karamaExplorer-setup.exe` из [выпуска](https://github.com/supertart/karamaExplorer/releases/tag/v0.9.2-karama.2).
+1. Скачайте `karamaExplorer-setup.exe` из [выпуска](https://github.com/supertart/karamaExplorer/releases/tag/v0.9.2-karama.3).
 2. Запустите установщик и подтвердите запрос администратора.
 3. Примите лицензию, при желании выберите ярлык рабочего стола и папку установки.
+   Необязательная галочка **PawnIO 2.2.0: датчики CPU и платы** устанавливает официальный драйвер от namazso для чтения температур, напряжений и датчиков памяти и материнской платы на поддерживаемом оборудовании. По умолчанию галочка снята; основное приложение работает без него.
 4. Завершите установку. Программа появится в меню «Пуск» и в списке установленных приложений Windows.
 
 Установщик содержит EXE и лицензии внутри и не загружает компоненты из интернета. Папка по умолчанию — `C:\Program Files\karamaExplorer`.
@@ -58,6 +59,31 @@ $script = Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaE
 ```powershell
 .\karamaExplorer-setup.exe /S /D=D:\Apps\karamaExplorer
 ```
+
+## Аппаратные датчики и согласие на PawnIO
+
+Официальный подписанный пакет **PawnIO 2.2.0 (namazso)** встроен непосредственно в `karamaExplorer.exe`. Для его установки программа не скачивает компоненты. Исходная подпись пакета, закреплённая контрольная сумма и проверка отзыва сертификата сохраняются.
+
+В переносимой или уже установленной программе откройте **Параметры → Разрешения**: установите привилегированную службу, затем включите **Аппаратные датчики**. Перед подготовкой драйвера программа объяснит его назначение и попросит согласие. Отмена сохраняет выключенное состояние. Если драйвер уже совместим, он используется без повторной установки; более новая совместимая версия не понижается.
+
+Установку PawnIO можно заранее выбрать галочкой в установщике. После этого включите чтение датчиков в программе отдельно. Для тихой установки драйвера нужен явный параметр:
+
+```powershell
+.\karamaExplorer-setup.exe /S /PAWNIO
+```
+
+В командном способе согласие задаётся отдельным переключателем:
+
+```powershell
+$script = Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.3/install.ps1'
+& ([scriptblock]::Create($script)) -InstallPawnIO
+```
+
+Обычная команда без `-InstallPawnIO` и установщик с `/S` без `/PAWNIO` драйвер не устанавливают. Если указываете `/D`, он остаётся последним параметром.
+
+Проверка подписи использует локальный кэш доверия Windows и не получает сертификаты или списки отзыва из интернета. Если данных кэша недостаточно, установка прекращается с объяснением; проверьте дату и состояние доверенных сертификатов Windows. Неизвестная сторонняя или прежняя установка PawnIO автоматически не заменяется. Если Windows сообщает о необходимости перезагрузки, сохраните работу и перезагрузите компьютер самостоятельно, затем повторите включение датчиков.
+
+Наличие показаний зависит от модели оборудования. Выключение датчиков прекращает их опрос приложением. Удаление karamaExplorer оставляет общий PawnIO, поскольку он может использоваться другими программами; при необходимости удалите его отдельно через **Приложения Windows → PawnIO**.
 
 ## Открытие по Ctrl+Shift+Esc
 

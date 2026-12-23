@@ -42,7 +42,9 @@
         "sample": { "set": { "/hardware/cpuSensors": { "state": "driverUnavailable" } } } },
       "wait": 500, "inspect": "layout", "label": "sensors-driver-unavailable", "capture": "sensors-driver-unavailable" },
     { "control": { "clickAnchor": "sensor-repair" }, "wait": 300, "inspect": "layout", "label": "sensors-repair-action",
-      "expect": { "skippedRequest.command": "set_kernel_sensors", "skippedRequest.args.enabled": true, "skippedRequest.args.replace": false } },
+      "expect": { "dialog.kind": "confirm", "dialog.ready": true } },
+    { "control": { "keys": ["enter"] }, "inspect": "layout", "label": "sensors-repair-approved",
+      "expect": { "dialog": null, "skippedRequest.command": "set_kernel_sensors", "skippedRequest.args.enabled": true, "skippedRequest.args.replace": false } },
     { "control": { "clickAnchor": "kernelSensors-help" }, "wait": 300, "inspect": "layout", "label": "sensors-runtime-link",
       "expect": { "skippedRequest.command": "open_help", "skippedRequest.args.help": "sensorDevice" } },
 
