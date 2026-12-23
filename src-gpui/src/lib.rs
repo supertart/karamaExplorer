@@ -39,10 +39,7 @@ mod task_manager_start;
 mod tasks;
 mod tray_anchor;
 mod ui_stall;
-mod update_check;
-mod update_signature;
 mod update_state;
-mod update_transport;
 mod updater;
 mod window_motion;
 mod window_picker;
@@ -158,7 +155,6 @@ pub fn run() -> anyhow::Result<()> {
     argus_service::admin::configure_support(!cfg!(debug_assertions));
     for mode in [
         updater::run_mode,
-        update_check::run_mode,
         packaging::run_mode,
         installer::run_mode,
         explorer::run_mode,
@@ -271,7 +267,7 @@ pub fn run() -> anyhow::Result<()> {
     }
     let log_start = |hidden: bool| {
         log::info!(
-            "Argus {} started; renderer=GPUI; hardware_acceleration={}; graphics_adapter={}; hidden={hidden}; entry={}; isolated_test={}",
+            "karamaExplorer {} started; renderer=GPUI; hardware_acceleration={}; graphics_adapter={}; hidden={hidden}; entry={}; isolated_test={}",
             env!("ARGUS_VERSION"),
             initial_settings.hardware_acceleration,
             settings::graphics_adapter_log(&initial_settings.graphics_adapter),

@@ -99,10 +99,10 @@
   "gpuDedicated": "Memória GPU dedicada",
   "gpuShared": "Memória GPU compartilhada",
   "powerTrend": "{level} · tendência: {trend}",
-  "netNeedsAdmin": "Execute o Argus como administrador para visualizar",
+  "netNeedsAdmin": "Execute o karamaExplorer como administrador para visualizar",
   "threads": "Threads",
   "handles": "Identificadores",
-  "noAccess": "A linha de comando e as informações de usuário não estão disponíveis com as permissões atuais. Tente executar o Argus como administrador.",
+  "noAccess": "A linha de comando e as informações de usuário não estão disponíveis com as permissões atuais. Tente executar o karamaExplorer como administrador.",
   "product": "Produto",
   "version": "Versão",
   "copy": {
@@ -149,7 +149,7 @@
     "expired": "o certificado expirou",
     "damaged": "os dados da assinatura ou o certificado não atendem aos requisitos",
     "unconfirmed": "Não é possível confirmar",
-    "unconfirmedHint": "O arquivo tem assinatura digital, mas faltam neste computador os certificados emissores necessários para confirmá-la. O Argus não os obtém online.",
+    "unconfirmedHint": "O arquivo tem assinatura digital, mas faltam neste computador os certificados emissores necessários para confirmá-la. O karamaExplorer não os obtém online.",
     "checking": "Verificando…"
   }
 }

@@ -949,6 +949,9 @@ pub fn set_ai_access(
     value: bool,
     apply: impl FnOnce(bool),
 ) -> Result<(), String> {
+    if value {
+        return Err(argus_core::tr!("fork.unavailable"));
+    }
     store
         .update(|s| s.ai_access = value)
         .map_err(|e| os_message::io_error(&e))?;
@@ -1313,6 +1316,9 @@ pub fn set_kernel_sensors(
     enabled: bool,
     replace: bool,
 ) -> Result<(), KernelSensorError> {
+    if enabled {
+        return Err(tr!("fork.unavailable").into());
+    }
     if SENSOR_CHANGE.swap(true, Ordering::AcqRel) {
         return Err(tr!("sensorSetup.busy").into());
     }
@@ -1852,7 +1858,7 @@ mod tests {
     }
 
     #[test]
-    fn sensor_reboot_reminder_survives_reload_without_enabling_collection() {
+    fn retired_sensors_refuse_setup_and_do_not_create_reboot_reminders() {
         let path = std::env::temp_dir().join(format!(
             "argus-sensor-reboot-{}-{}.json",
             std::process::id(),
@@ -1862,7 +1868,7 @@ mod tests {
                 .as_nanos()
         ));
         let sampler = Sampler::inactive();
-        for resume in [false, true] {
+        for replace in [false, true] {
             let store = SettingsStore::load(path.clone());
             set_kernel_sensors(
                 &store,
@@ -1877,23 +1883,23 @@ mod tests {
                 &sampler,
                 &Routes(PrivilegedRoute::Outdated),
                 true,
-                false,
+                replace,
             );
-            assert!(result.unwrap_err().reboot_required);
+            assert!(!result.unwrap_err().reboot_required);
             let next = SettingsStore::load(path.clone());
-            assert!(next.get().sensor_setup_pending);
+            assert!(!next.get().sensor_setup_pending);
             assert!(!next.get().kernel_sensors);
             set_kernel_sensors(
                 &next,
                 &sampler,
                 &Routes(PrivilegedRoute::Absent),
-                resume,
+                false,
                 false,
             )
             .unwrap();
             let saved = SettingsStore::load(path.clone()).get();
             assert!(!saved.sensor_setup_pending);
-            assert_eq!(saved.kernel_sensors, resume);
+            assert!(!saved.kernel_sensors);
         }
         std::fs::remove_file(path).unwrap();
     }
@@ -2095,7 +2101,7 @@ mod tests {
             assert!(address.starts_with(&format!("{repo}/")), "{address}");
         }
         let invite = page(Locale::ZhCn, "discord").unwrap();
-        assert!(invite.starts_with("https://discord.gg/"));
+        assert!(invite.is_empty());
         assert_eq!(invite, manifest()["community"]["discord"]);
         assert_eq!(page(Locale::EnUs, "discord"), Some(invite));
         // Nothing else, so a request cannot name an address of its own.

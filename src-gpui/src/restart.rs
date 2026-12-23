@@ -162,8 +162,8 @@ mod tests {
         assert_eq!(
             restart_args(
                 false,
-                "dev.argus.taskmanager",
-                "dev.argus.taskmanager",
+                "dev.karama.explorer",
+                "dev.karama.explorer",
                 false,
                 4242
             ),
@@ -172,14 +172,14 @@ mod tests {
         assert_eq!(
             restart_args(
                 false,
-                "dev.argus.taskmanager.custom",
-                "dev.argus.taskmanager",
+                "dev.karama.explorer.custom",
+                "dev.karama.explorer",
                 true,
                 99
             ),
             vec![
                 "--identifier",
-                "dev.argus.taskmanager.custom",
+                "dev.karama.explorer.custom",
                 "--hidden",
                 AFTER_EXIT_ARG,
                 "99"
@@ -188,15 +188,15 @@ mod tests {
         assert_eq!(
             restart_args(
                 true,
-                "dev.argus.taskmanager.test.transfer",
-                "dev.argus.taskmanager",
+                "dev.karama.explorer.test.transfer",
+                "dev.karama.explorer",
                 false,
                 1234
             ),
             vec![
                 "--test",
                 "--identifier",
-                "dev.argus.taskmanager.test.transfer",
+                "dev.karama.explorer.test.transfer",
                 AFTER_EXIT_ARG,
                 "1234"
             ]

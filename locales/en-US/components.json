@@ -33,22 +33,22 @@
     },
     "show": {
       "title": "Show tray icon",
-      "desc": "When off, Argus keeps running in the background; sampling, history and rules carry on.",
-      "exits": "Hiding the icon doesn't affect sampling, history or rules. Closing the window exits Argus instead of leaving it in the background.",
-      "onlyRelaunch": "The global shortcut, the taskbar monitor and the desktop monitor are all off: once the window is closed, only starting Argus again opens it."
+      "desc": "When off, karamaExplorer keeps running in the background; sampling, history and rules carry on.",
+      "exits": "Hiding the icon doesn't affect sampling, history or rules. Closing the window exits karamaExplorer instead of leaving it in the background.",
+      "onlyRelaunch": "The global shortcut, the taskbar monitor and the desktop monitor are all off: once the window is closed, only starting karamaExplorer again opens it."
     },
     "hide": {
       "title": "Hide the tray icon?",
       "confirm": "Hide icon",
-      "body": "Once hidden, reopen the window by launching Argus again. Background sampling and rules continue running as usual.",
+      "body": "Once hidden, reopen the window by launching karamaExplorer again. Background sampling and rules continue running as usual.",
       "toast": "Tray icon hidden. You can show it again anytime on the Components page."
     },
     "closeQuit": {
-      "title": "Exit Argus?",
+      "title": "Exit karamaExplorer?",
       "body": {
-        "both": "The taskbar monitor and desktop monitor will close with Argus. Keep running turns on “Keep running in the background when closed”.",
-        "taskbar": "The taskbar monitor will close with Argus. Keep running turns on “Keep running in the background when closed”.",
-        "desktop": "The desktop monitor will close with Argus. Keep running turns on “Keep running in the background when closed”."
+        "both": "The taskbar monitor and desktop monitor will close with karamaExplorer. Keep running turns on “Keep running in the background when closed”.",
+        "taskbar": "The taskbar monitor will close with karamaExplorer. Keep running turns on “Keep running in the background when closed”.",
+        "desktop": "The desktop monitor will close with karamaExplorer. Keep running turns on “Keep running in the background when closed”."
       },
       "keep": "Keep running",
       "quit": "Exit anyway",
@@ -216,7 +216,7 @@
   },
   "desktop": {
     "title": "Desktop monitor",
-    "desc": "Shows the chosen readings in a small window on the desktop. Double-click it to open Argus, or right-click it to open the menu.",
+    "desc": "Shows the chosen readings in a small window on the desktop. Double-click it to open karamaExplorer, or right-click it to open the menu.",
     "color": {
       "title": "Value color",
       "desc": "Value color in normal state; changes by thresholds when exceeded.",
@@ -257,7 +257,7 @@
       "title": "Opacity"
     },
     "menu": {
-      "open": "Open Argus",
+      "open": "Open karamaExplorer",
       "topmost": "Always on top",
       "locked": "Lock position",
       "settings": "Component settings…",
@@ -485,14 +485,14 @@
     }
   },
   "panel": {
-    "label": "Argus quick panel",
-    "open": "Open Argus",
+    "label": "karamaExplorer quick panel",
+    "open": "Open karamaExplorer",
     "busiest": "Busiest",
     "update": "Version {version} is ready",
     "updateHint": "See what changed and install",
     "install": "Update",
     "settings": "Tray settings",
-    "quit": "Exit Argus"
+    "quit": "Exit karamaExplorer"
   },
   "card": {
     "click": "Click: show or hide the window",

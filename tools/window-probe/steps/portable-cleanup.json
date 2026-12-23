@@ -8,7 +8,7 @@
           "info": { "version": "0.1.0", "elevated": false, "updated": false, "taskManager": false, "portable": true, "kernelSensorsSupported": true },
           "settings": { "kernelSensors": true },
           "privilege": { "state": "running", "authorized": true, "version": "0.1.0", "incompatible": false, "error": null },
-          "taskmgr": { "state": "enabled", "canEnable": false, "canRestore": true, "recoveryPath": "C:\\Program Files\\Argus Privileged\\argus-taskmgr-recover.exe" },
+          "taskmgr": { "state": "enabled", "canEnable": false, "canRestore": true, "recoveryPath": "C:\\Program Files\\karamaExplorer Privileged\\argus-taskmgr-recover.exe" },
           "administrator": { "supported": true, "enabled": true, "ready": true, "eligible": true, "elevated": false }
         } },
       "wait": 600, "inspect": "layout", "label": "permissions-active", "capture": "permissions-active" },
@@ -40,7 +40,7 @@
         "data": {
           "settings": { "kernelSensors": false },
           "privilege": { "state": "notInstalled", "authorized": false, "version": null, "incompatible": false, "error": null },
-          "taskmgr": { "state": "disabled", "canEnable": true, "canRestore": false, "recoveryPath": "C:\\Program Files\\Argus Privileged\\argus-taskmgr-recover.exe" },
+          "taskmgr": { "state": "disabled", "canEnable": true, "canRestore": false, "recoveryPath": "C:\\Program Files\\karamaExplorer Privileged\\argus-taskmgr-recover.exe" },
           "administrator": { "supported": true, "enabled": false, "ready": false, "eligible": true, "elevated": false }
         },
         "dialog": "portableCleanup", "args": { "deleteData": false, "done": false } },

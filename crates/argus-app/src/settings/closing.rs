@@ -73,8 +73,8 @@ mod tests {
     }
 
     #[test]
-    fn by_default_closing_keeps_argus_running() {
-        assert!(Settings::default().close_to_tray);
+    fn by_default_closing_exits_the_fork() {
+        assert!(!Settings::default().close_to_tray);
         assert!(!Settings::default().closing_takes().any());
     }
 }

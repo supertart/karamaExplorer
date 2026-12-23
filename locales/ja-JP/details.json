@@ -93,10 +93,10 @@
   "gpuDedicated": "専用 GPU メモリ",
   "gpuShared": "共有 GPU メモリ",
   "powerTrend": "{level} · 傾向：{trend}",
-  "netNeedsAdmin": "Argus を管理者として実行して表示します",
+  "netNeedsAdmin": "karamaExplorer を管理者として実行して表示します",
   "threads": "スレッド",
   "handles": "ハンドル",
-  "noAccess": "現在の権限ではコマンドラインとユーザー情報を読み取れません。Argus を管理者として実行して再試行できます。",
+  "noAccess": "現在の権限ではコマンドラインとユーザー情報を読み取れません。karamaExplorer を管理者として実行して再試行できます。",
   "product": "製品",
   "version": "バージョン",
   "copy": {
@@ -143,7 +143,7 @@
     "expired": "証明書の有効期限が切れています",
     "damaged": "署名データまたは証明書が要件を満たしていません",
     "unconfirmed": "確認できません",
-    "unconfirmedHint": "ファイルにはデジタル署名がありますが、証明書の確認に必要な上位の証明書がこのコンピューターにありません。Argus はオンラインで取得しません。",
+    "unconfirmedHint": "ファイルにはデジタル署名がありますが、証明書の確認に必要な上位の証明書がこのコンピューターにありません。karamaExplorer はオンラインで取得しません。",
     "checking": "検証中…"
   }
 }

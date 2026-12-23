@@ -16,7 +16,7 @@ const logs = [];
 mkdirSync(output, { recursive: true });
 const executable = join(output, "argus.exe");
 copyFileSync(resolve(input), executable);
-const identifier = `dev.argus.taskmanager.test.${label}`;
+const identifier = `dev.karama.explorer.test.${label}`;
 const [config] = testDirectories(identifier);
 mkdirSync(config, { recursive: true });
 writeFileSync(join(config, "settings.json"), JSON.stringify({

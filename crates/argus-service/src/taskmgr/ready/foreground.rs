@@ -13,7 +13,7 @@ use windows::Win32::{
 use windows::core::HSTRING;
 
 fn name(id: &str) -> HSTRING {
-    HSTRING::from(format!(r"\\.\pipe\Argus.Taskmgr.{id}.foreground"))
+    HSTRING::from(format!(r"\\.\pipe\karamaExplorer.Taskmgr.{id}.foreground"))
 }
 
 pub(crate) fn listen(id: &str, security: &Descriptor) -> Option<Handle> {

@@ -18,9 +18,9 @@ const RESTART: Duration = Duration::from_secs(30);
 const RETAIN: Duration = Duration::from_secs(30);
 pub(crate) const MAX_COUNTERS: usize = 8192;
 pub(crate) const SESSION: &str = if cfg!(debug_assertions) {
-    "Argus Service Network (dev)"
+    "karamaExplorer Service Network (dev)"
 } else {
-    "Argus Service Network"
+    "karamaExplorer Service Network"
 };
 
 /// Tuples keep a bounded, large process set comfortably below the reply limit:

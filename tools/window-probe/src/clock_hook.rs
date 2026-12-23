@@ -76,7 +76,7 @@ pub fn install(process: HANDLE, pid: u32, args: &[String]) -> Result<u32> {
         args.iter().any(|v| v == "--test")
             && args
                 .windows(2)
-                .any(|v| v[0] == "--identifier" && v[1].starts_with("dev.argus.taskmanager.test.")),
+                .any(|v| v[0] == "--identifier" && v[1].starts_with("dev.karama.explorer.test.")),
         "clock hook requires an isolated test child"
     );
     let path = std::fs::canonicalize(std::env::var("ARGUS_PROBE_CLOCK_DLL")?)?;

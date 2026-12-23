@@ -348,7 +348,7 @@ mod tests {
         let dir =
             std::env::temp_dir().join(format!("argus-history-dispatch-{}", std::process::id()));
         core_history::prepare_directory(&dir, None).unwrap();
-        let host = Host::for_test("dev.argus.taskmanager.test.history-dispatch", &dir);
+        let host = Host::for_test("dev.karama.explorer.test.history-dispatch", &dir);
         let mut rec = core_history::HistoryRecorder::new(dir.clone());
         for n in 0..10 {
             rec.record(&argus_core::Snapshot {
@@ -530,7 +530,7 @@ mod tests {
             }),
         ));
         let host = Host::for_test_with(
-            "dev.argus.taskmanager.test.history-options",
+            "dev.karama.explorer.test.history-options",
             &root.join("settings.json"),
             &default,
             true,
@@ -835,12 +835,12 @@ mod tests {
             let unread = store.unread();
             let active = store.get().history_dir.unwrap_or_else(|| history.clone());
             let (updates, update_worker) =
-                updater::init_updates("dev.argus.taskmanager.test.settings-unread", unread);
+                updater::init_updates("dev.karama.explorer.test.settings-unread", unread);
             if unread {
                 assert!(!update_worker);
             }
             Host::new(
-                "dev.argus.taskmanager.test.settings-unread".into(),
+                "dev.karama.explorer.test.settings-unread".into(),
                 AppState {
                     sampler: crate::sampler::Sampler::inactive(),
                     elevated: false,

@@ -1,0 +1,18 @@
+{
+  "about": "Validate karamaExplorer pages with live Windows data, the trimmed settings, search and both themes without activating the window.",
+  "window": [1000, 700],
+  "run": {"audit": true},
+  "steps": [
+    {"control": {"page": "processes", "pointerOutside": true}, "wait": 1200, "inspect": "layout", "label": "processes", "expect": {"page": "processes"}, "capture": "processes"},
+    {"control": {"query": "explorer", "sort": "cpu"}, "inspect": "layout", "label": "filtered", "expect": {"processTree.searching": true}, "capture": "filter"},
+    {"control": {"query": "", "page": "performance"}, "wait": 1000, "inspect": "layout", "label": "performance", "expect": {"page": "performance"}, "capture": "performance"},
+    {"control": {"page": "services"}, "wait": 1000, "inspect": "layout", "label": "services", "expect": {"page": "services"}},
+    {"control": {"page": "startup"}, "wait": 1000, "inspect": "layout", "label": "startup", "expect": {"page": "startup"}},
+    {"control": {"page": "network"}, "wait": 1000, "inspect": "layout", "label": "network", "expect": {"page": "network"}},
+    {"control": {"page": "history"}, "wait": 500, "inspect": "layout", "label": "history", "expect": {"page": "history"}},
+    {"control": {"page": "settings", "settingsSection": "data"}, "wait": 700, "inspect": "layout", "label": "settings-data", "expect": {"page": "settings"}, "capture": "settings-data"},
+    {"control": {"settingsSection": "privilege"}, "wait": 700, "inspect": "layout", "label": "settings-privilege", "expect": {"page": "settings"}, "capture": "settings-privilege"},
+    {"control": {"page": "about"}, "wait": 500, "inspect": "layout", "label": "about", "expect": {"page": "about"}, "capture": "about"},
+    {"control": {"theme": "light", "page": "settings", "settingsSection": "data"}, "wait": 700, "capture": "settings-light"}
+  ]
+}

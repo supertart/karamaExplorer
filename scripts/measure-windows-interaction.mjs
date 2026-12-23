@@ -89,7 +89,7 @@ export function startInteractionSession({ label, allowPhysicalMachine = false, r
     writeFileSync(nativeSettings, JSON.stringify(settings));
   }
 
-  const identifier = `dev.argus.taskmanager.test.${label}`;
+  const identifier = `dev.karama.explorer.test.${label}`;
   const [config] = testDirectories(identifier);
   mkdirSync(config, { recursive: true });
   const app = JSON.parse(readFileSync(resolve(workRoot, "resources/app.json"), "utf8"));

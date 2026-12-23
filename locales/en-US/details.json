@@ -96,10 +96,10 @@
   "gpuDedicated": "Dedicated GPU memory",
   "gpuShared": "Shared GPU memory",
   "powerTrend": "{level} · trend: {trend}",
-  "netNeedsAdmin": "Run Argus as administrator to view",
+  "netNeedsAdmin": "Run karamaExplorer as administrator to view",
   "threads": "Threads",
   "handles": "Handles",
-  "noAccess": "Command line and user information are unavailable with current permissions. Try running Argus as administrator.",
+  "noAccess": "Command line and user information are unavailable with current permissions. Try running karamaExplorer as administrator.",
   "product": "Product",
   "version": "Version",
   "copy": {
@@ -146,7 +146,7 @@
     "expired": "the certificate has expired",
     "damaged": "the signature data or certificate is not acceptable",
     "unconfirmed": "Can’t be confirmed",
-    "unconfirmedHint": "The file has a digital signature, but this computer lacks the issuing certificates needed to confirm it. Argus does not fetch them online.",
+    "unconfirmedHint": "The file has a digital signature, but this computer lacks the issuing certificates needed to confirm it. karamaExplorer does not fetch them online.",
     "checking": "Checking…"
   }
 }

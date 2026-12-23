@@ -529,7 +529,7 @@ pub(super) fn make_status(
         state,
         can_enable: false,
         can_restore: false,
-        recovery_path: r"C:\Program Files\Argus Privileged".into(),
+        recovery_path: r"C:\Program Files\karamaExplorer Privileged".into(),
         detail,
         found,
         leftovers,

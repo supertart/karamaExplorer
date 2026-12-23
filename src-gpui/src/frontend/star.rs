@@ -129,43 +129,7 @@ impl Desktop {
     /// the run of the first start, and not in a run of the task manager
     /// replacement (`holds_back`): the day stays open for a later start.
     pub(in crate::frontend) fn announce_star(&mut self) -> bool {
-        if self.options.test
-            || self.overlay.star.card.is_some()
-            || self.overlay.star.first_run
-            || self.holds_back()
-        {
-            return false;
-        }
-        let visible = self
-            .host
-            .get_window("main")
-            .is_some_and(|w| w.is_visible().unwrap_or(false) && !w.is_minimized().unwrap_or(false));
-        let ready = visible
-            && self.overlay.welcome_checked
-            && self.overlay.modal.is_none()
-            && self.snapshot.is_some()
-            && due(
-                self.prefs.get(REMIND, true),
-                self.prefs.get::<Option<String>>(SHOWN, None).as_deref(),
-                &today(),
-            );
-        if !ready {
-            self.overlay.star.ready = None;
-            return false;
-        }
-        if self
-            .overlay
-            .star
-            .ready
-            .get_or_insert_with(Instant::now)
-            .elapsed()
-            < SETTLE
-        {
-            return false;
-        }
-        self.prefs.set(SHOWN, today());
-        self.show_star();
-        true
+        false
     }
 
     /// Brings the card in, whatever the day.

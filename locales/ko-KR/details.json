@@ -87,10 +87,10 @@
   "gpuDedicated": "전용 GPU 메모리",
   "gpuShared": "공유 GPU 메모리",
   "powerTrend": "{level} · 추세: {trend}",
-  "netNeedsAdmin": "Argus를 관리자 권한으로 실행하면 볼 수 있습니다",
+  "netNeedsAdmin": "karamaExplorer를 관리자 권한으로 실행하면 볼 수 있습니다",
   "threads": "스레드",
   "handles": "핸들",
-  "noAccess": "현재 권한으로는 명령줄과 사용자 정보를 읽을 수 없습니다. Argus를 관리자 권한으로 실행해 보세요.",
+  "noAccess": "현재 권한으로는 명령줄과 사용자 정보를 읽을 수 없습니다. karamaExplorer를 관리자 권한으로 실행해 보세요.",
   "product": "제품",
   "version": "버전",
   "copy": {
@@ -137,7 +137,7 @@
     "expired": "인증서가 만료됨",
     "damaged": "서명 데이터 또는 인증서가 요건에 맞지 않음",
     "unconfirmed": "확인할 수 없음",
-    "unconfirmedHint": "파일에 디지털 서명이 있지만 인증서를 확인하는 데 필요한 상위 인증서가 이 컴퓨터에 없습니다. Argus는 이를 온라인에서 가져오지 않습니다.",
+    "unconfirmedHint": "파일에 디지털 서명이 있지만 인증서를 확인하는 데 필요한 상위 인증서가 이 컴퓨터에 없습니다. karamaExplorer는 이를 온라인에서 가져오지 않습니다.",
     "checking": "확인 중…"
   }
 }

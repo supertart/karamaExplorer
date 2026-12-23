@@ -234,12 +234,14 @@ impl SettingsStore {
         let mut written = self.saving.lock().unwrap();
         let (mut next, revision) = self.copy();
         f(&mut next);
+        next.enforce_local_policy();
         write(&self.path, &saved(&next)?)?;
         *written = revision;
         let mut current = self.current.lock().unwrap();
         for change in current.since_copy.drain(..) {
             change(&mut next);
         }
+        next.enforce_local_policy();
         current.settings = next.clone();
         Ok(next)
     }
@@ -250,6 +252,7 @@ impl SettingsStore {
     pub fn change(&self, f: impl Fn(&mut Settings) + Send + 'static) -> Unsaved {
         let mut current = self.current.lock().unwrap();
         f(&mut current.settings);
+        current.settings.enforce_local_policy();
         if !self.unread() {
             current.since_copy.push(Box::new(f));
         }
@@ -286,6 +289,7 @@ impl SettingsStore {
     pub fn amend(&self, f: impl Fn(&mut Settings) + Send + 'static) {
         let mut current = self.current.lock().unwrap();
         f(&mut current.settings);
+        current.settings.enforce_local_policy();
         if !self.unread() {
             current.since_copy.push(Box::new(f));
         }

@@ -329,70 +329,8 @@ impl Desktop {
 
     /// The first step's note on a portable copy: concise summary shared with
     /// the standalone toast (`shell.portable.*`), plus the two download links.
-    fn onboarding_portable(&self, cx: &mut Context<Self>) -> AnyElement {
-        let p = self.nav.palette;
-        let mut downloads = div().flex().flex_wrap().gap(px(8.)).mt(px(4.));
-        for (id, make) in [
-            (
-                "website",
-                (|| crate::app_command::AppCommand::OpenDownloadPage)
-                    as fn() -> crate::app_command::AppCommand,
-            ),
-            ("github", || {
-                crate::app_command::AppCommand::OpenLatestRelease
-            }),
-        ] {
-            downloads = downloads.child(
-                self.btn(
-                    format!("onboarding-portable-{id}"),
-                    label(&format!("shell.portable.{id}")),
-                    Some("ExternalIcon"),
-                    Tone::Plain,
-                )
-                .on_click(cx.listener(move |this, _, window, cx| {
-                    this.request(
-                        make(),
-                        None,
-                        crate::app_command::RequestMeta::default(),
-                        window,
-                        cx,
-                    )
-                })),
-            );
-        }
-        div()
-            .flex()
-            .flex_col()
-            .gap(px(6.))
-            .px(px(14.))
-            .py(px(12.))
-            .border_1()
-            .border_color(p.accent.opacity(0.4))
-            .rounded(px(6.))
-            .bg(p.accent.opacity(0.08))
-            .flex_shrink_0()
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap(px(8.))
-                    .child(icon("InfoIcon", p.accent).size(px(16.)).flex_shrink_0())
-                    .child(
-                        div()
-                            .flex_1()
-                            .min_w_0()
-                            .font_weight(theme::LABEL_WEIGHT)
-                            .child(label("shell.portable.title")),
-                    ),
-            )
-            .child(
-                div()
-                    .text_size(theme::font(12.))
-                    .text_color(p.ink)
-                    .child(label("shell.portable.body")),
-            )
-            .child(downloads)
-            .into_any_element()
+    fn onboarding_portable(&self, _cx: &mut Context<Self>) -> AnyElement {
+        div().into_any_element()
     }
 
     /// A step's state line: a spinner while busy, a check when done.

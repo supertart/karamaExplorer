@@ -41,14 +41,14 @@
   },
   "language": {
     "title": "표시 언어",
-    "notSaved": "언어를 변경했지만 설정을 저장하지 못했습니다. 다음에 Argus를 시작하면 이전 언어로 돌아갈 수 있습니다. {error}"
+    "notSaved": "언어를 변경했지만 설정을 저장하지 못했습니다. 다음에 karamaExplorer를 시작하면 이전 언어로 돌아갈 수 있습니다. {error}"
   },
   "theme": {
     "title": "테마",
     "system": "Windows 설정 따르기",
     "light": "밝게",
     "dark": "어둡게",
-    "notSaved": "테마를 변경했지만 설정을 저장하지 못했습니다. 다음에 Argus를 시작하면 이전 테마로 돌아갈 수 있습니다. {error}"
+    "notSaved": "테마를 변경했지만 설정을 저장하지 못했습니다. 다음에 karamaExplorer를 시작하면 이전 테마로 돌아갈 수 있습니다. {error}"
   },
   "navigation": {
     "title": "탐색 모음 위치",
@@ -74,8 +74,8 @@
     },
     "closeToTray": {
       "title": "창을 닫아도 백그라운드에서 계속 실행",
-      "desc": "창을 닫아도 Argus는 백그라운드에 남아 작업 표시줄 모니터, 데스크톱 모니터, 기록, 규칙 적용이 계속됩니다.",
-      "off": "창을 닫으면 Argus가 종료되며 작업 표시줄 모니터, 데스크톱 모니터, 기록, 규칙 적용도 함께 중지됩니다.",
+      "desc": "창을 닫아도 karamaExplorer는 백그라운드에 남아 작업 표시줄 모니터, 데스크톱 모니터, 기록, 규칙 적용이 계속됩니다.",
+      "off": "창을 닫으면 karamaExplorer가 종료되며 작업 표시줄 모니터, 데스크톱 모니터, 기록, 규칙 적용도 함께 중지됩니다.",
       "error": "설정을 저장하지 못했습니다: {error}"
     }
   },
@@ -95,7 +95,7 @@
     "runTask": "어느 페이지에서나 프로그램을 실행하거나 파일 또는 폴더를 엽니다. 텍스트를 입력하는 중에는 동작하지 않습니다.",
     "pause": "프로세스 또는 성능 페이지에서 키를 누르고 있는 동안 새로 고침을 멈춥니다. 키를 떼면 이전 상태로 돌아갑니다.",
     "end": "확인을 거쳐 선택한 프로세스나 앱 그룹을 끝냅니다.",
-    "taskManager": "작업 관리자 대체가 켜져 있을 때 Argus를 엽니다.",
+    "taskManager": "작업 관리자 대체가 켜져 있을 때 karamaExplorer를 엽니다.",
     "close": "안내 닫기",
     "table": "목록에 포커스가 있을 때",
     "select": "이전 / 다음 항목 선택",
@@ -152,7 +152,7 @@
     }
   },
   "hotkey": {
-    "title": "Argus 표시 또는 숨기기",
+    "title": "karamaExplorer 표시 또는 숨기기",
     "help": "키 조합을 눌렀다 떼면 저장됩니다. Esc를 누르면 취소되고, Backspace를 누르면 바로 가기 키가 꺼집니다.",
     "recording": "새 키 조합을 누르세요…",
     "change": "변경",
@@ -173,14 +173,14 @@
     },
     "warning": {
       "common": "여러 앱에서 {shortcut} 조합을 다른 작업에 사용합니다. 전역 바로 가기 키로 지정하면 해당 앱에서 기존 작업에 사용할 수 없습니다.",
-      "inApp": "Argus에서는 {shortcut} 조합을 페이지 전환이나 검색에 사용합니다. 전역 바로 가기 키로 지정하면 이 조합을 기존 작업에 사용할 수 없습니다.",
+      "inApp": "karamaExplorer에서는 {shortcut} 조합을 페이지 전환이나 검색에 사용합니다. 전역 바로 가기 키로 지정하면 이 조합을 기존 작업에 사용할 수 없습니다.",
       "imeSwitch": "Ctrl+Space는 일반적으로 입력기 전환에 사용됩니다. 전역 바로 가기 키로 지정하면 이 조합으로 입력기를 전환할 수 없습니다.",
       "numpad": "숫자 키패드의 숫자 키와 소수점 키는 Num Lock이 켜져 있을 때만 바로 가기 키로 동작합니다.",
       "printScreen": "{shortcut} 조합이 Windows 화면 캡처 기능이나 다른 캡처 앱과 충돌할 수 있습니다."
     },
     "error": {
       "invalid": "{shortcut} 조합을 바로 가기 키로 사용할 수 없습니다: {reason}",
-      "taken": "Windows 또는 다른 프로그램(이미 실행 중인 Argus 포함)에서 {shortcut} 조합을 사용 중입니다. 다른 조합을 선택하세요.",
+      "taken": "Windows 또는 다른 프로그램(이미 실행 중인 karamaExplorer 포함)에서 {shortcut} 조합을 사용 중입니다. 다른 조합을 선택하세요.",
       "failed": "{shortcut} 조합을 등록하지 못했습니다(오류 코드 {code}).",
       "saveFailed": "설정을 저장하지 못했습니다. 기존 바로 가기 키가 유지됩니다."
     },
@@ -191,13 +191,13 @@
       "lockKey": "Caps Lock, Num Lock, Scroll Lock은 키 조합에 사용할 수 없습니다.",
       "needsModifier": "Ctrl, Alt, Win 중 하나를 포함해야 합니다(F13–F24 및 Shift+F1–F11 제외). 그 외에 Shift만 조합하면 모든 앱에서 일반적인 입력을 방해합니다.",
       "reserved": "Windows 또는 대부분의 앱에서 {shortcut} 조합을 사용합니다.",
-      "taskManager": "Ctrl+Shift+Esc는 작업 관리자를 엽니다. 이 조합으로 Argus를 열려면 설정 → 권한에서 ‘작업 관리자 대체’를 켜세요.",
+      "taskManager": "Ctrl+Shift+Esc는 작업 관리자를 엽니다. 이 조합으로 karamaExplorer를 열려면 설정 → 권한에서 ‘작업 관리자 대체’를 켜세요.",
       "editing": "복사, 붙여넣기 등 편집 작업에 {shortcut} 조합을 사용합니다."
     }
   },
   "privilege": {
-    "desc": "Argus가 표준 사용자 권한으로 실행 중일 때도 시스템 프로세스와 서비스를 관리하고, 관리자 권한이 필요한 데이터를 수집할 수 있게 합니다.",
-    "statusDesc": "Argus는 실행 중에 서비스에 자동으로 연결합니다.",
+    "desc": "karamaExplorer가 표준 사용자 권한으로 실행 중일 때도 시스템 프로세스와 서비스를 관리하고, 관리자 권한이 필요한 데이터를 수집할 수 있게 합니다.",
+    "statusDesc": "karamaExplorer는 실행 중에 서비스에 자동으로 연결합니다.",
     "state": {
       "busy": "관리자 승인 대기 또는 서비스 작업 진행 중…",
       "checking": "서비스 상태 확인 중…",
@@ -213,23 +213,23 @@
       "broken": "손상됨",
       "deletePending": "제거 중"
     },
-    "outdated": "서비스 버전 {service} 및 Argus 버전 {app} 간에 차이가 있습니다. ‘서비스 업데이트’를 클릭하세요.",
-    "incompatible": "‘서비스 업데이트’를 클릭해 Argus 버전과 일치하는 서비스를 설치하면 자동으로 연결됩니다.",
+    "outdated": "서비스 버전 {service} 및 karamaExplorer 버전 {app} 간에 차이가 있습니다. ‘서비스 업데이트’를 클릭하세요.",
+    "incompatible": "‘서비스 업데이트’를 클릭해 karamaExplorer 버전과 일치하는 서비스를 설치하면 자동으로 연결됩니다.",
     "install": {
       "title": "특권 서비스를 켤까요?",
       "body": "백그라운드 서비스는 Windows와 함께 시작되며, 현재 Windows 계정은 다시 승인받지 않고 다음 작업을 할 수 있습니다.\n· 중요 시스템 프로세스를 제외한 모든 사용자의 프로세스를 끝내거나 일시 중단 또는 재개하고, 우선 순위, CPU 코어, 효율성 모드를 변경합니다.\n· 보안 소프트웨어와 Windows 업데이트 관련 서비스를 포함한 모든 Windows 서비스를 시작, 중지 또는 삭제하고 시작 유형을 변경합니다.\n· 모든 IPv4 TCP 연결을 끊고, 모든 프로세스에서 사용 중인 파일, 네트워크 트래픽, 디스크 읽기 및 쓰기 정보를 확인합니다.\n· 디스크 SMART와 커널 센서 데이터를 읽기 전용으로 조회합니다.\n\n이 계정의 다른 프로그램도 이 서비스를 호출할 수 있어 부분적인 관리자 권한을 얻는 것과 같습니다. 개인 계정에만 설치하세요. 설치에는 관리자 권한이 필요하며 설정에서 언제든 제거할 수 있습니다.",
-      "portableWarning": "현재 포터블 버전에는 Windows 제거 항목이 없습니다. 설치하면 Program Files 아래 Argus Privileged에 자동 시작 서비스가 등록됩니다. 파일을 삭제하기 전에 설정에서 서비스를 제거하거나 ‘시스템 구성 요소 정리’를 실행하세요. 일상 사용에는 설치 버전을 권장합니다.",
+      "portableWarning": "현재 포터블 버전에는 Windows 제거 항목이 없습니다. 설치하면 Program Files 아래 karamaExplorer Privileged에 자동 시작 서비스가 등록됩니다. 파일을 삭제하기 전에 설정에서 서비스를 제거하거나 ‘시스템 구성 요소 정리’를 실행하세요. 일상 사용에는 설치 버전을 권장합니다.",
       "action": "설치하고 켜기"
     },
     "uninstall": {
       "title": "특권 서비스를 제거할까요?",
-      "body": "{lead} 이후에는 Argus의 현재 권한에 따라 시스템 프로세스 및 서비스 관련 작업이 제한됩니다. 제거하려면 관리자 권한이 필요합니다.",
+      "body": "{lead} 이후에는 karamaExplorer의 현재 권한에 따라 시스템 프로세스 및 서비스 관련 작업이 제한됩니다. 제거하려면 관리자 권한이 필요합니다.",
       "confirm": "서비스 제거",
       "action": "제거",
       "leadRestore": "먼저 Windows 작업 관리자를 복원한 다음 백그라운드 서비스를 중지하고 제거합니다.",
       "leadNative": "백그라운드 서비스를 중지하고 제거합니다.",
       "leadOther": "백그라운드 서비스를 중지하고 제거합니다. 다른 프로그램이 적용한 작업 관리자 설정은 그대로 유지됩니다.",
-      "leadUnknown": "작업 관리자가 Argus로 대체되어 있으면 먼저 복원한 다음 백그라운드 서비스를 중지하고 제거합니다."
+      "leadUnknown": "작업 관리자가 karamaExplorer로 대체되어 있으면 먼저 복원한 다음 백그라운드 서비스를 중지하고 제거합니다."
     },
     "start": "서비스 시작",
     "update": "서비스 업데이트",
@@ -252,11 +252,11 @@
   },
   "taskManager": {
     "title": "작업 관리자 대체",
-    "desc": "Ctrl+Shift+Esc 등 작업 관리자를 여는 바로 가기로 Argus를 엽니다.",
+    "desc": "Ctrl+Shift+Esc 등 작업 관리자를 여는 바로 가기로 karamaExplorer를 엽니다.",
     "confirm": {
-      "title": "작업 관리자를 Argus로 대체할까요?",
-      "body": "Ctrl+Shift+Esc를 누르거나 다른 방법으로 작업 관리자를 열면 Argus가 열립니다. 이 변경 사항은 PC 전체에 적용되지만 다른 계정에서는 계속 Windows 작업 관리자가 열립니다. 켜려면 관리자 권한이 필요합니다. Argus를 시작하지 못하면 기본 작업 관리자를 열려고 시도합니다. UI나 서비스를 실행할 수 없을 때도 원래대로 되돌릴 수 있도록 별도 복구 도구를 보관하세요.",
-      "portableWarning": "현재 포터블 버전에는 Windows 제거 항목이 없습니다. 대체가 켜진 상태에서 실행 파일이나 Argus Privileged 폴더를 직접 삭제하면 작업 관리자 바로 가기가 열리지 않습니다. 제거하기 전에 반드시 Windows 작업 관리자를 복원하거나 ‘시스템 구성 요소 정리’를 실행하세요."
+      "title": "작업 관리자를 karamaExplorer로 대체할까요?",
+      "body": "Ctrl+Shift+Esc를 누르거나 다른 방법으로 작업 관리자를 열면 karamaExplorer가 열립니다. 이 변경 사항은 PC 전체에 적용되지만 다른 계정에서는 계속 Windows 작업 관리자가 열립니다. 켜려면 관리자 권한이 필요합니다. karamaExplorer를 시작하지 못하면 기본 작업 관리자를 열려고 시도합니다. UI나 서비스를 실행할 수 없을 때도 원래대로 되돌릴 수 있도록 별도 복구 도구를 보관하세요.",
+      "portableWarning": "현재 포터블 버전에는 Windows 제거 항목이 없습니다. 대체가 켜진 상태에서 실행 파일이나 karamaExplorer Privileged 폴더를 직접 삭제하면 작업 관리자 바로 가기가 열리지 않습니다. 제거하기 전에 반드시 Windows 작업 관리자를 복원하거나 ‘시스템 구성 요소 정리’를 실행하세요."
     },
     "enable": "대체 켜기",
     "restore": "Windows 작업 관리자 복원",
@@ -272,7 +272,7 @@
     "state": {
       "disabled": "Windows 작업 관리자 사용 중",
       "revoked": "대체 해제됨",
-      "enabled": "Argus로 대체됨",
+      "enabled": "karamaExplorer로 대체됨",
       "recoveryNeeded": "복원 필요",
       "conflict": "다른 설정이 이미 적용됨"
     },
@@ -312,11 +312,11 @@
     },
     "taskManager": {
       "title": "작업 관리자 바로 가기로 열 때 서서히 표시",
-      "desc": "Ctrl+Shift+Esc, 작업 표시줄 메뉴 등 작업 관리자를 여는 바로 가기로 Argus를 열 때도 창이 서서히 나타납니다. 끄면 시스템이 느릴 때도 창이 바로 표시됩니다."
+      "desc": "Ctrl+Shift+Esc, 작업 표시줄 메뉴 등 작업 관리자를 여는 바로 가기로 karamaExplorer를 열 때도 창이 서서히 나타납니다. 끄면 시스템이 느릴 때도 창이 바로 표시됩니다."
     }
   },
   "data": {
-    "intervalDesc": "간격이 짧을수록 그래프가 더 자세해지지만 Argus 자체의 리소스 사용량도 늘어납니다.",
+    "intervalDesc": "간격이 짧을수록 그래프가 더 자세해지지만 karamaExplorer 자체의 리소스 사용량도 늘어납니다.",
     "minimized": {
       "title": "최소화 시 새로 고침 간격",
       "desc": "창을 작업 표시줄로 최소화한 동안 적용됩니다. 간격이 길수록 백그라운드 부담은 줄어들지만, 새 프로세스 규칙 적용과 기록 수집도 그만큼 늦어집니다."
@@ -331,7 +331,7 @@
     },
     "releaseHidden": {
       "title": "창이 보이지 않을 때 메모리 해제",
-      "desc": "창이 최소화되거나 시스템 트레이에 들어간 상태로 지정한 시간이 지나면 Argus가 그래프에 사용하는 메모리를 해제합니다. 이후 창을 다시 여는 데 시간이 조금 걸릴 수 있습니다.",
+      "desc": "창이 최소화되거나 시스템 트레이에 들어간 상태로 지정한 시간이 지나면 karamaExplorer가 그래프에 사용하는 메모리를 해제합니다. 이후 창을 다시 여는 데 시간이 조금 걸릴 수 있습니다.",
       "option": "{minutes}분 후",
       "never": "해제 안 함"
     },
@@ -491,22 +491,22 @@
       "disabled": "업데이트 확인 안 함",
       "idle": "아직 업데이트를 확인하지 않음",
       "checking": "업데이트 확인 중…",
-      "upToDate": "Argus가 최신 버전입니다",
+      "upToDate": "karamaExplorer가 최신 버전입니다",
       "available": "새 버전 사용 가능: {version}",
       "downloading": "{version} 다운로드 중",
       "downloadingPercent": "{version} 다운로드 중 · {percent}%",
-      "ready": "Argus {version} 설치 준비 완료",
+      "ready": "karamaExplorer {version} 설치 준비 완료",
       "installing": "{version} 설치 프로그램 시작 중…",
       "error": "업데이트 실패"
     },
     "current": "현재 버전 {version} · {build}",
     "detail": {
-      "ready": "설치하려면 관리자 권한이 필요합니다. 설치 중에는 Argus가 종료되며, 설치가 끝나면 다시 시작합니다.",
+      "ready": "설치하려면 관리자 권한이 필요합니다. 설치 중에는 karamaExplorer가 종료되며, 설치가 끝나면 다시 시작합니다.",
       "downloaded": "다운로드 완료: {received} · 출처: {source}",
       "downloadedOf": "다운로드: {received} / {total} · 출처: {source}",
       "checked": "마지막 확인: {time}",
       "checkedFrom": "마지막 확인: {time} · 출처: {source}",
-      "source": "업데이트는 GitHub 릴리스 또는 Argus 공식 미러에서 제공됩니다. 설치하기 전에 설치 프로그램의 서명을 확인합니다."
+      "source": "업데이트는 GitHub 릴리스 또는 karamaExplorer 공식 미러에서 제공됩니다. 설치하기 전에 설치 프로그램의 서명을 확인합니다."
     },
     "restart": "다시 시작하고 업데이트",
     "download": "다운로드",
@@ -517,7 +517,7 @@
     },
     "whatsNew": {
       "title": "업데이트 후 변경 사항 표시",
-      "desc": "끄면 Argus가 업데이트되었다는 알림만 오른쪽 아래에 표시됩니다.",
+      "desc": "끄면 karamaExplorer가 업데이트되었다는 알림만 오른쪽 아래에 표시됩니다.",
       "view": "이 버전의 변경 사항 보기"
     },
     "channel": {
@@ -547,7 +547,7 @@
     },
     "star": {
       "title": "GitHub 스타 알림",
-      "desc": "하루에 한 번 창 오른쪽 아래에 GitHub에서 Argus에 스타를 달아 달라는 알림을 표시합니다."
+      "desc": "하루에 한 번 창 오른쪽 아래에 GitHub에서 karamaExplorer에 스타를 달아 달라는 알림을 표시합니다."
     },
     "notify": {
       "title": "새 버전이 있을 때 알림 보내기",
@@ -562,11 +562,11 @@
     "service": "표준 사용자 권한으로 실행 중입니다. 특권 서비스가 연결되어 관리자 권한이 필요한 작업을 대신 수행합니다.",
     "standard": "표준 사용자 권한으로 실행 중입니다. 일부 시스템 프로세스에 대한 정보 조회 및 작업이 제한됩니다.",
     "whatsNew": "변경 사항",
-    "quit": "Argus 종료",
+    "quit": "karamaExplorer 종료",
     "support": "프로젝트 및 지원",
     "links": {
       "website": {
-        "title": "Argus 공식 웹 사이트",
+        "title": "karamaExplorer 공식 웹 사이트",
         "download": "다운로드",
         "guide": "사용자 가이드",
         "changelog": "업데이트 기록"
@@ -600,7 +600,7 @@
     },
     "license": {
       "title": "라이선스",
-      "desc": "Argus는 GNU Affero 일반 공중 사용 허가서 제3판 또는 이후 버전(AGPL-3.0-or-later)에 따라 배포되는 자유 소프트웨어입니다. 해당 라이선스의 조건에 따라 재배포하고 수정할 수 있습니다. Argus는 어떠한 보증도 제공하지 않습니다.",
+      "desc": "karamaExplorer는 GNU Affero 일반 공중 사용 허가서 제3판 또는 이후 버전(AGPL-3.0-or-later)에 따라 배포되는 자유 소프트웨어입니다. 해당 라이선스의 조건에 따라 재배포하고 수정할 수 있습니다. karamaExplorer는 어떠한 보증도 제공하지 않습니다.",
       "view": "라이선스 보기"
     },
     "notices": {
@@ -618,7 +618,7 @@
       "desc": "현재 버전, 실행 상태, 하드웨어, 디스플레이 설정을 복사해 문제 제보에 붙여넣을 수 있습니다.",
       "copy": "진단 정보 복사",
       "unknown": "알 수 없음",
-      "version": "Argus 전체 버전",
+      "version": "karamaExplorer 전체 버전",
       "windows": "Windows 버전",
       "build": "빌드 유형",
       "installation": "설치 유형",
@@ -666,18 +666,18 @@
   "administrator": {
     "title": "관리자 권한으로 실행",
     "allow": "관리자 권한으로 실행 허용",
-    "desc": "한 번 승인하면 로그인 시 자동으로 시작하거나 바로 가기 또는 작업 관리자 열기 기능으로 실행할 때 Argus가 관리자 권한으로 실행됩니다.",
+    "desc": "한 번 승인하면 로그인 시 자동으로 시작하거나 바로 가기 또는 작업 관리자 열기 기능으로 실행할 때 karamaExplorer가 관리자 권한으로 실행됩니다.",
     "authorized": "승인됨",
     "off": "꺼짐",
     "busy": "처리 중",
     "repair": "권한 복구",
     "currentAdmin": "현재 프로세스: 관리자 권한",
     "currentStandard": "현재 프로세스: 표준 사용자 권한",
-    "restart": "권한을 변경하면 Argus가 다시 시작됩니다. 설정과 기록은 유지됩니다.",
-    "afterOnboarding": "승인한 후 설정을 계속 진행하세요. 설정을 마치면 선택한 권한으로 Argus가 다시 시작됩니다.",
+    "restart": "권한을 변경하면 karamaExplorer가 다시 시작됩니다. 설정과 기록은 유지됩니다.",
+    "afterOnboarding": "승인한 후 설정을 계속 진행하세요. 설정을 마치면 선택한 권한으로 karamaExplorer가 다시 시작됩니다.",
     "portableConfirm": {
       "title": "포터블 버전에서 관리자 실행을 켤까요?",
-      "body": "켜면 작업 스케줄러에 영구 작업이 등록되고 Program Files 아래 Argus Privileged에 보호된 복사본이 유지됩니다. 포터블 버전에는 제거 항목이 없으므로 파일을 이동하거나 삭제하기 전에 이 스위치를 끄거나 ‘시스템 구성 요소 정리’를 실행하세요. 일상 사용에는 설치 버전을 권장합니다.",
+      "body": "켜면 작업 스케줄러에 영구 작업이 등록되고 Program Files 아래 karamaExplorer Privileged에 보호된 복사본이 유지됩니다. 포터블 버전에는 제거 항목이 없으므로 파일을 이동하거나 삭제하기 전에 이 스위치를 끄거나 ‘시스템 구성 요소 정리’를 실행하세요. 일상 사용에는 설치 버전을 권장합니다.",
       "confirm": "그래도 켜기"
     }
   },
@@ -723,7 +723,7 @@
     },
     "client": {
       "title": "클라이언트 설정",
-      "desc": "AI 클라이언트의 MCP 설정에 다음 명령을 추가합니다(stdio). 클라이언트가 데이터를 읽는 동안 Argus가 실행 중이어야 합니다.",
+      "desc": "AI 클라이언트의 MCP 설정에 다음 명령을 추가합니다(stdio). 클라이언트가 데이터를 읽는 동안 karamaExplorer가 실행 중이어야 합니다.",
       "copyConfig": "구성 복사",
       "copyCommand": "명령 복사",
       "config": "MCP 구성",
@@ -731,10 +731,10 @@
     },
     "prompt": {
       "title": "AI 클라이언트에 설정 맡기기",
-      "desc": "이 지시문을 복사해 명령을 실행하거나 파일을 편집할 수 있는 AI 클라이언트에 보내면, 클라이언트가 자체 MCP 구성에 Argus를 추가합니다.",
+      "desc": "이 지시문을 복사해 명령을 실행하거나 파일을 편집할 수 있는 AI 클라이언트에 보내면, 클라이언트가 자체 MCP 구성에 karamaExplorer를 추가합니다.",
       "copy": "지시문 복사",
       "what": "지시문",
-      "text": "Argus를 로컬 MCP 서버(이름 argus, 전송 방식 stdio, 명령 `{program}`, 인수 `{args}`)로 이 AI 클라이언트의 MCP 구성에 추가하고, 변경 사항이 적용되도록 다시 불러오는 방법을 설명해 주세요."
+      "text": "karamaExplorer를 로컬 MCP 서버(이름 argus, 전송 방식 stdio, 명령 `{program}`, 인수 `{args}`)로 이 AI 클라이언트의 MCP 구성에 추가하고, 변경 사항이 적용되도록 다시 불러오는 방법을 설명해 주세요."
     }
   },
   "fonts": {
@@ -751,7 +751,7 @@
   },
   "unread": {
     "title": "설정 파일을 읽지 못했습니다",
-    "notice": "이번 실행에서는 기본 설정을 사용하며 변경 내용은 저장되지 않습니다. 기록, 바로 가기 키, 업데이트 확인이 일시 중지됩니다. 파일을 사용 중인 프로그램을 닫은 후 Argus를 다시 시작하면 원래 설정으로 돌아갑니다."
+    "notice": "이번 실행에서는 기본 설정을 사용하며 변경 내용은 저장되지 않습니다. 기록, 바로 가기 키, 업데이트 확인이 일시 중지됩니다. 파일을 사용 중인 프로그램을 닫은 후 karamaExplorer를 다시 시작하면 원래 설정으로 돌아갑니다."
   },
   "search": {
     "placeholder": "설정 검색",
@@ -759,27 +759,27 @@
   },
   "transfer": {
     "title": "구성 파일",
-    "desc": "설정과 인터페이스 기본 설정을 파일로 내보내어 다른 컴퓨터나 재설치 후 가져올 수 있습니다. 가져온 후 Argus가 다시 시작됩니다.",
+    "desc": "설정과 인터페이스 기본 설정을 파일로 내보내어 다른 컴퓨터나 재설치 후 가져올 수 있습니다. 가져온 후 karamaExplorer가 다시 시작됩니다.",
     "excluded": "기록과 이 PC 전용 항목(로그인 시 시작, 권한, AI 액세스, GPU, 폴더, 창 위치)은 포함되지 않습니다.",
     "export": "내보내기…",
     "import": "가져오기…",
-    "filter": "Argus 구성",
-    "fileStem": "Argus 구성",
+    "filter": "karamaExplorer 구성",
+    "fileStem": "karamaExplorer 구성",
     "exported": "구성 파일을 내보냈습니다.",
     "confirm": {
       "title": "구성 가져오기",
-      "body": "현재 설정과 인터페이스 기본 설정을 대체하며 가져온 후 Argus가 다시 시작됩니다.\n\nArgus {version}에서 내보냄, {time}",
+      "body": "현재 설정과 인터페이스 기본 설정을 대체하며 가져온 후 karamaExplorer가 다시 시작됩니다.\n\nkaramaExplorer {version}에서 내보냄, {time}",
       "action": "가져오기 및 다시 시작"
     },
     "error": {
       "export": "구성 파일을 내보낼 수 없습니다: {error}",
       "read": "구성 파일을 읽을 수 없습니다: {error}",
       "tooLarge": "구성 파일이 4 MiB를 초과하여 가져올 수 없습니다.",
-      "notConfig": "선택한 파일은 Argus 구성 파일이 아닙니다.",
-      "newerVersion": "이 구성 파일은 더 최신 버전의 Argus에서 내보낸 파일입니다. 먼저 Argus를 업데이트하세요.",
+      "notConfig": "선택한 파일은 karamaExplorer 구성 파일이 아닙니다.",
+      "newerVersion": "이 구성 파일은 더 최신 버전의 karamaExplorer에서 내보낸 파일입니다. 먼저 karamaExplorer를 업데이트하세요.",
       "corrupt": "구성 파일 내용이 손상되어 가져올 수 없습니다.",
       "apply": "구성을 가져올 수 없습니다: {error}",
-      "restart": "구성을 가져왔으나 Argus를 다시 시작할 수 없습니다: {error}"
+      "restart": "구성을 가져왔으나 karamaExplorer를 다시 시작할 수 없습니다: {error}"
     }
   },
   "confirmEnd": {
@@ -796,7 +796,7 @@
     "open": "시스템 구성 요소 정리",
     "dialogTitle": "포터블 시스템 구성 요소 정리",
     "dialogLead": "활성화된 시스템 항목을 안전한 순서로 복원하고 제거합니다(필요 시 관리자 권한을 한 번 요청합니다):",
-    "sharedScope": "작업 관리자 대체와 특권 서비스는 PC 전체에 적용되므로 다른 계정이나 설치 버전 Argus가 사용하도록 설정한 경우에도 제거됩니다. 관리자 권한으로 실행과 로그인 시 시작은 현재 계정의 설정만 정리합니다.",
+    "sharedScope": "작업 관리자 대체와 특권 서비스는 PC 전체에 적용되므로 다른 계정이나 설치 버전 karamaExplorer가 사용하도록 설정한 경우에도 제거됩니다. 관리자 권한으로 실행과 로그인 시 시작은 현재 계정의 설정만 정리합니다.",
     "statusWillRestore": "Windows 작업 관리자로 복원",
     "statusWillUninstall": "서비스 및 보호된 파일 중지·제거",
     "statusWillRemove": "제거됨",
@@ -811,14 +811,14 @@
     "run": "정리 시작",
     "running": "시스템 구성 요소를 정리하는 중입니다. 관리자 권한 창이 뜨면 승인하세요…",
     "doneTitle": "시스템 구성 요소 정리 완료",
-    "doneBody": "이제 Argus를 종료하고 포터블 실행 파일을 삭제할 수 있습니다.",
+    "doneBody": "이제 karamaExplorer를 종료하고 포터블 실행 파일을 삭제할 수 있습니다.",
     "doneDeletePending": "권한 서비스가 제거 예약되었습니다. 해당 서비스를 열어 둔 프로그램을 닫거나 Windows를 다시 시작하면 완전히 제거됩니다. 이제 종료 후 실행 파일을 삭제할 수 있습니다.",
     "doneCopyLocked": "서비스, 예약 작업 및 작업 관리자 대체를 모두 제거했습니다. 실행 중인 보호 복사본은 다음 Windows 다시 시작 시 자동 삭제됩니다. 이제 종료 후 실행 파일을 삭제할 수 있습니다.",
-    "doneDataLeft": "다음 데이터 폴더에 사용 중인 파일이 남아 있어 Argus 종료 후 직접 삭제할 수 있습니다: {paths}",
+    "doneDataLeft": "다음 데이터 폴더에 사용 중인 파일이 남아 있어 karamaExplorer 종료 후 직접 삭제할 수 있습니다: {paths}",
     "nothingToClean": "정리할 시스템 구성 요소가 없습니다. 종료 후 실행 파일을 바로 삭제할 수 있습니다.",
     "uncertain": "일부 시스템 구성 요소의 상태를 확인할 수 없습니다. 파일을 삭제하기 전에 정리를 실행하세요. 정리할 때 다시 확인하고 아직 활성화된 항목을 제거합니다.",
     "revealAndQuit": "파일 위치 열고 종료",
-    "quitOnly": "Argus만 종료",
+    "quitOnly": "karamaExplorer만 종료",
     "failed": "정리하지 못했습니다: {error}"
   },
   "nameMarks": {

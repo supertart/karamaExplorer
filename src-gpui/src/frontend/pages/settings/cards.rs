@@ -4,7 +4,6 @@
 //! The About and Components pages and the history's settings use them too.
 use super::super::section_rail::SectionCard;
 use super::*;
-use crate::frontend::layout::anchor_probe;
 
 /// How far a card's body sits in under its title: past the icon and the gap
 /// beside it.
@@ -86,34 +85,11 @@ impl Desktop {
     /// starts where the text above it does. Tests reach it as `<id>-help`.
     pub(in crate::frontend) fn help_link(
         &self,
-        id: &str,
-        help: crate::help::Help,
-        cx: &mut Context<Self>,
+        _id: &str,
+        _help: crate::help::Help,
+        _cx: &mut Context<Self>,
     ) -> AnyElement {
-        let anchor = format!("{id}-help");
-        let link = self
-            .btn_small(
-                anchor.clone(),
-                label("settings.errorHelp"),
-                Some("ExternalIcon"),
-                Tone::Ghost,
-            )
-            .on_click(cx.listener(move |this, _, window, cx| {
-                this.request(
-                    crate::app_command::AppCommand::OpenHelp { help },
-                    None,
-                    crate::app_command::RequestMeta::default(),
-                    window,
-                    cx,
-                );
-            }));
-        div()
-            .relative()
-            .mt(px(2.))
-            .ml(px(-8.))
-            .child(link)
-            .child(anchor_probe(anchor, self.nav.anchors.clone()))
-            .into_any_element()
+        div().into_any_element()
     }
 
     /// `card_error` for an error that may be there.

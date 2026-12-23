@@ -11551,7 +11551,7 @@
     "state": "disabled",
     "canEnable": true,
     "canRestore": false,
-    "recoveryPath": "C:\\Program Files\\Argus Privileged\\argus-taskmgr-recover.exe",
+    "recoveryPath": "C:\\Program Files\\karamaExplorer Privileged\\argus-taskmgr-recover.exe",
     "detail": "当前使用 Windows 任务管理器。"
   },
   "administrator": {

@@ -498,7 +498,7 @@ impl Native {
 }
 
 fn marker_name(pid: u32) -> Vec<u16> {
-    wide(&format!("Local\\Argus.Taskmgr.Native.{pid}"))
+    wide(&format!("Local\\karamaExplorer.Taskmgr.Native.{pid}"))
 }
 
 /// A name some other process already holds is not this starter's marker; the

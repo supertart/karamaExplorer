@@ -312,7 +312,7 @@ impl Default for Settings {
             theme: Theme::default(),
             onboarding: 0,
             seen_version: String::new(),
-            close_to_tray: true,
+            close_to_tray: false,
             tray_visible: true,
             tray_icon: TrayIcon::default(),
             tray_card: true,
@@ -323,9 +323,9 @@ impl Default for Settings {
             taskbar_monitor: TaskbarMonitor::default(),
             thresholds: Thresholds::default(),
             hotkey: DEFAULT_HOTKEY.into(),
-            hotkey_enabled: true,
+            hotkey_enabled: false,
             rules: Vec::new(),
-            history: true,
+            history: false,
             history_keep_days: HistoryLimit::default().days,
             history_keep_bytes: HistoryLimit::default().bytes,
             history_detail: HistoryDetail::default(),
@@ -335,12 +335,12 @@ impl Default for Settings {
             kernel_sensors: false,
             sensor_setup_pending: false,
             ai_access: false,
-            update_check: true,
-            update_notify: true,
+            update_check: false,
+            update_notify: false,
             update_channel: UpdateChannel::default(),
             update_route: UpdateRoute::default(),
-            update_proxy: crate::config::PROXY_PRESETS[0].into(),
-            whats_new: true,
+            update_proxy: String::new(),
+            whats_new: false,
             hardware_acceleration: true,
             graphics_adapter: GraphicsAdapter::default(),
         }
@@ -473,7 +473,19 @@ impl Settings {
     /// Brings settings saved by an older version up to date, in memory; they
     /// are written back with the next change. It runs with every load, so it
     /// only puts right what no version saves on purpose.
+    pub(super) fn enforce_local_policy(&mut self) {
+        // An imported or hand-edited upstream setting cannot restore removed capabilities.
+        self.ai_access = false;
+        self.kernel_sensors = false;
+        self.sensor_setup_pending = false;
+        self.update_check = false;
+        self.update_notify = false;
+        self.update_proxy.clear();
+        self.whats_new = false;
+    }
+
     pub(super) fn migrate(&mut self) {
+        self.enforce_local_policy();
         if !matches!(self.history_processes, 0 | 20 | 40) {
             self.history_processes = 20;
         }
@@ -618,7 +630,7 @@ mod tests {
         let mut settings: Settings = serde_json::from_str(r#"{"hotkey": ""}"#).unwrap();
         settings.migrate();
         assert_eq!(settings.hotkey, DEFAULT_HOTKEY);
-        assert!(settings.hotkey_enabled);
+        assert!(!settings.hotkey_enabled);
 
         let mut settings: Settings =
             serde_json::from_str(r#"{"hotkey": "   ", "hotkeyEnabled": false}"#).unwrap();
@@ -627,7 +639,7 @@ mod tests {
         assert!(!settings.hotkey_enabled);
 
         let mut settings: Settings =
-            serde_json::from_str(r#"{"hotkey": "Ctrl+Alt+KeyK"}"#).unwrap();
+            serde_json::from_str(r#"{"hotkey": "Ctrl+Alt+KeyK", "hotkeyEnabled": true}"#).unwrap();
         settings.migrate();
         assert_eq!(settings.hotkey, "Ctrl+Alt+KeyK");
         assert!(settings.hotkey_enabled);
@@ -1060,10 +1072,10 @@ mod tests {
     }
 
     #[test]
-    fn what_changed_shows_by_default_and_old_settings_have_seen_no_version() {
+    fn upstream_update_notes_are_not_shown_by_default() {
         let old: Settings =
             serde_json::from_str(r#"{"closeToTray": true, "onboarding": 1}"#).unwrap();
-        assert!(old.whats_new);
+        assert!(!old.whats_new);
         assert_eq!(old.seen_version, "");
         let saved: Settings =
             serde_json::from_str(r#"{"whatsNew": false, "seenVersion": "0.2.0"}"#).unwrap();
@@ -1072,10 +1084,10 @@ mod tests {
     }
 
     #[test]
-    fn update_notifications_are_on_until_turned_off() {
+    fn retired_update_notifications_default_to_off() {
         // Settings saved before the choice existed.
         let old: Settings = serde_json::from_str(r#"{"updateCheck": true}"#).unwrap();
-        assert!(old.update_notify);
+        assert!(!old.update_notify);
         let saved: Settings = serde_json::from_str(r#"{"updateNotify": false}"#).unwrap();
         assert!(!saved.update_notify);
     }
@@ -1463,7 +1475,7 @@ mod tests {
                 "trayInterval": 30000, "hotkey": "Ctrl+Alt+Escape", "hotkeyEnabled": true,
                 "rules": [], "history": true, "kernelSensors": false, "updateCheck": true,
                 "updateChannel": "stable", "updateRoute": "auto",
-                "updateProxy": crate::config::PROXY_PRESETS[0], "whatsNew": true,
+                "updateProxy": "", "whatsNew": false,
             }))
             .unwrap(),
         )
@@ -1484,6 +1496,7 @@ mod tests {
             file,
             serde_json::json!({
                 "theme": "dark", "onboarding": 1, "seenVersion": "0.6.0", "trayInterval": 30000,
+                "closeToTray": true, "history": true, "hotkeyEnabled": true,
                 "historyKeepDays": null,
                 "desktopMonitor": {"locked": true},
                 "taskbarMonitor": {"style": "figures"},

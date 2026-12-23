@@ -789,7 +789,7 @@ mod tray_tests {
         let mut icon = NativeTray::new(
             1,
             tray_identity::guid(
-                "dev.argus.taskmanager.test.tray",
+                "dev.karama.explorer.test.tray",
                 Path::new(r"C:\Argus\argus.exe"),
             ),
         );
@@ -827,7 +827,7 @@ mod tray_tests {
     #[test]
     fn tray_requests_keep_identity_through_changes_recreation_retry_and_deletion() {
         let guid = tray_identity::guid(
-            "dev.argus.taskmanager.test.tray",
+            "dev.karama.explorer.test.tray",
             Path::new(r"C:\Argus\argus.exe"),
         );
         let mut icon = NativeTray::new(1, guid);
@@ -896,7 +896,7 @@ mod tray_tests {
     #[test]
     fn hiding_deletes_the_icon_and_its_handles_and_showing_adds_it_anew_without_old_notices() {
         let guid = tray_identity::guid(
-            "dev.argus.taskmanager.test.hidden",
+            "dev.karama.explorer.test.hidden",
             Path::new(r"C:\Argus\argus.exe"),
         );
         let mut tray = NativeTray::new(1, guid);
@@ -939,7 +939,7 @@ mod tray_tests {
     #[test]
     fn the_runner_reuses_each_frame_handle_and_replaces_them_when_tier_or_look_changes() {
         let guid = tray_identity::guid(
-            "dev.argus.taskmanager.test.runner",
+            "dev.karama.explorer.test.runner",
             Path::new(r"C:\Argus\argus.exe"),
         );
         let mut tray = NativeTray::new(1, guid);
@@ -983,7 +983,7 @@ mod tray_tests {
     #[test]
     fn number_look_reuses_text_gdi_scratch_and_releases_it_on_style_change() {
         let guid = tray_identity::guid(
-            "dev.argus.taskmanager.test.number",
+            "dev.karama.explorer.test.number",
             Path::new(r"C:\Argus\argus.exe"),
         );
         let mut tray = NativeTray::new(1, guid);

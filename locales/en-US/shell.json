@@ -28,8 +28,8 @@
   },
   "background": {
     "notice": {
-      "minimized": "While the window was minimized, Argus refreshed every {to} s instead of every {from} s to save resources.",
-      "tray": "While Argus was in the tray, it refreshed every {to} s instead of every {from} s to save resources.",
+      "minimized": "While the window was minimized, karamaExplorer refreshed every {to} s instead of every {from} s to save resources.",
+      "tray": "While karamaExplorer was in the tray, it refreshed every {to} s instead of every {from} s to save resources.",
       "adjust": "Adjust",
       "quiet": "Don't remind me"
     }
@@ -95,11 +95,11 @@
     "holdHint": "Hold Ctrl on the Processes or Performance page to pause briefly",
     "interval": "Updates every {seconds} s",
     "version": "v{version}",
-    "versionHint": "Argus {version} · {build}\nClick to see what’s new in this version; right-click to copy the version number"
+    "versionHint": "karamaExplorer {version} · {build}\nClick to see what’s new in this version; right-click to copy the version number"
   },
   "star": {
-    "title": "Star Argus on GitHub",
-    "body": "Argus is free and open source. A star on GitHub helps more people find it and keeps development going.",
+    "title": "Star karamaExplorer on GitHub",
+    "body": "karamaExplorer is free and open source. A star on GitHub helps more people find it and keeps development going.",
     "open": "Star on GitHub",
     "quiet": "Don't remind me",
     "off": "Star reminder turned off. It can be turned on again in Settings.",

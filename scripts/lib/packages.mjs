@@ -94,7 +94,7 @@ const SCOOP_DESCRIPTION =
   "A modern task manager for Windows, built with Rust and GPUI Kit.";
 
 const SCOOP_NOTES = [
-  "Settings and history are stored in %APPDATA%\\dev.argus.taskmanager and %LOCALAPPDATA%\\dev.argus.taskmanager.",
+  "Settings and history are stored in %APPDATA%\\dev.karama.explorer and %LOCALAPPDATA%\\dev.karama.explorer.",
   "Exit Argus from the system tray before running 'scoop update argus' or 'scoop uninstall argus'.",
   "If you need the optional privileged service or Task Manager replacement, the system installer (or 'winget install Ray-lea.Argus') is recommended. With the Scoop portable copy, update the privileged service manually in Settings -> Permissions after upgrading, and remove the service and Task Manager replacement before uninstalling.",
 ];

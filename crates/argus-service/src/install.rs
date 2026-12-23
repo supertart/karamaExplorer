@@ -169,7 +169,7 @@ mod tests {
             Self(root)
         }
         fn dir(&self) -> PathBuf {
-            self.0.join("Argus Privileged")
+            self.0.join("karamaExplorer Privileged")
         }
         fn image(&self) -> PathBuf {
             self.dir().join(IMAGE)

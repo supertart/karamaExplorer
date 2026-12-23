@@ -33,22 +33,22 @@
     },
     "show": {
       "title": "显示托盘图标",
-      "desc": "关闭后 Argus 仍在后台运行，采样、历史记录与规则不受影响。",
-      "exits": "隐藏图标不影响采样、历史记录与规则；关闭窗口即退出 Argus，不在后台运行。",
-      "onlyRelaunch": "全局快捷键、任务栏监控与桌面监控均未启用，关闭窗口后仅能再次启动 Argus 打开窗口。"
+      "desc": "关闭后 karamaExplorer 仍在后台运行，采样、历史记录与规则不受影响。",
+      "exits": "隐藏图标不影响采样、历史记录与规则；关闭窗口即退出 karamaExplorer，不在后台运行。",
+      "onlyRelaunch": "全局快捷键、任务栏监控与桌面监控均未启用，关闭窗口后仅能再次启动 karamaExplorer 打开窗口。"
     },
     "hide": {
       "title": "隐藏托盘图标？",
       "confirm": "隐藏图标",
-      "body": "隐藏后需通过重新启动 Argus 打开窗口，后台采样与规则照常运行。",
+      "body": "隐藏后需通过重新启动 karamaExplorer 打开窗口，后台采样与规则照常运行。",
       "toast": "已隐藏托盘图标，可随时在组件页重新显示。"
     },
     "closeQuit": {
-      "title": "退出 Argus？",
+      "title": "退出 karamaExplorer？",
       "body": {
-        "both": "任务栏监控与桌面监控将随 Argus 一并关闭。选择“继续运行”会开启“关闭窗口后继续在后台运行”。",
-        "taskbar": "任务栏监控将随 Argus 一并关闭。选择“继续运行”会开启“关闭窗口后继续在后台运行”。",
-        "desktop": "桌面监控将随 Argus 一并关闭。选择“继续运行”会开启“关闭窗口后继续在后台运行”。"
+        "both": "任务栏监控与桌面监控将随 karamaExplorer 一并关闭。选择“继续运行”会开启“关闭窗口后继续在后台运行”。",
+        "taskbar": "任务栏监控将随 karamaExplorer 一并关闭。选择“继续运行”会开启“关闭窗口后继续在后台运行”。",
+        "desktop": "桌面监控将随 karamaExplorer 一并关闭。选择“继续运行”会开启“关闭窗口后继续在后台运行”。"
       },
       "keep": "继续运行",
       "quit": "仍然退出",
@@ -216,7 +216,7 @@
   },
   "desktop": {
     "title": "桌面监控",
-    "desc": "在桌面上以小窗口显示所选读数。双击打开 Argus，右键单击打开菜单。",
+    "desc": "在桌面上以小窗口显示所选读数。双击打开 karamaExplorer，右键单击打开菜单。",
     "color": {
       "title": "数值颜色",
       "desc": "正常状态的数值颜色，超限时按阈值变色。",
@@ -257,7 +257,7 @@
       "title": "不透明度"
     },
     "menu": {
-      "open": "打开 Argus",
+      "open": "打开 karamaExplorer",
       "topmost": "置顶显示",
       "locked": "锁定位置",
       "settings": "组件设置…",
@@ -473,14 +473,14 @@
     }
   },
   "panel": {
-    "label": "Argus 快捷面板",
-    "open": "打开 Argus",
+    "label": "karamaExplorer 快捷面板",
+    "open": "打开 karamaExplorer",
     "busiest": "占用最高",
     "update": "新版本 {version} 已就绪",
     "updateHint": "查看更新说明并安装",
     "install": "更新",
     "settings": "托盘设置",
-    "quit": "退出 Argus"
+    "quit": "退出 karamaExplorer"
   },
   "card": {
     "click": "单击：显示或隐藏窗口",

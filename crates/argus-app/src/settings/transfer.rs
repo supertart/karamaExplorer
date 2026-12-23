@@ -44,6 +44,7 @@ pub fn keep_local(target: &mut Settings, local: &Settings) {
     target.sensor_setup_pending = local.sensor_setup_pending;
     target.ai_access = local.ai_access;
     target.desktop_monitor.position = local.desktop_monitor.position;
+    target.enforce_local_policy();
 }
 
 /// Combines imported settings with the local machine's preserved fields.
@@ -411,7 +412,7 @@ mod tests {
     fn export_omits_defaults_and_local_only_settings() {
         let mut settings = custom_local_settings();
         settings.theme = Theme::Dark;
-        settings.close_to_tray = false;
+        settings.close_to_tray = true;
         // `desktopMonitor` differs ONLY in `position` (which is local-only):
         // the entire `desktopMonitor` key must be absent, not `{}`.
         let prefs = BTreeMap::from([
@@ -428,7 +429,7 @@ mod tests {
         let exported_settings = raw["settings"].as_object().unwrap();
         assert_eq!(exported_settings.len(), 2);
         assert_eq!(exported_settings["theme"], "dark");
-        assert_eq!(exported_settings["closeToTray"], false);
+        assert_eq!(exported_settings["closeToTray"], true);
         for key in [
             "onboarding",
             "seenVersion",
@@ -504,7 +505,7 @@ mod tests {
         assert_eq!(merged.theme, Theme::Light);
         assert_eq!(merged.desktop_monitor.layout, DeskLayout::Strip);
         // Transferable settings omitted from file revert to defaults:
-        assert!(merged.close_to_tray);
+        assert!(!merged.close_to_tray);
         assert_eq!(merged.tray_icon, TrayIcon::default());
         assert_eq!(merged.update_channel, UpdateChannel::default());
         assert!(!merged.desktop_monitor.enabled);
@@ -515,9 +516,9 @@ mod tests {
         assert_eq!(merged.history_dir, local.history_dir);
         assert_eq!(merged.hardware_acceleration, local.hardware_acceleration);
         assert_eq!(merged.graphics_adapter, local.graphics_adapter);
-        assert_eq!(merged.kernel_sensors, local.kernel_sensors);
-        assert_eq!(merged.sensor_setup_pending, local.sensor_setup_pending);
-        assert_eq!(merged.ai_access, local.ai_access);
+        assert!(!merged.kernel_sensors);
+        assert!(!merged.sensor_setup_pending);
+        assert!(!merged.ai_access);
         assert_eq!(
             merged.desktop_monitor.position,
             local.desktop_monitor.position

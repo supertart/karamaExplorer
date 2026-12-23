@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { clear, developmentIdentifier, developmentProfile, launchIdentifier, prepare } from "../dev-data.mjs";
 
-const release = "dev.argus.taskmanager";
+const release = "dev.karama.explorer";
 
 function environment() {
   const base = mkdtempSync(join(tmpdir(), "argus-dev-data-"));
