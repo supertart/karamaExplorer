@@ -1,0 +1,317 @@
+{
+  "about": "Capture the public karamaExplorer gallery using fictional fixture data, plus logo scaling checks in both themes. History is explicitly enabled only for its demonstration.",
+  "window": [
+    1240,
+    860
+  ],
+  "run": {
+    "audit": true
+  },
+  "steps": [
+    {
+      "control": {
+        "page": "history",
+        "preference": {
+          "history.lanes": [
+            {
+              "reading": "cpu",
+              "overlay": null,
+              "weight": 1
+            }
+          ]
+        },
+        "data": {
+          "settings": {
+            "history": true
+          }
+        },
+        "pointerOutside": true
+      },
+      "inspect": "layout",
+      "label": "history",
+      "expect": {
+        "history.lanes.0.overlay": null
+      },
+      "capture": "history-dark"
+    },
+    {
+      "control": {
+        "data": {
+          "settings": {
+            "history": false
+          }
+        },
+        "page": "processes"
+      }
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -60000,
+          "set": {
+            "/system/cpu": 30,
+            "/system/memUsed": 23000000000,
+            "/hardware/gpus/0/util": 8,
+            "/hardware/disks/0/active": 10,
+            "/hardware/nics/0/rx": 300000,
+            "/hardware/nics/0/tx": 70000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -54000,
+          "set": {
+            "/system/cpu": 46,
+            "/system/memUsed": 23200000000,
+            "/hardware/gpus/0/util": 11,
+            "/hardware/disks/0/active": 14,
+            "/hardware/nics/0/rx": 400000,
+            "/hardware/nics/0/tx": 100000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -48000,
+          "set": {
+            "/system/cpu": 38,
+            "/system/memUsed": 23400000000,
+            "/hardware/gpus/0/util": 14,
+            "/hardware/disks/0/active": 18,
+            "/hardware/nics/0/rx": 500000,
+            "/hardware/nics/0/tx": 130000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -42000,
+          "set": {
+            "/system/cpu": 61,
+            "/system/memUsed": 23600000000,
+            "/hardware/gpus/0/util": 17,
+            "/hardware/disks/0/active": 22,
+            "/hardware/nics/0/rx": 600000,
+            "/hardware/nics/0/tx": 160000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -36000,
+          "set": {
+            "/system/cpu": 44,
+            "/system/memUsed": 23800000000,
+            "/hardware/gpus/0/util": 20,
+            "/hardware/disks/0/active": 26,
+            "/hardware/nics/0/rx": 700000,
+            "/hardware/nics/0/tx": 190000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -30000,
+          "set": {
+            "/system/cpu": 72,
+            "/system/memUsed": 24000000000,
+            "/hardware/gpus/0/util": 23,
+            "/hardware/disks/0/active": 30,
+            "/hardware/nics/0/rx": 800000,
+            "/hardware/nics/0/tx": 220000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -24000,
+          "set": {
+            "/system/cpu": 54,
+            "/system/memUsed": 24200000000,
+            "/hardware/gpus/0/util": 26,
+            "/hardware/disks/0/active": 34,
+            "/hardware/nics/0/rx": 900000,
+            "/hardware/nics/0/tx": 250000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -18000,
+          "set": {
+            "/system/cpu": 67,
+            "/system/memUsed": 24400000000,
+            "/hardware/gpus/0/util": 29,
+            "/hardware/disks/0/active": 38,
+            "/hardware/nics/0/rx": 1000000,
+            "/hardware/nics/0/tx": 280000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -12000,
+          "set": {
+            "/system/cpu": 48,
+            "/system/memUsed": 24600000000,
+            "/hardware/gpus/0/util": 32,
+            "/hardware/disks/0/active": 42,
+            "/hardware/nics/0/rx": 1100000,
+            "/hardware/nics/0/tx": 310000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -6000,
+          "set": {
+            "/system/cpu": 74,
+            "/system/memUsed": 24800000000,
+            "/hardware/gpus/0/util": 35,
+            "/hardware/disks/0/active": 46,
+            "/hardware/nics/0/rx": 1200000,
+            "/hardware/nics/0/tx": 340000
+          }
+        }
+      },
+      "wait": 80,
+      "settle": false
+    },
+    {
+      "control": {
+        "page": "processes",
+        "theme": "dark",
+        "pointerOutside": true
+      },
+      "inspect": "layout",
+      "label": "processes",
+      "expect": {
+        "page": "processes"
+      },
+      "capture": "processes-dark"
+    },
+    {
+      "control": {
+        "page": "performance"
+      },
+      "capture": "performance-dark"
+    },
+    {
+      "control": {
+        "page": "services"
+      },
+      "capture": "services-dark"
+    },
+    {
+      "control": {
+        "theme": "light",
+        "page": "startup"
+      },
+      "capture": "startup-light"
+    },
+    {
+      "control": {
+        "page": "network"
+      },
+      "capture": "network-light"
+    },
+    {
+      "control": {
+        "page": "settings",
+        "settingsSection": "data",
+        "data": {
+          "settings": {
+            "history": false
+          }
+        }
+      },
+      "capture": "settings-light"
+    },
+    {
+      "control": {
+        "page": "about"
+      },
+      "capture": "about-light"
+    },
+    {
+      "control": {
+        "theme": "dark",
+        "preference": {
+          "uiScale": 125
+        }
+      },
+      "capture": "logo-125-dark"
+    },
+    {
+      "control": {
+        "theme": "light",
+        "preference": {
+          "uiScale": 150
+        }
+      },
+      "capture": "logo-150-light"
+    },
+    {
+      "control": {
+        "preference": {
+          "uiScale": 100
+        }
+      },
+      "probe": "size 680 600",
+      "capture": "logo-narrow"
+    },
+    {
+      "probe": "size 1000 760",
+      "control": {
+        "dialog": "onboarding",
+        "args": {
+          "step": 0
+        }
+      },
+      "inspect": "layout",
+      "label": "welcome",
+      "expect": {
+        "dialog.kind": "onboarding",
+        "dialog.ready": true
+      },
+      "capture": "welcome-logo"
+    }
+  ]
+}

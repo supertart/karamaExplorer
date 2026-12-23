@@ -1,0 +1,25 @@
+// Package the local release EXE. The installer embeds the payload and performs no downloads.
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { findNsis } from './bundle.mjs';
+const root=resolve(import.meta.dirname,'..');
+const args=process.argv.slice(2);
+const option=(flag,fallback)=>{const i=args.indexOf(flag);return i<0?fallback:args[i+1];};
+const binary=resolve(option('--binary','F:/Development/Builds/karamaExplorer/karamaExplorer.exe'));
+const output=resolve(option('--output','F:/Development/Builds/karamaExplorer/release/karamaExplorer-setup.exe'));
+const compiler=option('--nsis',null)??findNsis();
+if(!existsSync(binary)) throw new Error('Build the release EXE before packaging');
+const queried=spawnSync(binary,['--argus-build-info','--hidden','--test','--identifier','dev.karama.explorer.test.package-info'],{encoding:'utf8',windowsHide:true,timeout:15000});
+if(queried.error||queried.status!==0) throw new Error('Could not read release build information');
+const info=JSON.parse(queried.stdout);
+const version=JSON.parse(readFileSync(join(root,'resources/app.json'),'utf8')).version;
+if(info.version!==version||!info.build?.startsWith(version)) throw new Error('Unexpected release version');
+mkdirSync(dirname(output),{recursive:true});
+const definitions={APP_EXE:binary,OUTPUT:output,APP_ICON:join(root,'resources/icons/icon.ico'),ROOT_DIR:root,DISPLAY_VERSION:info.build,NUMERIC_VERSION:info.fileVersion};
+const command=['/V2','/INPUTCHARSET','UTF8',...Object.entries(definitions).map(([k,v])=>`/D${k}=${v}`),join(root,'packaging/windows/karama-installer.nsi')];
+const built=spawnSync(compiler,command,{encoding:'utf8',windowsHide:true,timeout:180000});
+if(built.stdout) process.stdout.write(built.stdout);
+if(built.stderr) process.stderr.write(built.stderr);
+if(built.error||built.status!==0) throw new Error(`Installer compilation failed (${built.status})`);
+console.log(output);
