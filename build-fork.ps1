@@ -9,7 +9,7 @@ if (Test-Path -LiteralPath (Join-Path $privateTools 'cargo\bin\cargo.exe')) {
   $env:PATH=(Join-Path $env:CARGO_HOME 'bin')+';'+$env:PATH
 }
 $env:CARGO_TARGET_DIR=Join-Path $buildRoot 'target'
-$env:ARGUS_BUILD_METADATA='karamaExplorer.1'
+$env:ARGUS_BUILD_METADATA='karamaExplorer.2'
 New-Item -ItemType Directory -Force -Path $buildRoot | Out-Null
 $common=@('--locked')
 if ($Offline) { $common+='--offline' }
