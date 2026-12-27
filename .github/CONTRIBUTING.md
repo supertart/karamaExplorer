@@ -1,10 +1,10 @@
 # Contributing to karamaExplorer
 
-Use an issue for a reproducible bug or a focused feature proposal. Keep changes small and preserve the local handling of user data.
+Use an issue for a reproducible bug or a focused feature proposal. English and Russian reports and contributions are welcome. Keep changes small and preserve the local handling of user data.
 
 ## Build and verify
 
-Follow [INSTALL.md](../INSTALL.md) for user installation and the [main README](../README.md) for source builds. Build outputs belong outside the repository. The build script accepts `-OutputDirectory`.
+Follow the [English installation guide](../INSTALL.en.md) ([Русский](../INSTALL.md)) for user installation and the [main README](../README.md) for source builds. Build outputs belong outside the repository. The build script accepts `-OutputDirectory`.
 
 Run checks relevant to the change. UI changes should include captures from an isolated test profile using fictional data; `tools/window-probe/steps/karama-showcase.json` is the public-gallery recipe. Do not commit real process lists, command lines, addresses, user paths, diagnostic logs, memory dumps or credentials.
 

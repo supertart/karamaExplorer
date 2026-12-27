@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Installation / Установка
-    url: https://github.com/supertart/karamaExplorer/blob/main/INSTALL.md
+  - name: Installation guide (English)
+    url: https://github.com/supertart/karamaExplorer/blob/main/INSTALL.en.md
     about: Manual, command and installer options; updates and recovery.
+  - name: Инструкция по установке (Русский)
+    url: https://github.com/supertart/karamaExplorer/blob/main/INSTALL.md
+    about: Вручную, командой и через установщик; обновление и восстановление.
   - name: Private security report / Сообщить об уязвимости
     url: https://github.com/supertart/karamaExplorer/security/advisories/new
     about: Please do not disclose credentials or security-sensitive details in public issues.

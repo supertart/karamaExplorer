@@ -1,5 +1,7 @@
 # Install karamaExplorer
 
+**English** · [Русский](INSTALL.md) · [Project overview](README.md)
+
 Choose a portable download, a PowerShell command or the setup wizard. Download files only from [this repository's releases](https://github.com/supertart/karamaExplorer/releases). [Русская инструкция](INSTALL.md).
 
 ## Requirements
@@ -8,7 +10,7 @@ Windows 10 22H2 or Windows 11, x64. The finished app needs neither Rust nor Node
 
 ## Manual portable download
 
-Download `karamaExplorer.exe`, or extract `karamaExplorer-portable-x64.zip` into a permanent folder. Run the EXE and optionally create a shortcut. Settings and opt-in history live outside the executable's folder.
+Download [karamaExplorer.exe](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer.exe), or extract [karamaExplorer-portable-x64.zip](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer-portable-x64.zip) into a permanent folder. Run the EXE and optionally create a shortcut. Settings and opt-in history live outside the executable's folder.
 
 ```powershell
 Get-FileHash -LiteralPath '.\karamaExplorer.exe' -Algorithm SHA256
@@ -35,7 +37,7 @@ $script = Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaE
 
 ## Setup executable
 
-Download `karamaExplorer-setup.exe`, run it, approve the administrator prompt and choose the installation folder and optional desktop shortcut. The default folder is `C:\Program Files\karamaExplorer`. The app is added to the Start menu and Windows installed-app list.
+Download [karamaExplorer-setup.exe](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer-setup.exe), run it, approve the administrator prompt and choose the installation folder and optional desktop shortcut. The default folder is `C:\Program Files\karamaExplorer`. The app is added to the Start menu and Windows installed-app list.
 
 Setup embeds the program and licenses and performs no downloads. Silent setup uses `/S`; a custom `/D` directory must be the final argument:
 

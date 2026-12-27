@@ -10,4 +10,4 @@ The privileged service, administrator maintenance, Task Manager launcher/recover
 
 ## Scope of verification
 
-Public [verification notes](../VERIFICATION.md) describe what was actually tested and what remains untested. A code review and bounded runtime observation do not establish that every dependency or environment is vulnerability-free. No external audit certification is claimed.
+Public [verification notes](../VERIFICATION.en.md) ([Русский](../VERIFICATION.md)) describe what was actually tested and what remains untested. A code review and bounded runtime observation do not establish that every dependency or environment is vulnerability-free. No external audit certification is claimed.

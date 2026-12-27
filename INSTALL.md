@@ -1,5 +1,7 @@
 # Установка karamaExplorer
 
+[English](INSTALL.en.md) · **Русский** · [О проекте](README.ru.md)
+
 Можно пользоваться переносимой версией, установить программу командой PowerShell или запустить обычный установщик. Все файлы публикуются только в [выпусках этого репозитория](https://github.com/supertart/karamaExplorer/releases).
 
 ## Требования

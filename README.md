@@ -1,86 +1,89 @@
+**English** · [Русский](README.ru.md)
+
 <div align="center">
-  <img src="resources/logo.svg" width="104" height="104" alt="Логотип karamaExplorer: K с графиком нагрузки">
+  <img src="resources/logo.svg" width="104" height="104" alt="karamaExplorer K and performance graph logo">
 
 # karamaExplorer
 
-**Процессы, ресурсы и управление Windows в одном локальном диспетчере задач.**
+**An open-source Windows task manager and resource monitor that keeps your data local.**
 
-[Установщик](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer-setup.exe) · [Переносимая версия](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer-portable-x64.zip) · [Как установить](INSTALL.md) · [English](readme/README.en.md) · [Приватность](PRIVACY.md)
+[Download](#download-and-install) · [Installation guide](INSTALL.en.md) · [Screenshots](media/README.en.md) · [Privacy](PRIVACY.md#english) · [Report a bug](https://github.com/supertart/karamaExplorer/issues/new/choose)
 
 Windows 10 / 11 · x64 · Rust + GPUI · AGPL-3.0-or-later
 </div>
 
-karamaExplorer — диспетчер задач и монитор ресурсов Windows. Он помогает разобраться в нагрузке компьютера, найти нужный процесс, посмотреть подключения и управлять службами и автозагрузкой.
+Explore CPU and GPU load, inspect processes and network connections, and manage services and startup apps. Use karamaExplorer as a resource monitor or make it your **Ctrl+Shift+Esc Task Manager replacement**, with a separate recovery tool.
 
-![Процессы karamaExplorer в тёмной теме](media/screenshots/processes-dark.png)
+![karamaExplorer Windows task manager: processes and resource graphs in English, using fictional data](media/screenshots/en/processes-dark.png)
 
-*Скриншоты сняты с работающего приложения на демонстрационных данных. Они не показывают программы, подключения или оборудование владельца проекта.*
+*Screenshots come from the running app with fictional demonstration data. English is included among 14 interface languages.*
 
-## Возможности
+## Download and install
 
-| Возможность | Для чего нужна |
+The current release is **0.9.2+karamaExplorer.3 — Beta**, for Windows 10 22H2 / Windows 11 x64. The application is currently unsigned. Actual runtime checks were performed on Windows 10 Pro 22H2 x64; see [verification notes](VERIFICATION.en.md) for the tested scope.
+
+| Option | Download or instructions |
 |---|---|
-| Процессы | Группы приложений, дерево и список; поиск, сортировка, сведения о выбранном процессе |
-| Производительность | Графики CPU, памяти, дисков, сети и GPU; показатели, доступные через Windows и установленные драйверы |
-| Аппаратные датчики | Температуры CPU, напряжения и датчики памяти и материнской платы на поддерживаемом оборудовании через PawnIO 2.2.0; установка только по выбору пользователя |
-| Управление | Завершение и приостановка процессов, приоритеты, запуск новых задач и сведения для диагностики |
-| Сеть | Подключения, адреса, порты и активность процессов; полнота зависит от прав и доступных средств Windows |
-| Службы и автозагрузка | Состояние служб, управление запуском и элементы автозагрузки, включая поддерживаемые запланированные задачи |
-| Локальная история | Нагрузка за выбранный период и наиболее активные процессы; запись включается вручную |
-| Правила и мониторы | Настройки для выбранных программ, значок в трее, мониторы рабочего стола и панели задач |
-| Замена Task Manager | Открытие по **Ctrl+Shift+Esc**, отдельная привилегированная служба и компонент восстановления |
-| Оформление | Светлая и тёмная темы, настройки масштаба и 14 языков интерфейса |
+| Setup wizard | [Download karamaExplorer-setup.exe](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer-setup.exe) |
+| Portable app | [Download the ZIP](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer-portable-x64.zip), extract it and run `karamaExplorer.exe`; or download the [standalone EXE](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/karamaExplorer.exe) |
+| PowerShell | Run the command below; the script checks the setup file's SHA-256 before installation |
+
+```powershell
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/supertart/karamaExplorer/v0.9.2-karama.3/install.ps1')))
+```
+
+[Release notes and all files](https://github.com/supertart/karamaExplorer/releases/tag/v0.9.2-karama.3) · [SHA-256 checksums](https://github.com/supertart/karamaExplorer/releases/download/v0.9.2-karama.3/SHA256SUMS.txt) · [Install, update and uninstall](INSTALL.en.md)
+
+Rust and Node.js are not needed to run the downloaded app. Setup requires administrator approval. A portable app can run with standard rights; some system actions require additional permissions. Task Manager replacement and hardware sensor installation are explicit user choices.
+
+## Features
+
+| Feature | What you can do |
+|---|---|
+| Process management | Browse app groups, a process tree or list; search, sort, inspect, terminate, suspend and change process priorities |
+| Performance monitoring | Follow CPU, memory, disk, network and GPU graphs, with readings exposed by Windows and installed drivers |
+| Network connections | Inspect addresses, ports and per-process traffic where Windows permissions allow |
+| Services and startup | Manage services, startup items and supported scheduled tasks |
+| Local performance history | Record resource usage and inspect active processes over a selected period; recording is off by default |
+| Hardware sensors | Read supported CPU temperatures, voltages, memory and motherboard sensors through optional PawnIO 2.2.0 |
+| Rules and monitors | Configure per-program rules, tray indicators, desktop monitors and taskbar monitors |
+| Task Manager replacement | Open karamaExplorer with **Ctrl+Shift+Esc**, backed by a separate privileged service and recovery executable |
+| Appearance and languages | Light and dark themes, scaling preferences and 14 interface languages, including English |
 
 <table>
 <tr>
-<td><img src="media/screenshots/performance-dark.png" alt="Графики производительности"><br>Производительность</td>
-<td><img src="media/screenshots/history-dark.png" alt="История на демонстрационных данных"><br>История после явного включения</td>
+<td><img src="media/screenshots/en/performance-dark.png" alt="English CPU performance graphs and supported sensor readings"><br>Performance</td>
+<td><img src="media/screenshots/en/history-dark.png" alt="English local history with fictional samples after recording was enabled"><br>Optional local history</td>
 </tr>
 </table>
 
-[Галерея скриншотов →](media/README.md)
+[Browse the English screenshot gallery →](media/README.en.md)
 
-## Приватность и обновления
+## Privacy, sensors and updates
 
-Сведения о процессах, оборудовании, подключениях и нагрузке обрабатываются локально. Программа не отправляет разработчику список приложений, историю использования или данные о компьютере. Телеметрии использования и автоматической отправки отчётов об ошибках нет.
+Process, hardware, connection and resource information is processed **on your computer**. There is no usage telemetry or automatic crash-report upload. Diagnostic logs and user-created dumps stay local; review them before sharing. History records only after you turn it on. Read the [privacy policy in English](PRIVACY.md#english).
 
-История хранится на компьютере и записывается только после явного включения. По умолчанию также выключены закрытие в трей и дополнительная глобальная горячая клавиша.
+**Updates are manual:** choose a release from this repository and install it yourself. The PowerShell installation command downloads the selected setup file and checksums from GitHub.
 
-**Обновления устанавливаются вручную из этого репозитория.** Вы сами выбираете и запускаете новый выпуск. Подробнее о локальных файлах и диагностике — в [политике приватности](PRIVACY.md).
+The official signed **PawnIO 2.2.0 by namazso is embedded in the EXE**. Hardware sensor setup needs no additional component download. Its setup checkbox is optional and unchecked; the installed and portable apps explain its purpose and ask before enabling sensors. Signature and certificate-revocation validation use the local Windows trust cache and stop installation if validation cannot complete. Disabling sensors stops their polling. Uninstalling karamaExplorer keeps the shared PawnIO driver for other monitoring apps.
 
-## Установка
+Sensor availability depends on the hardware and driver. A GPU can expose its core temperature without exposing a video-memory temperature. See [optional sensor setup](INSTALL.en.md#optional-hardware-sensors-pawnio) for permissions and recovery.
 
-Доступны три способа: переносимая версия вручную, установка командой PowerShell и обычный EXE-установщик. Пошаговые инструкции, обновление и удаление — в [INSTALL.md](INSTALL.md).
+## Ctrl+Shift+Esc and recovery
 
-**PawnIO 2.2.0 от namazso уже включён в EXE:** для аппаратных датчиков не требуется скачивать дополнительные программные компоненты. В установщике есть необязательная галочка с назначением драйвера, по умолчанию снятая. В переносимой и установленной программе включение датчиков требует отдельного подтверждения и при необходимости прав администратора. Общий драйвер сохраняется при удалении karamaExplorer.
+Open **Settings → Permissions**, install or enable the privileged service, then enable Task Manager replacement. These actions require administrator approval. The Windows `taskmgr.exe` file is preserved; Windows redirects its launch through the protected karamaExplorer component.
 
-1. Скачайте `karamaExplorer.exe` из [выпусков](https://github.com/supertart/karamaExplorer/releases).
-2. При необходимости сравните SHA-256 с файлом `SHA256SUMS.txt` того же выпуска.
-3. Поместите EXE в постоянную папку и запустите. Rust и Node.js для работы готового приложения не нужны.
+To restore the native manager, use the app's recovery action or run `argus-taskmgr-recover.exe` from `C:\Program Files\karamaExplorer Privileged`. Recovery works without the app window or service. [Installation and recovery guide](INSTALL.en.md#task-manager-shortcut-and-recovery).
 
-Публичная сборка x64 предназначена для Windows 10 22H2 и Windows 11. Фактически проверена на Windows 10 Pro 22H2 x64. Сборка экспериментальная и **не подписана цифровым сертификатом**; поддержка всех устройств и сценариев не заявляется.
+## Build from source
 
-Настройки хранятся в профиле `dev.karama.explorer`. Для обычного просмотра не требуется устанавливать службу. Действия над защищёнными процессами и службами могут требовать дополнительных прав.
-
-## Ctrl+Shift+Esc и восстановление
-
-В **Настройки → Разрешения** установите и включите привилегированную службу, затем включите замену Диспетчера задач. Это явное действие с правами администратора. Штатный механизм проверяет запуск до сохранения перенаправления.
-
-Компоненты размещаются в `C:\Program Files\karamaExplorer Privileged`. Системный `taskmgr.exe` не перезаписывается: Windows направляет запуск через компонент karamaExplorer.
-
-Для возврата стандартного диспетчера используйте восстановление в приложении или запустите `argus-taskmgr-recover.exe` из этой защищённой папки и подтвердите запрос администратора. Компонент восстановления работает независимо от окна приложения и фоновой службы.
-
-На проверенном ПК фактически пройдены установка, первый запуск по сочетанию, повторное открытие того же окна, восстановление и повторное включение. Перезагрузка Windows, другие учётные записи и другие версии ОС отдельно не проверялись.
-
-## Сборка из исходников
-
-Нужны Windows, Rust 1.100+ с MSVC и Visual Studio Build Tools с C++/Windows SDK. Node.js используется для дополнительных проверок и генерации значков; скрипт не устанавливает инструменты автоматически.
+Use Windows, Rust 1.100+ with the MSVC toolchain, and Visual Studio C++ Build Tools with Windows SDK. Node.js is needed only for optional checks and icon generation. Build tools are not installed automatically.
 
 ```powershell
 .\build-fork.ps1 -Mode release -OutputDirectory 'D:\Builds\karamaExplorer'
 ```
 
-Путь выбирается параметром `-OutputDirectory`; готовый EXE и Cargo target находятся там. Без параметра используется `F:\Development\Builds\karamaExplorer`. Для сборки без загрузки отсутствующих зависимостей добавьте `-Offline`; предварительно должен быть заполнен кэш Cargo.
+The output folder contains the EXE and Cargo target. Without `-OutputDirectory`, the default is `F:\Development\Builds\karamaExplorer`. Add `-Offline` only when the required dependencies are already cached.
 
 ```powershell
 .\build-fork.ps1 -Mode check -OutputDirectory 'D:\Builds\karamaExplorer'
@@ -89,10 +92,14 @@ node scripts/i18n.mjs
 node --test scripts/tests/local-only.test.mjs
 ```
 
-[Область проверки](VERIFICATION.md) · [Как участвовать](.github/CONTRIBUTING.md) · [Сообщить об ошибке](https://github.com/supertart/karamaExplorer/issues/new/choose)
+## Help and contributions
 
-## Происхождение и лицензия
+[Report a bug or request a feature](https://github.com/supertart/karamaExplorer/issues/new/choose), or help improve an interface translation. **English and Russian reports are welcome.** Include the app version, Windows version and steps to reproduce; use redacted screenshots or fictional examples.
 
-Исходная база: Ray-lea/Argus, коммит `44461ebd2980238940e4406cdfa9691e69db6ed2` (v0.9.2). Сохранены авторство исходного проекта, **AGPL-3.0-or-later** в [LICENSE](LICENSE) и [лицензии компонентов](THIRD-PARTY-NOTICES.txt).
+[Contributing](.github/CONTRIBUTING.md) · [Private vulnerability reporting](.github/SECURITY.md) · [Verification and known limitations](VERIFICATION.en.md)
 
-Документы `docs/`, `docs-en/` и старые переводы README относятся к исходному проекту и сохранены как справочный архив. Действующие инструкции karamaExplorer находятся в этом README, INSTALL.md и английской странице. Сравнения скорости исходного проекта не считаются результатами измерения karamaExplorer.
+## Credits and license
+
+Includes code from [Argus](https://github.com/Ray-lea/Argus), commit `44461ebd2980238940e4406cdfa9691e69db6ed2` (v0.9.2). Original contributor attribution, [AGPL-3.0-or-later](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt) are preserved. The unchanged official PawnIO installer has separate redistribution terms documented with the bundled component.
+
+Current product documentation is maintained in this README, [the Russian README](README.ru.md), the installation guides and privacy policy. Inherited `docs/`, `docs-en/` and older translations are reference archives. Performance claims from the original project are not measurements of karamaExplorer.
